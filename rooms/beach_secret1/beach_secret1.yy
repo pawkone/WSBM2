@@ -140,8 +140,8 @@
   ],
   "name":"beach_secret1",
   "parent":{
-    "name":"Beach (Old FCC)",
-    "path":"folders/Rooms/Levels/Floor 1/Beach (Old FCC).yy",
+    "name":"Beach",
+    "path":"folders/Rooms/Levels/Floor 1/Beach.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

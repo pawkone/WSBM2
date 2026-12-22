@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v2",
+  "%Name":"todo",
+  "name":"todo",
+  "parent":{
+    "name":"miltwo",
+    "path":"miltwo.yyp",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

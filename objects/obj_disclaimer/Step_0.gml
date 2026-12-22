@@ -7,20 +7,5 @@ with obj_player
 	y = -200
 }
 
-if active && (mky_jump2 || pky_jump2)
-	active = false
-if !active //dont wait for next frame people are waiting
-{
-	if file_exists(game_save_id+$"setupdone_v{global.setupversion}.txt")
-	{
-		with obj_player
-			targetRoom = rm_menu_mainMenu
-		if scr_fadeout()
-			instance_destroy()
-	}
-	else
-	{
-		instance_create(0,0,obj_setup)
-		instance_destroy()
-	}
-}
+if mky_jump2 || pky_jump2
+	event_user(0)

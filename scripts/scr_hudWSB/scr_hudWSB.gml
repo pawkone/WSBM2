@@ -43,9 +43,11 @@ function scr_hudWSB_init()
 	    });
 	}
 
-	bar = {};
-	bar.x = 960 / 2;
-	bar.y = 540 - 100;
+	bar = {}
+	bar.x = 960 / 2
+	bar.y = 540 - 100
+	bar.frame = 0
+	bar.textfall = []
 	
 	sprite_idold = -1
 }
@@ -57,10 +59,7 @@ function scr_hudWSB_step()
 
 	with (kettle)
 	{
-		if obj_player.character == chars.bacon_crash
-			x = (271-147) + 26
-		else
-			x = 124
+		x = 124
 	    kx = lerp(kx, x, 0.2) + irandom_range(shake, -shake);
 	    ky = lerp(ky, y, 0.05) + irandom_range(shake, -shake);
 	    shake = approach(shake, 0, 1);
@@ -379,26 +378,85 @@ function scr_hudWSB_draw()
 	{
 	    if (global.escapeActive)
 	    {
-		    draw_set_font(global.bigfont);
-		    draw_set_halign(fa_center);
+			if global.escapeTimer > 0
+			{
+				frame = 0
+				
+			    draw_set_font(global.bigfont);
+			    draw_set_halign(fa_center);
 			
-			var putdown = obj_handlerMusic.isSecretStart || global.escapeTimer <= 0
-	        y = approach(y, putdown ? (540 + 100) : (obj_handlerMusic.drawingcaption ? (540 - 32) : (540 - 80)), putdown ? 15 : (obj_handlerMusic.drawingcaption ? 3 : 1));
-	        var _realy = lerp(540+100, y, _ha)
-			var _width = sprite_get_width(spr_timerBar), _height = sprite_get_height(spr_timerBar);
-	        var _chunkFill = 1 - (global.escapeTimer / global.escapeMaxTimer);
-	        var _fill = _width * _chunkFill;
+				var putdown = obj_handlerMusic.isSecretStart || global.escapeTimer <= 0
+		        y = approach(y, putdown ? (540 + 100) : (obj_handlerMusic.drawingcaption ? (540 - 32) : (540 - 80)), putdown ? 15 : (obj_handlerMusic.drawingcaption ? 3 : 1));
+		        var _realy = lerp(540+100, y, _ha)
+				var _width = sprite_get_width(spr_timerBar_base), _height = sprite_get_height(spr_timerBar_base);
+		        var _chunkFill = 1 - (global.escapeTimer / global.escapeMaxTimer);
+		        var _fill = _width * _chunkFill;
 		
-	        draw_sprite_part(spr_timerBar, 1, 0, 0, _fill, _height, x - (_width / 2) - 42, _realy - (_height / 2));
-	        draw_sprite_part(spr_timerBar, 0, _fill, 0, _width, _height, ((x - (_width / 2)) + _fill) - 42, _realy - (_height / 2));
-	        draw_sprite(spr_timerMoon, current_time/(1000/60)*0.35, x + (_width / 2) + 10, _realy);
-	        draw_sprite(spr_timerBar_flame, current_time/(1000/60)*0.35, (x - (_width / 2) - 42) + (_width * _chunkFill), _realy);
+		        draw_sprite_part(spr_timerBar_base, 1, 0, 0, _fill, _height, x - (_width / 2) - 42, _realy - (_height / 2));
+		        draw_sprite_part(spr_timerBar_base, 0, _fill, 0, _width, _height, ((x - (_width / 2)) + _fill) - 42, _realy - (_height / 2));
+		        draw_sprite(spr_timerMoon, current_time/(1000/60)*0.35, x + (_width / 2) + 10, _realy);
+		        draw_sprite(spr_timerBar_flame, current_time/(1000/60)*0.35, (x - (_width / 2) - 42) + (_width * _chunkFill), _realy);
 	        
-			var _s = wrap(global.escapeTimer / 60, 0, 59); var _t = _s < 10 ? "0" : ""
-			draw_text(x, _realy - 24, $"{wrap(global.escapeTimer / 3600, 0, 59)}:{_t}{_s}")
+				var _s = wrap(global.escapeTimer / 60, 0, 59); var _t = _s < 10 ? "0" : ""
+				draw_text(x, _realy - 24, $"{wrap(global.escapeTimer / 3600, 0, 59)}:{_t}{_s}")
+				
+				draw_set_halign(0)
+			}
+			else
+			{
+				draw_set_halign(0)
+				draw_set_font(global.bigfont)
+				
+				var _xx = x - 42
+				if frame == 0
+				{
+					//init
+					textfall = []
+					var _str = "0:00"
+					var _xs = round(x - string_width(_str)/2), _strl = string_length(_str)
+					for (var i = 1; i <= _strl; i++)
+					{
+						var _strlet = string_char_at(_str, i)
+						array_push(textfall, [_strlet, _xs, y - 24, 0, 0])
+						_xs += string_width(_strlet)
+					}
+				}
+				draw_sprite(spr_timerBar_baseEnd, frame, _xx, lerp(540+100, y, _ha))
+				for (var i = array_length(textfall)-1; i >= 0; i--)
+				{
+					var _q = textfall[i]
+					if _q[1] < -16 || _q[2] > 540+24
+					{
+						array_delete(textfall, i, 1)
+						continue
+					}
+					if frame >= 17
+					{
+						if frame < 20
+						{
+							_q[3] -= random_range(2, 5)/3
+							_q[4] -= random_range(0, 2)/2
+						}
+						_q[1] += _q[3]
+						_q[2] += _q[4]
+						_q[4] += 0.25
+						draw_text(_q[1]+irandom_range(-3,3), _q[2]+irandom_range(-3,3), _q[0])
+					}
+					else
+						draw_text(_q[1]+irandom_range(-frame/9, frame/9), _q[2]+irandom_range(-frame/9, frame/9), _q[0])
+				}
+				
+				if frame < (sprite_get_number(spr_timerBar_baseEnd)-1)
+					frame += 0.35
+				else
+					y = approach(y, (540 + 100), 1)
+			}
 	    }
 	    else
+		{
+			frame = 0
 	        y = 640
+		}
 	}
 }
 function scr_hudWSB_clean()

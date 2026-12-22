@@ -135,11 +135,10 @@ if isSecret != isSecretStart
 	}
 }
 
-if global.escapeActive && !isSecret
+if global.level != "tutorial" && global.escapeActive && !isSecret
 {
-	if global.escapeTimer > 0
-		global.escapeTimer--
-	else if !instance_exists(obj_hipnatuese) && global.level != "tutorial"
+	global.escapeTimer = approach(global.escapeTimer, 0, 1) //fuck you, fuck this, fuck everything
+	if global.escapeTimer <= 0 && !instance_exists(obj_hipnatuese)
 		instance_create(obj_player.x+obj_player.xscale*-100, obj_player.y, obj_hipnatuese)
 }
 

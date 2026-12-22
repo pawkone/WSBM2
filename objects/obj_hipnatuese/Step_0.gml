@@ -32,8 +32,9 @@ if timer <= 0
 if image_alpha >= 1 && !(obj_player.state == scr_player_enterdoor || obj_player.state == scr_player_walkfront || instance_exists(obj_fadeout) || obj_player.state == -4)
 {
 	var _dir = point_direction(x,y,obj_player.x,obj_player.y)
-	hspeed = lerp(hspeed, lengthdir_x(13, _dir), 0.075)
-	vspeed = lerp(vspeed, lengthdir_y(13, _dir), 0.075)
+	hspeed = lerp(hspeed, lengthdir_x(11.5, _dir), 0.075)
+	vspeed = lerp(vspeed, lengthdir_y(11.5, _dir), 0.075)
+	//nerfed for noobs hahahaha noobies
     if place_meeting(x, y, obj_player)
         room_goto(timesup_room)
 }
