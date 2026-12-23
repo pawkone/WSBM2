@@ -117,7 +117,7 @@
   "isDnd":false,
   "layers":[
     {"$GMREffectLayer":"","%Name":"Effect_4","depth":-1100,"effectEnabled":true,"effectType":"_filter_tintfilter","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Effect_4","properties":[
-        {"name":"g_TintCol","type":1,"value":"#FFE5CCFF",},
+        {"name":"g_TintCol","type":1,"value":"#FFCA98FF",},
       ],"resourceType":"GMREffectLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMREffectLayer":"","%Name":"Effect_3","depth":-1000,"effectEnabled":true,"effectType":"_filter_hue","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Effect_3","properties":[
         {"name":"g_HueShift","type":0,"value":"0.05",},
@@ -398,7 +398,7 @@
         ],"TileDataFormat":1,},"tilesetId":{"name":"ts_beach","path":"tilesets/ts_beach/ts_beach.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"Tiles_BG2","depth":400,"effectEnabled":true,"effectType":"_filter_contrast","gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_BG2","properties":[
         {"name":"g_ContrastIntensity","type":0,"value":"0.6",},
-        {"name":"g_ContrastBrightness","type":0,"value":"0.8",},
+        {"name":"g_ContrastBrightness","type":0,"value":"0.85",},
       ],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":35,"SerialiseWidth":124,"TileCompressedData":[
           -111,0,20,404,405,406,407,408,409,410,411,412,413,404,405,406,314,315,316,317,318,319,320,-101,0,25,
           93,94,95,435,436,437,438,439,440,441,442,443,444,435,436,437,345,346,347,348,349,350,351,100,101,-99,

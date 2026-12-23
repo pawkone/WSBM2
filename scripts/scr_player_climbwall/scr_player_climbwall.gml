@@ -44,9 +44,24 @@ function scr_player_climbwall()
     
     if (!place_meeting(x + (32 * xscale), y, obj_solid))
     {
+        var o_y = y;
+        var rep = 0;
+        
+        while (!place_meeting(x + xscale, y + 1, obj_solid))
+        {
+            y++;
+            rep++;
+            
+            if (rep > 32)
+            {
+                y = o_y;
+                break;
+            }
+        }
+		
         wallgrab = 0;
         
-        if (!(character == chars.milton) && isMildred)
+        if (isMildred && !scr_slope(x+xscale,y)) //no spin if slope, feels nicer
         {
             state = scr_player_buzzsaw;
             image_index = 0;
@@ -73,21 +88,6 @@ function scr_player_climbwall()
             movespeed = verticalMovespeed;
             sprite_index = sprites.mach2;
             vsp = 0;
-        }
-        
-        var o_y = y;
-        var rep = 0;
-        
-        while (!place_meeting(x + xscale, y + 1, obj_solid))
-        {
-            y++;
-            rep++;
-            
-            if (rep > 32)
-            {
-                y = o_y;
-                break;
-            }
         }
 		exit
     }

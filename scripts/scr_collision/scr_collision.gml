@@ -7,6 +7,8 @@ function scr_collision_init()
 }
 function scr_collision()
 {
+	if !grounded
+		vsp += grav / (place_meeting(x,y,obj_water) ? 3 : 1)
     var o_x = x, o_y = y, finalHsp = round(hsp), finalVsp = round(vsp)
 	if finalVsp != 0
 	{
@@ -51,11 +53,9 @@ function scr_collision()
 	        }
 	    }
 	}
-    grounded = scr_solid(x, y + 1)
-	if !grounded
-		vsp += !place_meeting(x, y, obj_waterNew) ? grav : (grav / 3)
 	x = round(x)
 	y = round(y)
+    grounded = scr_solid(x, y + 1)
 }
 function scr_collision_slopeCheck(arg0, arg1, arg2)
 {

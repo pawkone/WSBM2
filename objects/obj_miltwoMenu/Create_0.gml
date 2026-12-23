@@ -93,23 +93,22 @@ array_push(items, _t)
 
 if GM_build_type == "run"
 {
-	file = 0
-	global.saveFile = game_save_id + $"sandbox{file+1}.xda"
-	obj_player.targetRoom = hotel_2763
 	with obj_player
 	{
-		global.resetRoom = targetRoom;
+		global.saveFile = game_save_id + $"sandbox1.xda"
+		targetRoom = hotel_2763
+		global.resetRoom = targetRoom
 		xdata_open(global.saveFile)
 		character = xdata_read("Modded", "c_char", chars.mildred)
 		palIndex = xdata_read("Modded", "c_pal", 1)
 		xdata_close()
 		event_user(0)
-		generalReset();
-		door = "A";
-		movespeed = 0;
-		vsp = 0;
-		hsp = 0;
-		state = -4;
+		generalReset()
+		door = "B"
+		movespeed = 0
+		vsp = 0
+		hsp = 0
+		state = scr_player_normal
 		room_goto(targetRoom)
 	}
 }
