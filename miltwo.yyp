@@ -515,6 +515,8 @@
     {"id":{"name":"beach_4","path":"rooms/beach_4/beach_4.yy",},},
     {"id":{"name":"beach_5","path":"rooms/beach_5/beach_5.yy",},},
     {"id":{"name":"beach_6","path":"rooms/beach_6/beach_6.yy",},},
+    {"id":{"name":"beach_6b","path":"rooms/beach_6b/beach_6b.yy",},},
+    {"id":{"name":"beach_7","path":"rooms/beach_7/beach_7.yy",},},
     {"id":{"name":"beach_lap","path":"rooms/beach_lap/beach_lap.yy",},},
     {"id":{"name":"beach_secret1","path":"rooms/beach_secret1/beach_secret1.yy",},},
     {"id":{"name":"boss_bacon","path":"rooms/boss_bacon/boss_bacon.yy",},},
@@ -2468,6 +2470,8 @@
     {"roomId":{"name":"twistedbackyard_secret3","path":"rooms/twistedbackyard_secret3/twistedbackyard_secret3.yy",},},
     {"roomId":{"name":"twistedbackyard_treasure","path":"rooms/twistedbackyard_treasure/twistedbackyard_treasure.yy",},},
     {"roomId":{"name":"rm_fnf","path":"rooms/rm_fnf/rm_fnf.yy",},},
+    {"roomId":{"name":"beach_7","path":"rooms/beach_7/beach_7.yy",},},
+    {"roomId":{"name":"beach_6b","path":"rooms/beach_6b/beach_6b.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[

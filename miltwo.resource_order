@@ -374,6 +374,8 @@
     {"name":"beach_4","order":3,"path":"rooms/beach_4/beach_4.yy",},
     {"name":"beach_5","order":4,"path":"rooms/beach_5/beach_5.yy",},
     {"name":"beach_6","order":5,"path":"rooms/beach_6/beach_6.yy",},
+    {"name":"beach_6b","order":10,"path":"rooms/beach_6b/beach_6b.yy",},
+    {"name":"beach_7","order":9,"path":"rooms/beach_7/beach_7.yy",},
     {"name":"beach_lap","order":6,"path":"rooms/beach_lap/beach_lap.yy",},
     {"name":"beach_secret1","order":7,"path":"rooms/beach_secret1/beach_secret1.yy",},
     {"name":"boss_bacon","order":5,"path":"rooms/boss_bacon/boss_bacon.yy",},
