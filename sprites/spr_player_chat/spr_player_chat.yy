@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Mildred",
-    "path":"folders/Sprites/Gameplay/Characters/Newer/Mildred.yy",
+    "name":"Player",
+    "path":"folders/Sprites/Gameplay/Characters/Newer/Mildred/Player.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

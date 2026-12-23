@@ -18,6 +18,7 @@ var _arr = [
 	[mu_dreambottom, _char == chars.bacon_dream && room == yard_1],
 	[mu_redemyardwork, _char == chars.bacon_redem && room == yard_1],
 	[mu_twistedbackyard, _char == chars.bacon_twist && room == yard_1],
+	[mu_yardBaconFive, _char == chars.baconfive && room == yard_1],
 	[mu_yard, room == yard_1],
 	
 	[mu_shellcityA, room == shell_1],

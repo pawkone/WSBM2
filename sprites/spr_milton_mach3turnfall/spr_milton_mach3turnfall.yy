@@ -27,8 +27,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Milton",
-    "path":"folders/Sprites/Gameplay/Characters/Newer/Milton.yy",
+    "name":"Character",
+    "path":"folders/Sprites/Gameplay/Characters/Newer/Milton/Character.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

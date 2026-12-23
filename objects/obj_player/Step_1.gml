@@ -1,4 +1,4 @@
-isMildred = character == chars.mildred
+isMildred = character == chars.mildred || character == chars.baconfive
 
 if (pky_jump2)
     jumpBuffer = 15;

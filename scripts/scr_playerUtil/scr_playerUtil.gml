@@ -275,7 +275,7 @@ function doTaunt(_force = false, _supertauntenabled = true)
             image_index = irandom_range(0, image_number);
             instance_create(x, y, obj_taunteffect);
             instance_create(x, y, obj_parryhitbox);
-			if global.modded_phototaunt && scr_getera_pt() != "PT"
+			if global.modded_phototaunt && sfx.taunt == "event:/Sfx/Player/taunt"
 				plrsnds_play(sfx_tauntold, x, y)
 		    else
 				plrsnds_play(sfx.taunt, x, y);

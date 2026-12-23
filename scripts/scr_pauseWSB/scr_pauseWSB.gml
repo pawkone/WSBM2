@@ -68,18 +68,17 @@ function scr_pauseWSB()
 	with (bacon)
 	{
 	    draw_sprite(spr_pauseTable, smokeIndex, round(x), round(y));
-	    var _sprite = spr_pauseBacon;
-	    if other.character == chars.milton
-	        _sprite = spr_pauseMilton
+	    var _sprite = get_baconera(spr_pauseBacon, other.character);
 	    pal_swap_set(global.PlayerCharacters[other.character].sprites.player.palette, other.playerPalIndex, false)
 	    draw_sprite(_sprite, 0, round(x), round(y))
 	    shader_reset()
-	    if global.level != -4
-	        draw_sprite(spr_pauseTreasure, global.treasure ? 0 : 1, round(x) + 134, round(y) + 56)
 	    pattern_draw(_sprite, 0, round(x), round(y), 1, 1, 0, 16777215, 1, global.PlayerCharacters[other.character].patternSpr, global.PlayerCharacters[other.character].patColors, global.PlayerCharacters[other.character].sprites.player.palette, other.playerPalIndex)
-	    x = lerp(x, other.active ? (303 + wave(0, -3, 3, 3)) : -96, other.active ? 0.05 : 0.2)
+		if global.level != -4
+		    draw_sprite(spr_pauseTreasure, 1, round(x) + 134, round(y) + 56)
+		x = lerp(x, other.active ? (303 + wave(0, -3, 3, 3)) : -96, other.active ? 0.05 : 0.2)
 	    y = lerp(y, other.active ? (344 + wave(0, 3, 4, 60)) : (540 + 264), other.active ? 0.1 : 0.2)
 	    smokeIndex += 0.1
 	}
+	
 	graphBorderSize = lerp(graphBorderSize, 2-active, 0.15)
 }

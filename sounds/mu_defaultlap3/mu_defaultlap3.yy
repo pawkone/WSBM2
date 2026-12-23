@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mu_defaultlap3",
+  "audioGroupId":{
+    "name":"ag_music",
+    "path":"audiogroups/ag_music",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":1,
+  "conversionMode":1,
+  "duration":221.38776,
+  "exportDir":"",
+  "name":"mu_defaultlap3",
+  "parent":{
+    "name":"Escape",
+    "path":"folders/Sounds/Music/Escape.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mu_defaultlap3.mp3",
+  "volume":1.0,
+}

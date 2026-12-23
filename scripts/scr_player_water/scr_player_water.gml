@@ -44,18 +44,6 @@ function scr_player_water()
 	if move != 0
 		xscale = move
 	var _s = sign(movespeed)
-	
-	if !grounded || move == 0
-	{
-		if place_meeting(x,y-64,obj_water)
-			vsp -= grav + 0.1
-		else if !place_meeting(x,y-16,obj_water)
-			vsp += 0.3
-		else if !place_meeting(x,y-32,obj_water)
-			vsp += 0.133
-			
-		//SHIT CODE AHHAHAHAHAHA ^
-	}
 	if place_meeting(x,y-1,obj_solid)
 	{
 		squashX = 1.2
@@ -76,8 +64,16 @@ function scr_player_water()
 	else if pky_up || pky_jump
 	{
 		if !(!grounded || move == 0)
+			vsp -= grav + 0.2
+		vsp -= 0.75
+	}
+	else if !grounded || move == 0
+	{
+		if place_meeting(x,y-64,obj_water)
 			vsp -= grav + 0.1
-		vsp -= 0.45
+		else
+			vsp = lerp(vsp, 2, 0.08)
+		//SHIT CODE AHHAHAHAHAHA ^
 	}
 	
 	vsp = clamp(vsp, -12, 12)

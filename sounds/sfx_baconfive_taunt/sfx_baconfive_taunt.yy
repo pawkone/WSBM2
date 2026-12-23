@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_baconfive_taunt",
+  "audioGroupId":{
+    "name":"ag_sound",
+    "path":"audiogroups/ag_sound",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":1,
+  "compressionQuality":0,
+  "conversionMode":0,
+  "duration":0.757551,
+  "exportDir":"",
+  "name":"sfx_baconfive_taunt",
+  "parent":{
+    "name":"baconFive",
+    "path":"folders/Sounds/SFX/Charactes/baconFive.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_baconfive_taunt.mp3",
+  "volume":0.9,
+}

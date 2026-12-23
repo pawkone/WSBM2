@@ -15,7 +15,7 @@
   "name":"sfx_player_bt_ballspin",
   "parent":{
     "name":"baconTwisted",
-    "path":"folders/Sounds/SFX/Charactes/baconTwisted.yy",
+    "path":"folders/Sounds/SFX/Charactes/Eras/baconTwisted.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

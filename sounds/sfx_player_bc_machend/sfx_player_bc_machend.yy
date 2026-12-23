@@ -15,7 +15,7 @@
   "name":"sfx_player_bc_machend",
   "parent":{
     "name":"baconCrashout",
-    "path":"folders/Sounds/SFX/Charactes/baconCrashout.yy",
+    "path":"folders/Sounds/SFX/Charactes/Eras/baconCrashout.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

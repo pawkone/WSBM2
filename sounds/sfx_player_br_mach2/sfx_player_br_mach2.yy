@@ -15,7 +15,7 @@
   "name":"sfx_player_br_mach2",
   "parent":{
     "name":"baconRedem",
-    "path":"folders/Sounds/SFX/Charactes/baconRedem.yy",
+    "path":"folders/Sounds/SFX/Charactes/Eras/baconRedem.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

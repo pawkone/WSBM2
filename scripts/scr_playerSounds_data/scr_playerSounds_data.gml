@@ -1,3 +1,6 @@
+audio_sound_loop_start(sfx_baconfive_scream, 0.26)
+audio_sound_loop_end(sfx_baconfive_scream, 0.28)
+
 function scr_playerSounds_data()
 {
 	switch character
@@ -7,6 +10,18 @@ function scr_playerSounds_data()
 			sfx.voice_laugh = [sfx_playerT_happy1, sfx_playerT_happy2, sfx_playerT_happy3, sfx_playerT_happy4]
 			sfx.voice_gasp = sfx_playerT_fallingmach
 			sfx.voice_hurt = [sfx_playerT_hurt1, sfx_playerT_hurt2, sfx_playerT_hurt3, sfx_playerT_hurt4, sfx_playerT_hurt5]
+		break
+		case chars.skatenic:
+			sfx.step = sfx_skatenic_step
+			sfx.jump = sfx_skatenic_jump
+			sfx.grab = sfx_skatenic_grab
+			sfx.machturn = sfx_skatenic_machturn
+			sfx.machend = sfx_skatenic_machend
+			sfx.mach = "sfx_skatenic_mach"
+			sfx.voice_ok = [sfx_skatenicVoice_idle1, sfx_skatenicVoice_idle2, sfx_skatenicVoice_idle3]
+			sfx.voice_laugh = [sfx_skatenicVoice_happy1, sfx_skatenicVoice_happy2]
+			sfx.voice_gasp = -4
+			sfx.voice_hurt = [sfx_skatenicVoice_hurt1, sfx_skatenicVoice_hurt2, sfx_skatenicVoice_hurt3]
 		break
 		case chars.bacon_crash:
 			sfx.step = -4
@@ -61,17 +76,11 @@ function scr_playerSounds_data()
 			sfx.slam = sfx_player_pom_slam
 			sfx.voice_gasp = -4
 		break
-		case chars.skatenic:
-			sfx.step = sfx_skatenic_step
-			sfx.jump = sfx_skatenic_jump
-			sfx.grab = sfx_skatenic_grab
-			sfx.machturn = sfx_skatenic_machturn
-			sfx.machend = sfx_skatenic_machend
-			sfx.mach = "sfx_skatenic_mach"
-			sfx.voice_ok = [sfx_skatenicVoice_idle1, sfx_skatenicVoice_idle2, sfx_skatenicVoice_idle3]
-			sfx.voice_laugh = [sfx_skatenicVoice_happy1, sfx_skatenicVoice_happy2]
+		case chars.baconfive:
+			sfx.step = sfx_baconfive_step
+			sfx.jump = sfx_baconfive_jump
+			sfx.taunt = sfx_baconfive_taunt
 			sfx.voice_gasp = -4
-			sfx.voice_hurt = [sfx_skatenicVoice_hurt1, sfx_skatenicVoice_hurt2, sfx_skatenicVoice_hurt3]
 		break
 	}
 }

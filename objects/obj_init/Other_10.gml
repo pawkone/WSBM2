@@ -27,7 +27,8 @@ enum chars
 	bacon_crash,
 	
 	//misc / joke
-	preoutman
+	preoutman,
+	baconfive, //valenta replacement since im lazy as fuck
 }
 var _ex = [
 	["player", "", 0],
@@ -39,7 +40,8 @@ var _ex = [
 	["player1", "B1", 1],
 	["player0", "B0", 1],
 	
-	["preoutman", "POM", 1]
+	["preoutman", "POM", 2],
+	["baconfive", "BF", 2]
 ];
 
 for (var i = 0; i < array_length(_ex); i++)

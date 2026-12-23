@@ -15,7 +15,7 @@
   "name":"sfx_player_bd_mach3",
   "parent":{
     "name":"baconDream",
-    "path":"folders/Sounds/SFX/Charactes/baconDream.yy",
+    "path":"folders/Sounds/SFX/Charactes/Eras/baconDream.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

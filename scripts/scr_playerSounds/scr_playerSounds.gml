@@ -107,7 +107,7 @@ function plrsnds_gmsnd_preload(event, has_states)
 		}
 	}
 }
-function plrsnds_event(condition, event, state = -1, loop = true)
+function plrsnds_event(condition, event, state = -1, loop = true, _forcepitch = -1)
 {
 	if is_real(event)
 	{
@@ -142,7 +142,7 @@ function plrsnds_event(condition, event, state = -1, loop = true)
 					if j != state
 						audio_stop_sound(_snd[j])
 					else if !audio_is_playing(global.plrsnds_gmsndact[? event][j])
-						global.plrsnds_gmsndact[? event][j] = scr_soundeffect(_snd[j], 1, loop)
+						global.plrsnds_gmsndact[? event][j] = scr_soundeffect(_snd[j], _forcepitch >= 0 ? _forcepitch : 1, loop)
 					if audio_is_playing(global.plrsnds_gmsndact[? event][j])
 						audio_sound_gain(global.plrsnds_gmsndact[? event][j], global.SfxVolume * 1.5 * audio_sound_get_gain(_snd[state]), 0)
 				}
@@ -161,7 +161,7 @@ function plrsnds_event(condition, event, state = -1, loop = true)
 		    if condition
 		    {
 				if !audio_is_playing(global.plrsnds_gmsndact[? event])
-					global.plrsnds_gmsndact[? event] = scr_soundeffect(_snd, 1, loop)
+					global.plrsnds_gmsndact[? event] = scr_soundeffect(_snd, _forcepitch >= 0 ? _forcepitch : 1, loop)
 				if audio_is_playing(global.plrsnds_gmsndact[? event])
 					audio_sound_gain(global.plrsnds_gmsndact[? event], global.SfxVolume * 3 * audio_sound_get_gain(_snd), 0)
 		    }
@@ -206,4 +206,7 @@ function playerSounds()
 	plrsnds_event(grounded && tor, sfx_skatenic_drillground)
 	plrsnds_event(!grounded && tor, sfx_skatenic_drillair)
 	plrsnds_event(sprite_index == spr_skatenic_wallclimbcancel, sfx_skatenic_wind)
+	
+	// v BACONFIVE
+	plrsnds_event(character == chars.baconfive && (sprite_index == sprites.mach3turnfall || sprite_index == sprites.mach2turnfall), sfx_baconfive_scream, -1, true, 2)
 }

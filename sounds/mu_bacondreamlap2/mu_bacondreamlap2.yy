@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":0.0,
+  "duration":214.33694,
   "exportDir":"",
   "name":"mu_bacondreamlap2",
   "parent":{

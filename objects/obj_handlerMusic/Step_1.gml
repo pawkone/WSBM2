@@ -4,7 +4,7 @@ if !global.escapeActive
 	if !panicStart
 	{
 	    panicStart = true
-	    if global.musicAsset == mu_lap3
+	    if global.musicAsset == mu_defaultlap3
 			stop_music(true, true)
 	    if FMODevent_isplaying(escapeInst)
 	        fmod_studio_event_instance_stop(escapeInst, FMOD_STUDIO_STOP_MODE.IMMEDIATE)
@@ -27,12 +27,32 @@ else
 			stop_music(true, true)
 			fmod_studio_event_instance_stop(escapeInst, FMOD_STUDIO_STOP_MODE.IMMEDIATE);
 		}
-        if !audio_is_playing(mu_lap3)
-			scr_music(mu_lap3, true)
+		var _arr =
+		[
+			[chars.baconfive, mu_baconfivelap3],
+		]
+		var _not = true
+		if instance_exists(obj_player)
+		{
+			for (var i = 0; i < array_length(_arr); i++)
+			{
+				if obj_player.character == _arr[i][0]
+				{
+					_not = false
+				    if global.musicAsset != _arr[i][1]
+						scr_music(_arr[i][1], false)
+				}
+			}
+		}
+		if _not
+		{
+	        if global.musicAsset != mu_defaultlap3
+				scr_music(mu_defaultlap3, true)
+		}
     }
 	else
 	{
-	    if global.musicAsset == mu_lap3
+	    if global.musicAsset == mu_defaultlap3
 			stop_music(true, true)
 	    if (global.escapeLap == 2)
 	    {
@@ -45,6 +65,7 @@ else
 				[chars.bacon_twist, mu_bacontwistlap2],
 				
 				[chars.skatenic, mu_skateniclap2],
+				[chars.baconfive, mu_baconfivelap2],
 			]
 			var _not = true
 			if instance_exists(obj_player)
@@ -59,7 +80,7 @@ else
 							stop_music(true, true)
 							fmod_studio_event_instance_stop(escapeInst, FMOD_STUDIO_STOP_MODE.IMMEDIATE)
 						}
-				        if !audio_is_playing(_arr[i][1])
+				        if global.musicAsset != _arr[i][1]
 							scr_music(_arr[i][1], false)
 					}
 				}
@@ -79,6 +100,7 @@ else
 				[chars.bacon_twist, mu_bacontwistlap1],
 				
 				[chars.skatenic, mu_skateniclap1],
+				[chars.baconfive, mu_baconfivelap1],
 			]
 			if instance_exists(obj_player)
 			{
@@ -91,7 +113,7 @@ else
 							stop_music(true, true)
 							fmod_studio_event_instance_stop(escapeInst, FMOD_STUDIO_STOP_MODE.IMMEDIATE)
 						}
-				        if !audio_is_playing(_arr[i][1])
+				        if global.musicAsset != _arr[i][1]
 							scr_music(_arr[i][1], false)
 					}
 				}

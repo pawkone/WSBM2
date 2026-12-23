@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mu_baconfivelap1",
+  "audioGroupId":{
+    "name":"ag_music",
+    "path":"audiogroups/ag_music",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":1,
+  "conversionMode":1,
+  "duration":266.36908,
+  "exportDir":"",
+  "name":"mu_baconfivelap1",
+  "parent":{
+    "name":"Eras",
+    "path":"folders/Sounds/Music/Escape/Characters/Eras.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mu_baconfivelap1.mp3",
+  "volume":1.0,
+}

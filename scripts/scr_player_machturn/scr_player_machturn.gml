@@ -42,20 +42,10 @@ function scr_player_machturn()
 	}
 	else
 	{
-		var _m2 = animation_end(sprites.mach2turn)
-		var _m3 = animation_end(sprites.mach3turn)
-	    if _m2 || _m3
-	    {
-	        sprite_index = _m3 ? sprites.mach3turnfall : sprites.mach2turnfall
-	        squashX = 1.3
-	        squashY = 0.8
-	        if !grounded
-	            plrsnds_play(sfx.voice_gasp, x, y)
-	    }
+		var _m2 = animation_end(sprites.mach2turn) || sprite_index == sprites.mach2turnfall
+		var _m3 = animation_end(sprites.mach3turn) || sprite_index == sprites.mach3turnfall
 	    if grounded
 	    {
-			var _m2 = animation_end(sprites.mach2turn) || sprite_index == sprites.mach2turnfall
-			var _m3 = animation_end(sprites.mach3turn) || sprite_index == sprites.mach3turnfall
 		    if _m2 || _m3
 		    {
 		        xscale *= -1
@@ -65,5 +55,12 @@ function scr_player_machturn()
 		        image_index = 0
 		    }
 	    }
+		else if (character == chars.baconfive || _m2 || _m3) && sprite_index != sprites.mach2turnfall && sprite_index != sprites.mach3turnfall
+		{
+			sprite_index = sprite_index == sprites.mach3turn ? sprites.mach3turnfall : sprites.mach2turnfall
+			squashX = 1.3
+			squashY = 0.8
+			plrsnds_play(sfx.voice_gasp, x, y)
+		}
 	}
 }

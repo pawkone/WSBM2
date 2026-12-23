@@ -145,13 +145,14 @@ function scr_player_mach3()
     
     if (place_meeting(x + sign(hsp), y, obj_solid) && !place_meeting(x, y + 1, obj_slope) && grounded && !place_meeting(x + sign(hsp), y, obj_metalblock))
     {
-        plrsnds_play(sfx.slam, x, y);
-        state = scr_player_hitwall;
-        shake_camera(15);
-        sprite_index = sprites.mach3hitwall;
-        image_index = 0;
-        vsp = -6;
-        movespeed = -6;
+		repeat character == chars.baconfive ? 30 : 1
+			plrsnds_play(sfx.slam, x, y)
+        state = scr_player_hitwall
+        shake_camera(character == chars.baconfive ? 100 : 15)
+        sprite_index = sprites.mach3hitwall
+        image_index = 0
+        vsp = character == chars.baconfive ? -22 : -6
+        movespeed = vsp
     }
     
     if (((place_meeting(x + sign(hsp), y, obj_solid) && !grounded) || (scr_slope(x, y + 4) && place_meeting(x + sign(hsp), y - 4, obj_solid))) && !place_meeting(x + hsp, y, obj_metalblock))
