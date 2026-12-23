@@ -1,6 +1,6 @@
 draw_set_colour(c_white)
-draw_set_font(global.font_hudNGAB2_credits)
+draw_set_font(font_dialog)
 draw_set_halign(0)
 draw_set_valign(0)
-draw_textEX(32, 32, $"what##[J] enter")
+draw_textEX(32, 32, $"wsbm2#version '{ver}'#######not finished##please wait####[J] enter")
 draw_set_alpha(1)

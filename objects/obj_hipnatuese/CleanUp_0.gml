@@ -1,2 +1,4 @@
 fmod_studio_event_instance_stop(moveSnd, FMOD_STUDIO_STOP_MODE.IMMEDIATE)
 fmod_studio_event_instance_release(moveSnd)
+if audio_exists(baconfivesnd)
+	audio_stop_sound(baconfivesnd)

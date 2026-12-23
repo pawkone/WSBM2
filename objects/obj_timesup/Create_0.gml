@@ -2,8 +2,14 @@ with obj_handlerMusic
 	stop_music(true, true)
 x = 960 / 2;
 y = -200;
-snd = FMODcreate_event("event:/Music/General/timesup");
-fmod_studio_event_instance_start(snd)
+snd = -1
+with obj_handlerCamera
+	cameraShakeArray = []
+if obj_player.character != chars.baconfive
+{
+	snd = FMODcreate_event("event:/Music/General/timesup");
+	fmod_studio_event_instance_start(snd)
+}
 alarm[0] = 174;
 alarm[1] = 360;
 vsp = 0;

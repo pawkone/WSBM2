@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":130.29912,
+  "duration":54.406258,
   "exportDir":"",
   "name":"mu_baconfivelap3",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mu_baconfivelap3.ogg",
-  "volume":1.0,
+  "soundFile":"mu_baconfivelap3.wav",
+  "volume":0.75,
 }

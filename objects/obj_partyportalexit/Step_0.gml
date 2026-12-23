@@ -14,10 +14,12 @@ if cutscene
         }
         if floor(image_index) == 7
         {
-			FMODevent_oneshot("event:/Sfx/General/lap")
 			if global.escapeLap >= 2
 			{
-				scr_transfotip(string_dict("tip_lap3"))
+				if obj_player.character == chars.baconfive
+					scr_transfotip("[shake]why       why  why          why     why  why        why       why  why       why#    why  why       why          why    why       why  why         why    why      why#why          why     why  why       why        why  why     why         why     why#       why   why         why    why      why  why       why          why    why      why#why  why        why      why         why   why       why    why         why    why")
+				else
+					scr_transfotip(string_dict("tip_lap3"))
 				global.escapeLap = 3
 				global.escapeTimer = 0
 				ds_list_clear(global.lap3checkpoint.saveroom)
@@ -34,6 +36,7 @@ if cutscene
 			}
 			else
 			{
+				FMODevent_oneshot("event:/Sfx/General/lap")
 				instance_create(x, y, obj_lap2visual)
 				global.escapeLap = 2
 			}

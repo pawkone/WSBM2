@@ -6,9 +6,11 @@ timer = 0
 part = 0
 locatorAlpha = 0
 redAlpha = 0
+baconfivesnd = -1
 alarm[0] = 5
 
-FMODevent_oneshot("event:/Sfx/General/Level/Hipnatuese/spawn", x, y)
+if obj_player.character != chars.baconfive
+	FMODevent_oneshot("event:/Sfx/General/Level/Hipnatuese/spawn", x, y)
 
 moveSnd = FMODcreate_event("event:/Sfx/General/Level/Hipnatuese/move")
 fmod_studio_event_instance_start(moveSnd)

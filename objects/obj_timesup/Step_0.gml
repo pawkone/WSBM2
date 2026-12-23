@@ -11,7 +11,10 @@ with (obj_player)
 	    state = -4
 		xscale = 1
 	    x = 960 / 2;
-	    y = 540 / 2;
+		if character != chars.baconfive
+			y = 540 / 2;
+		else
+			y = -150
 		visible = true
 		xscaleMulti = 1
 		yscaleMulti = 1
@@ -23,7 +26,7 @@ with (obj_player)
         if (animation_end())
             image_index = image_number - 1;
         
-        if (place_meeting(x, y, obj_timesup))
+        if character != chars.baconfive && (place_meeting(x, y, obj_timesup))
         {
             hsp = 4;
             vsp = -10;
@@ -34,6 +37,9 @@ with (obj_player)
 
 if (falling)
 {
-    y = approach(y, 540 / 2, vsp);
+	if obj_player.character != chars.baconfive
+		y = approach(y, 540 / 2, vsp);
+	else
+		y = approach(y, 700, vsp/48);
     vsp += 1;
 }

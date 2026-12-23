@@ -108,6 +108,14 @@ if buffer < 0
 			if xdata_read("Modded", "c_pal", -4) != obj_player.palIndex
 				xdata_write("Modded", "c_pal", obj_player.palIndex)
 			xdata_close()
+			
+			if obj_player.character == chars.baconfive
+			{
+				if instance_exists(obj_message)
+					instance_destroy(obj_message)
+				with instance_create(0,0,obj_message)
+					text = $"bacon5 warning\nloud sounds, flashing light, extreme screen shake"
+			}
 	
 			closee = true
 		}

@@ -148,6 +148,8 @@ function generalReset()
 			combometer.state = -1
 		}
 	}
+	with obj_handlerCamera
+		cameraShakeArray = []
 	
 	global.escapeActive = false
 	global.escapeTimer = 7200

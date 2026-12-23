@@ -1,4 +1,4 @@
-redAlpha = lerp(redAlpha, 1-min(distance_to_object(obj_player)/600, 1), 0.1)
+redAlpha = lerp(redAlpha, 1-min(distance_to_object(obj_player)/600, 1), 0.05)
 if sprite_index == spr_hipnatuese_intro
 {
 	x = lerp(x, obj_player.x + (sign(obj_player.x-x)*-192), 0.035)
@@ -19,15 +19,8 @@ if sprite_index == spr_hipnatuese_intro
 	exit
 }
 
-FMODSet3dPos(moveSnd, x, y)
-
-timer--
-if timer <= 0
-{
-	with create_coloraddAfterimage(sprite_index, image_index, x, y, image_xscale, 1, make_colour_hsv(current_time/33 mod 255, 255, 200))
-		image_yscale = other.image_yscale
-	timer = 5
-}
+if moveSnd >= 0
+	FMODSet3dPos(moveSnd, x, y)
 
 if image_alpha >= 1 && !(obj_player.state == scr_player_enterdoor || obj_player.state == scr_player_walkfront || instance_exists(obj_fadeout) || obj_player.state == -4)
 {

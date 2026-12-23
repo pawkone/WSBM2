@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_baconfiveFace",
+  "audioGroupId":{
+    "name":"ag_sound",
+    "path":"audiogroups/ag_sound",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":1,
+  "compressionQuality":0,
+  "conversionMode":0,
+  "duration":14.357142,
+  "exportDir":"",
+  "name":"sfx_baconfiveFace",
+  "parent":{
+    "name":"baconFive",
+    "path":"folders/Sounds/SFX/Charactes/baconFive.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_baconfiveFace.wav",
+  "volume":0.65,
+}

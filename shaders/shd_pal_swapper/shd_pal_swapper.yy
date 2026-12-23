@@ -3,8 +3,8 @@
   "%Name":"shd_pal_swapper",
   "name":"shd_pal_swapper",
   "parent":{
-    "name":"Retro Palette Swapper",
-    "path":"folders/Extensions/Retro Palette Swapper.yy",
+    "name":"Shaders",
+    "path":"folders/Shaders.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

@@ -1,5 +1,6 @@
 draw_set_alpha(image_alpha)
 draw_set_font(font_dialog)
+draw_set_halign(0)
 draw_set_valign(2)
 draw_rectangle_colour(x-4,540-36-string_height(text),x+string_width(text)+4,540-28,0,0,0,0,false)
 draw_text(x, 540-32, text)

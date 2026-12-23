@@ -1,3 +1,17 @@
+if obj_player.character == chars.baconfive
+{
+	event_user(0)
+	exit
+}
+
+timer--
+if timer <= 0
+{
+	with create_coloraddAfterimage(sprite_index, image_index, x, y, image_xscale, 1, make_colour_hsv(current_time/33 mod 255, 255, 200))
+		image_yscale = other.image_yscale
+	timer = 5
+}
+
 var _sin = ((sin(current_time/200)/1.5)+1.33)*1.33
 gpu_set_blendmode(bm_add)
 for (var i = 0; i < 24; i++)
