@@ -41,7 +41,7 @@ if playerupdate >= 2
 		    breakdance: obj_player.breakdancespeed >= 0.5 && obj_player.sprite_index == obj_player.sprites.breakdance,
 		}
 		if is_array(oldplayer.spr_pattern)
-			oldplayer.spr_pattern = oldplayer.spr_pattern[oldplayer.palIndex]
+			oldplayer.spr_pattern = oldplayer.spr_pattern[clamp(oldplayer.palIndex,0,array_length(oldplayer.spr_pattern)-1)]
 	}
 	var _prophunt = global.prophuntmode.active && instance_exists(obj_onlineProphunt)
 	var _isprop = _prophunt && global.prophuntmode.select >= 0
