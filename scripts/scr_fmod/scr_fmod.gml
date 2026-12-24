@@ -2740,274 +2740,118 @@ function fmod_sound_get_sync_point(_sound_ref, _point_index, _offset_type)
 	
 	return _return_value ?? new FmodSyncPoint();
 }
-
-function FmodStudioMemoryUsage() constructor {
-	inclusive = 0;
-	exclusive = 0;
-	sample_data = 0;
+function FmodStudioMemoryUsage() constructor
+{
+	inclusive = 0
+	exclusive = 0
+	sample_data = 0
 }
-
-function FmodStudioParameter() constructor {
-	value = 0;
-	final_value = 0;
+function FmodStudioParameter() constructor
+{
+	value = 0
+	final_value = 0
 }
-
-function FmodStudioParameterId() constructor {
-	data1 = 0;
-	data2 = 0;
+function FmodStudioParameterId() constructor
+{
+	data1 = 0
+	data2 = 0
 }
-
-/// @param {real} bus_ref
-/// @param {real} port_index
 function fmod_studio_bus_set_port_index(_bus_ref, _port_index)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _port_index, buffer_u64 ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_bus_set_port_index_multiplatform(_bus_ref, _args_buffer_address);
+	return fmod_studio_bus_set_port_index_multiplatform(_bus_ref, ext_pack_args([[_port_index, buffer_u64]]))
 }
-
-/// @param {real} bus_ref
-/// @returns {real} port_index
 function fmod_studio_bus_get_port_index(_bus_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bus_get_port_index_multiplatform(_bus_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_studio_bus_get_port_index_multiplatform(_bus_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} bus_ref
-/// @returns {struct.FmodCPUUsage}
 function fmod_studio_bus_get_cpu_usage(_bus_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bus_get_cpu_usage_multiplatform(_bus_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-
-	return _return_value ?? new FmodCPUUsage();
+	fmod_studio_bus_get_cpu_usage_multiplatform(_bus_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodCPUUsage()
 }
-
-/// @param {real} bus_ref
-/// @returns {struct.FmodStudioMemoryUsage}
 function fmod_studio_bus_get_memory_usage(_bus_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bus_get_memory_usage_multiplatform(_bus_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-
-	return _return_value ?? new FmodStudioMemoryUsage();
+	fmod_studio_bus_get_memory_usage_multiplatform(_bus_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioMemoryUsage()
 }
-
-function FmodCommandReplayCurrentCommand() constructor {
-	command_index = 0;
-	command_time = 0;
+function FmodCommandReplayCurrentCommand() constructor
+{
+	command_index = 0
+	command_time = 0
 }
-
-/// @param {real} command_replay_ref
-/// @returns {struct.FmodCommandReplayCurrentCommand}
 function fmod_studio_command_replay_get_current_command(_command_replay_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_command_replay_get_current_command_multiplatform(_command_replay_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-
-	return _return_value ?? new FmodCommandReplayCurrentCommand();
+	fmod_studio_command_replay_get_current_command_multiplatform(_command_replay_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodCommandReplayCurrentCommand()
 }
-
-function FmodCommandReplayCommandInfo() constructor {
-	command_name = "";
-	parent_command_index = 0;
-	frame_time = 0;
-	instance_type = 0;
-	output_type = 0;
-	instance_handle = 0;
-	output_handle = 0;
+function FmodCommandReplayCommandInfo() constructor
+{
+	command_name = ""
+	parent_command_index = 0
+	frame_time = 0
+	instance_type = 0
+	output_type = 0
+	instance_handle = 0
+	output_handle = 0
 }
-
-/// @param {real} command_replay_ref
-/// @param {real} command_index
-/// @returns {struct.FmodCommandReplayCommandInfo}
 function fmod_studio_command_replay_get_command_info(_command_replay_ref, _command_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_command_replay_get_command_info_multiplatform(_command_replay_ref, _command_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodCommandReplayCommandInfo();
+	fmod_studio_command_replay_get_command_info_multiplatform(_command_replay_ref, _command_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodCommandReplayCommandInfo()
 }
-
-/// @param {real} event_description_ref
-/// @returns {struct.FmodMinMaxDistance}
 function fmod_studio_event_description_get_min_max_distance(_event_description_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_min_max_distance_multiplatform(_event_description_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodMinMaxDistance();
+	fmod_studio_event_description_get_min_max_distance_multiplatform(_event_description_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodMinMaxDistance()
 }
-
-
-function FmodStudioUserProperty() constructor {
-	name = "";
-	type = FMOD_STUDIO_USER_PROPERTY_TYPE.BOOLEAN;
-	string_value = "";
-	int_value = 0;
-	bool_value = false;
+function FmodStudioUserProperty() constructor
+{
+	name = ""
+	type = FMOD_STUDIO_USER_PROPERTY_TYPE.BOOLEAN
+	string_value = ""
+	int_value = 0
+	bool_value = false
 	float_value = 1.0
 }
-
-
-/// @param {real} event_description_ref
-/// @param {string} name
-function fmod_studio_event_description_get_user_property(_event_description_ref, _name) {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_user_property_multiplatform(_event_description_ref, _name, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioUserProperty();
+function fmod_studio_event_description_get_user_property(_event_description_ref, _name)
+{
+	fmod_studio_event_description_get_user_property_multiplatform(_event_description_ref, _name, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioUserProperty()
 }
-
-/// @param {real} event_description_ref
-/// @param {real} index
-function fmod_studio_event_description_get_user_property_by_index(_event_description_ref, _index) {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_user_property_by_index_multiplatform(_event_description_ref, _index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioUserProperty();
+function fmod_studio_event_description_get_user_property_by_index(_event_description_ref, _index)
+{
+	fmod_studio_event_description_get_user_property_by_index_multiplatform(_event_description_ref, _index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioUserProperty()
 }
-
-function FmodStudioEventInstanceVolume() constructor {
-	volume = 0;
-	final_volume = 0;
+function FmodStudioEventInstanceVolume() constructor
+{
+	volume = 0
+	final_volume = 0
 }
-
-/// @param {real} event_instance_ref
-/// @returns {struct.FmodStudioEventInstanceVolume}
 function fmod_studio_event_instance_get_volume(_event_instance_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_volume_multiplatform(_event_instance_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioEventInstanceVolume();
+	fmod_studio_event_instance_get_volume_multiplatform(_event_instance_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioEventInstanceVolume()
 }
-
-/// @param {real} event_instance_ref
-/// @param {struct.Fmod3DAttributes} attributes
 function fmod_studio_event_instance_set_3d_attributes(_event_instance_ref, _attributes)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _attributes, buffer_f32 ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_event_instance_set_3d_attributes_multiplatform(_event_instance_ref, _args_buffer_address);
+	return fmod_studio_event_instance_set_3d_attributes_multiplatform(_event_instance_ref, ext_pack_args([[_attributes, buffer_f32]]))
 }
-
-/// @param {real} event_instance_ref
-/// @returns {struct.Fmod3DAttributes}
 function fmod_studio_event_instance_get_3d_attributes(_event_instance_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_3d_attributes_multiplatform(_event_instance_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new Fmod3DAttributes();
+	fmod_studio_event_instance_get_3d_attributes_multiplatform(_event_instance_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new Fmod3DAttributes()
 }
-
-/// @param {real} event_instance_ref
-/// @returns {struct.FmodMinMaxDistance}
 function fmod_studio_event_instance_get_min_max_distance(_event_instance_ref)
-{	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_min_max_distance_multiplatform(_event_instance_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodMinMaxDistance();
+{
+	fmod_studio_event_instance_get_min_max_distance_multiplatform(_event_instance_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodMinMaxDistance()
 }
-
-/// @param {real} event_instance_ref
-/// @param {string} name
-/// @returns {struct.FmodStudioParameter}
 function fmod_studio_event_instance_get_parameter_by_name(_event_instance_ref, _name)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_parameter_by_name_multiplatform(_event_instance_ref, _name, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameter();
+	fmod_studio_event_instance_get_parameter_by_name_multiplatform(_event_instance_ref, _name, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameter()
 }
 function fmod_studio_event_instance_set_parameter_by_name(_event_instance_ref, _name, _value, _ignore_seek_speed = false)
 {
@@ -3047,7 +2891,6 @@ function fmod_studio_system_set_listener_attributes(_listener_index, _attributes
 		array_push(_args, [_attenuation, buffer_f32])
 	return fmod_studio_system_set_listener_attributes_multiplatform(_listener_index, ext_pack_args(_args))
 }
-
 function FmodStudioListenerAttributes() constructor
 {
 	attributes = new Fmod3DAttributes()
