@@ -1,61 +1,50 @@
-// feather ignore GM1003
-
-#region Core Definitions
-
-/* FMOD constants */
-
-#macro FMOD_VERSION    0x00020306                     /* 0xaaaabbcc -> aaaa = product version, bb = major version, cc = minor version.*/
 enum FMOD_DEBUG_FLAGS 
 {
-	LEVEL_NONE          = 0x00000000,
-	LEVEL_ERROR         = 0x00000001,
-	LEVEL_WARNING       = 0x00000002,
-	LEVEL_LOG           = 0x00000004,
-	TYPE_MEMORY         = 0x00000100,
-	TYPE_FILE           = 0x00000200,
-	TYPE_CODEC          = 0x00000400,
-	TYPE_TRACE          = 0x00000800,
-	DISPLAY_TIMESTAMPS  = 0x00010000,
+	LEVEL_NONE = 0x00000000,
+	LEVEL_ERROR = 0x00000001,
+	LEVEL_WARNING = 0x00000002,
+	LEVEL_LOG = 0x00000004,
+	TYPE_MEMORY = 0x00000100,
+	TYPE_FILE = 0x00000200,
+	TYPE_CODEC = 0x00000400,
+	TYPE_TRACE = 0x00000800,
+	DISPLAY_TIMESTAMPS = 0x00010000,
 	DISPLAY_LINENUMBERS = 0x00020000,
-	DISPLAY_THREAD      = 0x00040000,
+	DISPLAY_THREAD = 0x00040000
 }
-
 enum FMOD_MEMORY_TYPE 
 {
-	NORMAL			= 0x00000000,
-	STREAM_FILE		= 0x00000001,
-	STREAM_DECODE	= 0x00000002,
-	SAMPLEDATA		= 0x00000004,
-	DSP_BUFFER		= 0x00000008,
-	PLUGIN			= 0x00000010,
-	PERSISTENT		= 0x00200000,
-	ALL				= 0xFFFFFFFF,
+	NORMAL = 0x00000000,
+	STREAM_FILE = 0x00000001,
+	STREAM_DECODE = 0x00000002,
+	SAMPLEDATA = 0x00000004,
+	DSP_BUFFER = 0x00000008,
+	PLUGIN = 0x00000010,
+	PERSISTENT = 0x00200000,
+	ALL = 0xFFFFFFFF
 }
-
 enum FMOD_INIT 
 {
-	NORMAL					= 0x00000000,
-	STREAM_FROM_UPDATE		= 0x00000001,
-	MIX_FROM_UPDATE			= 0x00000002,
-	RIGHTHANDED_3D			= 0x00000004,
-	CLIP_OUTPUT				= 0x00000008,
-	CHANNEL_LOWPASS			= 0x00000100,
-	CHANNEL_DISTANCEFILTER	= 0x00000200,
-	PROFILE_ENABLE			= 0x00010000,
-	VOL0_BECOMES_VIRTUAL	= 0x00020000,
-	GEOMETRY_USECLOSEST		= 0x00040000,
-	PREFER_DOLBY_DOWNMIX	= 0x00080000,
-	THREAD_UNSAFE			= 0x00100000,
-	PROFILE_METER_ALL		= 0x00200000,
-	MEMORY_TRACKING			= 0x00400000
+	NORMAL = 0x00000000,
+	STREAM_FROM_UPDATE = 0x00000001,
+	MIX_FROM_UPDATE = 0x00000002,
+	RIGHTHANDED_3D = 0x00000004,
+	CLIP_OUTPUT = 0x00000008,
+	CHANNEL_LOWPASS = 0x00000100,
+	CHANNEL_DISTANCEFILTER = 0x00000200,
+	PROFILE_ENABLE = 0x00010000,
+	VOL0_BECOMES_VIRTUAL = 0x00020000,
+	GEOMETRY_USECLOSEST = 0x00040000,
+	PREFER_DOLBY_DOWNMIX = 0x00080000,
+	THREAD_UNSAFE = 0x00100000,
+	PROFILE_METER_ALL = 0x00200000,
+	MEMORY_TRACKING = 0x00400000
 }
-
 enum FMOD_DRIVER_STATE 
 {
-	CONNECTED	= 0x00000001,
-	DEFAULT		= 0x00000002,
+	CONNECTED = 0x00000001,
+	DEFAULT = 0x00000002
 }
-
 enum FMOD_TIMEUNIT 
 {
 	MS = 0x00000001,
@@ -67,210 +56,164 @@ enum FMOD_TIMEUNIT
 	MODROW = 0x00000200,
 	MODPATTERN = 0x00000400
 }
-
 enum FMOD_SYSTEM_CALLBACK 
 {
-	DEVICELISTCHANGED      = 0x00000001,
-	DEVICELOST             = 0x00000002,
+	DEVICELISTCHANGED = 0x00000001,
+	DEVICELOST = 0x00000002,
 	MEMORYALLOCATIONFAILED = 0x00000004,
-	THREADCREATED          = 0x00000008,
-	BADDSPCONNECTION       = 0x00000010,
-	PREMIX                 = 0x00000020,
-	POSTMIX                = 0x00000040,
-	ERROR                  = 0x00000080,
-	MIDMIX                 = 0x00000100,
-	THREADDESTROYED        = 0x00000200,
-	PREUPDATE              = 0x00000400,
-	POSTUPDATE             = 0x00000800,
-	RECORDLISTCHANGED      = 0x00001000,
-	BUFFEREDNOMIX          = 0x00002000,
-	DEVICEREINITIALIZE     = 0x00004000,
-	OUTPUTUNDERRUN         = 0x00008000,
-	RECORDPOSITIONCHANGED  = 0x00010000,
-	ALL                    = 0xFFFFFFFF
+	THREADCREATED = 0x00000008,
+	BADDSPCONNECTION = 0x00000010,
+	PREMIX = 0x00000020,
+	POSTMIX = 0x00000040,
+	ERROR = 0x00000080,
+	MIDMIX = 0x00000100,
+	THREADDESTROYED = 0x00000200,
+	PREUPDATE = 0x00000400,
+	POSTUPDATE = 0x00000800,
+	RECORDLISTCHANGED = 0x00001000,
+	BUFFEREDNOMIX = 0x00002000,
+	DEVICEREINITIALIZE = 0x00004000,
+	OUTPUTUNDERRUN = 0x00008000,
+	RECORDPOSITIONCHANGED = 0x00010000,
+	ALL = 0xFFFFFFFF
 }
-
 enum FMOD_MODE
 {
-	DEFAULT							= 0x00000000,
-	LOOP_OFF						= 0x00000001,
-	LOOP_NORMAL						= 0x00000002,
-	LOOP_BIDI						= 0x00000004,
-	AS_2D							= 0x00000008,
-	AS_3D							= 0x00000010,
-	CREATESTREAM					= 0x00000080,
-	CREATESAMPLE					= 0x00000100,
-	CREATECOMPRESSEDSAMPLE			= 0x00000200,
-	OPENUSER						= 0x00000400,
-	OPENMEMORY						= 0x00000800,
-	OPENMEMORY_POINT				= 0x10000000,
-	OPENRAW							= 0x00001000,
-	OPENONLY						= 0x00002000,
-	ACCURATETIME					= 0x00004000,
-	MPEGSEARCH						= 0x00008000,
-	NONBLOCKING						= 0x00010000,
-	UNIQUE							= 0x00020000,
-	AS_3D_HEADRELATIVE				= 0x00040000,
-	AS_3D_WORLDRELATIVE				= 0x00080000,
-	AS_3D_INVERSEROLLOFF			= 0x00100000,
-	AS_3D_LINEARROLLOFF				= 0x00200000,
-	AS_3D_LINEARSQUAREROLLOFF		= 0x00400000,
-	AS_3D_INVERSETAPEREDROLLOFF		= 0x00800000,
-	AS_3D_CUSTOMROLLOFF				= 0x04000000,
-	AS_3D_IGNOREGEOMETRY			= 0x40000000,
-	IGNORETAGS						= 0x02000000,
-	LOWMEM							= 0x08000000,
-	MODEVIRTUAL_PLAYFROMSTART		= 0x80000000,
+	DEFAULT = 0x00000000,
+	LOOP_OFF = 0x00000001,
+	LOOP_NORMAL = 0x00000002,
+	LOOP_BIDI = 0x00000004,
+	AS_2D = 0x00000008,
+	AS_3D = 0x00000010,
+	CREATESTREAM = 0x00000080,
+	CREATESAMPLE = 0x00000100,
+	CREATECOMPRESSEDSAMPLE = 0x00000200,
+	OPENUSER = 0x00000400,
+	OPENMEMORY = 0x00000800,
+	OPENMEMORY_POINT = 0x10000000,
+	OPENRAW = 0x00001000,
+	OPENONLY = 0x00002000,
+	ACCURATETIME = 0x00004000,
+	MPEGSEARCH = 0x00008000,
+	NONBLOCKING = 0x00010000,
+	UNIQUE = 0x00020000,
+	AS_3D_HEADRELATIVE = 0x00040000,
+	AS_3D_WORLDRELATIVE = 0x00080000,
+	AS_3D_INVERSEROLLOFF = 0x00100000,
+	AS_3D_LINEARROLLOFF = 0x00200000,
+	AS_3D_LINEARSQUAREROLLOFF = 0x00400000,
+	AS_3D_INVERSETAPEREDROLLOFF = 0x00800000,
+	AS_3D_CUSTOMROLLOFF = 0x04000000,
+	AS_3D_IGNOREGEOMETRY = 0x40000000,
+	IGNORETAGS = 0x02000000,
+	LOWMEM = 0x08000000,
+	MODEVIRTUAL_PLAYFROMSTART = 0x80000000
 }
-
 enum FMOD_CHANNELMASK
 {
-	FRONT_LEFT				= 0x00000001,
-	FRONT_RIGHT				= 0x00000002,
-	FRONT_CENTER			= 0x00000004,
-	LOW_FREQUENCY			= 0x00000008,
-	SURROUND_LEFT			= 0x00000010,
-	SURROUND_RIGHT			= 0x00000020,
-	BACK_LEFT				= 0x00000040,
-	BACK_RIGHT				= 0x00000080,
-	BACK_CENTER				= 0x00000100,
-	MONO					= (FMOD_CHANNELMASK.FRONT_LEFT),
-	STEREO					= (FMOD_CHANNELMASK.FRONT_LEFT | FMOD_CHANNELMASK.FRONT_RIGHT),
-	LRC						= (FMOD_CHANNELMASK.STEREO | FMOD_CHANNELMASK.FRONT_CENTER),
-	QUAD					= (FMOD_CHANNELMASK.STEREO | FMOD_CHANNELMASK.SURROUND_LEFT | FMOD_CHANNELMASK.SURROUND_RIGHT),
-	SURROUND				= (FMOD_CHANNELMASK.LRC | FMOD_CHANNELMASK.SURROUND_LEFT | FMOD_CHANNELMASK.SURROUND_RIGHT),
-	SURROUND_5POINT1		= (FMOD_CHANNELMASK.SURROUND | FMOD_CHANNELMASK.LOW_FREQUENCY),
-	SURROUND_5POINT1_REARS	= (FMOD_CHANNELMASK.LRC | FMOD_CHANNELMASK.LOW_FREQUENCY | FMOD_CHANNELMASK.BACK_LEFT | FMOD_CHANNELMASK.BACK_RIGHT),
-	SURROUND_7POINT0		= (FMOD_CHANNELMASK.SURROUND | FMOD_CHANNELMASK.BACK_LEFT | FMOD_CHANNELMASK.BACK_RIGHT),
-	SURROUND_7POINT1		= (FMOD_CHANNELMASK.SURROUND_7POINT0 | FMOD_CHANNELMASK.LOW_FREQUENCY ),
+	FRONT_LEFT = 0x00000001,
+	FRONT_RIGHT = 0x00000002,
+	FRONT_CENTER = 0x00000004,
+	LOW_FREQUENCY = 0x00000008,
+	SURROUND_LEFT = 0x00000010,
+	SURROUND_RIGHT = 0x00000020,
+	BACK_LEFT = 0x00000040,
+	BACK_RIGHT = 0x00000080,
+	BACK_CENTER = 0x00000100,
+	MONO = (FMOD_CHANNELMASK.FRONT_LEFT),
+	STEREO = (FMOD_CHANNELMASK.FRONT_LEFT | FMOD_CHANNELMASK.FRONT_RIGHT),
+	LRC = (FMOD_CHANNELMASK.STEREO | FMOD_CHANNELMASK.FRONT_CENTER),
+	QUAD = (FMOD_CHANNELMASK.STEREO | FMOD_CHANNELMASK.SURROUND_LEFT | FMOD_CHANNELMASK.SURROUND_RIGHT),
+	SURROUND = (FMOD_CHANNELMASK.LRC | FMOD_CHANNELMASK.SURROUND_LEFT | FMOD_CHANNELMASK.SURROUND_RIGHT),
+	SURROUND_5POINT1 = (FMOD_CHANNELMASK.SURROUND | FMOD_CHANNELMASK.LOW_FREQUENCY),
+	SURROUND_5POINT1_REARS = (FMOD_CHANNELMASK.LRC | FMOD_CHANNELMASK.LOW_FREQUENCY | FMOD_CHANNELMASK.BACK_LEFT | FMOD_CHANNELMASK.BACK_RIGHT),
+	SURROUND_7POINT0 = (FMOD_CHANNELMASK.SURROUND | FMOD_CHANNELMASK.BACK_LEFT | FMOD_CHANNELMASK.BACK_RIGHT),
+	SURROUND_7POINT1 = (FMOD_CHANNELMASK.SURROUND_7POINT0 | FMOD_CHANNELMASK.LOW_FREQUENCY)
 }
-
 enum FMOD_PORT_INDEX
 {
-	NONE                        = 0xFFFFFFFFFFFFFFFF,
-	FLAG_VR_CONTROLLER          = 0x1000000000000000,
+	NONE = 0xFFFFFFFFFFFFFFFF,
+	FLAG_VR_CONTROLLER = 0x1000000000000000
 }
-
 enum FMOD_THREAD_PRIORITY
 {
-	/* Platform specific priority range */
-	PLATFORM_MIN           = (-32 * 1024),
-	PLATFORM_MAX           = ( 32 * 1024),
-	/* Platform agnostic priorities, maps internally to platform specific value */
-	DEFAULT                = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 1),
-	LOW                    = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 2),
-	MEDIUM                 = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 3),
-	HIGH                   = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 4),
-	VERY_HIGH              = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 5),
-	EXTREME                = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 6),
-	CRITICAL               = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 7),
-	/* Thread defaults */
-	MIXER                  = FMOD_THREAD_PRIORITY.EXTREME,
-	FEEDER                 = FMOD_THREAD_PRIORITY.CRITICAL,
-	STREAM                 = FMOD_THREAD_PRIORITY.VERY_HIGH,
-	FILE                   = FMOD_THREAD_PRIORITY.HIGH,
-	NONBLOCKING            = FMOD_THREAD_PRIORITY.HIGH,
-	RECORD                 = FMOD_THREAD_PRIORITY.HIGH,
-	GEOMETRY               = FMOD_THREAD_PRIORITY.LOW,
-	PROFILER               = FMOD_THREAD_PRIORITY.MEDIUM,
-	STUDIO_UPDATE          = FMOD_THREAD_PRIORITY.MEDIUM,
-	STUDIO_LOAD_BANK       = FMOD_THREAD_PRIORITY.MEDIUM,
-	STUDIO_LOAD_SAMPLE     = FMOD_THREAD_PRIORITY.MEDIUM,
-	CONVOLUTION1           = FMOD_THREAD_PRIORITY.VERY_HIGH,
-	CONVOLUTION2           = FMOD_THREAD_PRIORITY.VERY_HIGH
+	PLATFORM_MIN = (-32 * 1024),
+	PLATFORM_MAX = (32 * 1024),
+	DEFAULT = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 1),
+	LOW = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 2),
+	MEDIUM = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 3),
+	HIGH = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 4),
+	VERY_HIGH = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 5),
+	EXTREME = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 6),
+	CRITICAL = (FMOD_THREAD_PRIORITY.PLATFORM_MIN - 7),
+	MIXER = FMOD_THREAD_PRIORITY.EXTREME,
+	FEEDER = FMOD_THREAD_PRIORITY.CRITICAL,
+	STREAM = FMOD_THREAD_PRIORITY.VERY_HIGH,
+	FILE = FMOD_THREAD_PRIORITY.HIGH,
+	NONBLOCKING = FMOD_THREAD_PRIORITY.HIGH,
+	RECORD = FMOD_THREAD_PRIORITY.HIGH,
+	GEOMETRY = FMOD_THREAD_PRIORITY.LOW,
+	PROFILER = FMOD_THREAD_PRIORITY.MEDIUM,
+	STUDIO_UPDATE = FMOD_THREAD_PRIORITY.MEDIUM,
+	STUDIO_LOAD_BANK = FMOD_THREAD_PRIORITY.MEDIUM,
+	STUDIO_LOAD_SAMPLE = FMOD_THREAD_PRIORITY.MEDIUM,
+	CONVOLUTION1 = FMOD_THREAD_PRIORITY.VERY_HIGH,
+	CONVOLUTION2 = FMOD_THREAD_PRIORITY.VERY_HIGH
 }
-
 enum FMOD_THREAD_STACK_SIZE
 {
-	DEFAULT              = 0,
-	MIXER                = (80  * 1024),
-	FEEDER               = (16  * 1024),
-	STREAM               = (96  * 1024),
-	FILE                 = (64  * 1024),
-	NONBLOCKING          = (112 * 1024),
-	RECORD               = (16  * 1024),
-	GEOMETRY             = (48  * 1024),
-	PROFILER             = (128 * 1024),
-	STUDIO_UPDATE        = (96  * 1024),
-	STUDIO_LOAD_BANK     = (96  * 1024),
-	STUDIO_LOAD_SAMPLE   = (96  * 1024),
-	CONVOLUTION1         = (16  * 1024),
-	CONVOLUTION2         = (16  * 1024),	
+	DEFAULT = 0,
+	MIXER = (80 * 1024),
+	FEEDER = (16 * 1024),
+	STREAM = (96 * 1024),
+	FILE = (64 * 1024),
+	NONBLOCKING = (112 * 1024),
+	RECORD = (16 * 1024),
+	GEOMETRY = (48 * 1024),
+	PROFILER = (128 * 1024),
+	STUDIO_UPDATE = (96 * 1024),
+	STUDIO_LOAD_BANK = (96 * 1024),
+	STUDIO_LOAD_SAMPLE = (96 * 1024),
+	CONVOLUTION1 = (16 * 1024),
+	CONVOLUTION2 = (16 * 1024)
 }
-
 enum FMOD_THREAD_AFFINITY
 {
-	/* Platform agnostic thread groupings */
-	GROUP_DEFAULT          = 0x4000000000000000,
-	GROUP_A                = 0x4000000000000001,
-	GROUP_B                = 0x4000000000000002,
-	GROUP_C                = 0x4000000000000003,
-	/* Thread defaults */ 
-	MIXER                  = FMOD_THREAD_AFFINITY.GROUP_A,
-	FEEDER                 = FMOD_THREAD_AFFINITY.GROUP_C,
-	STREAM                 = FMOD_THREAD_AFFINITY.GROUP_C,
-	FILE                   = FMOD_THREAD_AFFINITY.GROUP_C,
-	NONBLOCKING            = FMOD_THREAD_AFFINITY.GROUP_C,
-	RECORD                 = FMOD_THREAD_AFFINITY.GROUP_C,
-	GEOMETRY               = FMOD_THREAD_AFFINITY.GROUP_C,
-	PROFILER               = FMOD_THREAD_AFFINITY.GROUP_C,
-	STUDIO_UPDATE          = FMOD_THREAD_AFFINITY.GROUP_B,
-	STUDIO_LOAD_BANK       = FMOD_THREAD_AFFINITY.GROUP_C,
-	STUDIO_LOAD_SAMPLE     = FMOD_THREAD_AFFINITY.GROUP_C,
-	CONVOLUTION1           = FMOD_THREAD_AFFINITY.GROUP_C,
-	CONVOLUTION2           = FMOD_THREAD_AFFINITY.GROUP_C,
-	/* Core mask, valid up to 1 << 62 */
-	CORE_ALL               = 0,
-	CORE_0                 = (1 << 0),
-	CORE_1                 = (1 << 1),
-	CORE_2                 = (1 << 2),
-	CORE_3                 = (1 << 3),
-	CORE_4                 = (1 << 4),
-	CORE_5                 = (1 << 5),
-	CORE_6                 = (1 << 6),
-	CORE_7                 = (1 << 7),
-	CORE_8                 = (1 << 8),
-	CORE_9                 = (1 << 9),
-	CORE_10                = (1 << 10),
-	CORE_11                = (1 << 11),
-	CORE_12                = (1 << 12),
-	CORE_13                = (1 << 13),
-	CORE_14                = (1 << 14),
-	CORE_15                = (1 << 15),
+	GROUP_DEFAULT = 0x4000000000000000,
+	GROUP_A = 0x4000000000000001,
+	GROUP_B = 0x4000000000000002,
+	GROUP_C = 0x4000000000000003,
+	MIXER = FMOD_THREAD_AFFINITY.GROUP_A,
+	FEEDER = FMOD_THREAD_AFFINITY.GROUP_C,
+	STREAM = FMOD_THREAD_AFFINITY.GROUP_C,
+	FILE = FMOD_THREAD_AFFINITY.GROUP_C,
+	NONBLOCKING = FMOD_THREAD_AFFINITY.GROUP_C,
+	RECORD = FMOD_THREAD_AFFINITY.GROUP_C,
+	GEOMETRY = FMOD_THREAD_AFFINITY.GROUP_C,
+	PROFILER = FMOD_THREAD_AFFINITY.GROUP_C,
+	STUDIO_UPDATE = FMOD_THREAD_AFFINITY.GROUP_B,
+	STUDIO_LOAD_BANK = FMOD_THREAD_AFFINITY.GROUP_C,
+	STUDIO_LOAD_SAMPLE = FMOD_THREAD_AFFINITY.GROUP_C,
+	CONVOLUTION1 = FMOD_THREAD_AFFINITY.GROUP_C,
+	CONVOLUTION2 = FMOD_THREAD_AFFINITY.GROUP_C,
+	CORE_ALL = 0,
+	CORE_0 = (1 << 0),
+	CORE_1 = (1 << 1),
+	CORE_2 = (1 << 2),
+	CORE_3 = (1 << 3),
+	CORE_4 = (1 << 4),
+	CORE_5 = (1 << 5),
+	CORE_6 = (1 << 6),
+	CORE_7 = (1 << 7),
+	CORE_8 = (1 << 8),
+	CORE_9 = (1 << 9),
+	CORE_10 = (1 << 10),
+	CORE_11 = (1 << 11),
+	CORE_12 = (1 << 12),
+	CORE_13 = (1 << 13),
+	CORE_14 = (1 << 14),
+	CORE_15 = (1 << 15)
 }
-
-/* Preset for struct.FmodReverbProperties */
-
-#macro FMOD_PRESET_OFF                             { decay_time:  1000, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio: 100, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:    20, early_late_mix:  96, wet_level: -80.0 }
-#macro FMOD_PRESET_GENERIC                         { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  83, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut: 14500, early_late_mix:  96, wet_level:  -8.0 }
-#macro FMOD_PRESET_PADDEDCELL                      { decay_time:   170, early_delay:   1, late_delay:   2, hf_reference: 5000, hf_decay_ratio:  10, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:   160, early_late_mix:  84, wet_level:  -7.8 }
-#macro FMOD_PRESET_ROOM                            { decay_time:   400, early_delay:   2, late_delay:   3, hf_reference: 5000, hf_decay_ratio:  83, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  6050, early_late_mix:  88, wet_level:  -9.4 }
-#macro FMOD_PRESET_BATHROOM                        { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  54, diffusion: 100, density:  60, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  2900, early_late_mix:  83, wet_level:   0.5 }
-#macro FMOD_PRESET_LIVINGROOM                      { decay_time:   500, early_delay:   3, late_delay:   4, hf_reference: 5000, hf_decay_ratio:  10, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:   160, early_late_mix:  58, wet_level: -19.0 }
-#macro FMOD_PRESET_STONEROOM                       { decay_time:  2300, early_delay:  12, late_delay:  17, hf_reference: 5000, hf_decay_ratio:  64, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  7800, early_late_mix:  71, wet_level:  -8.5 }
-#macro FMOD_PRESET_AUDITORIUM                      { decay_time:  4300, early_delay:  20, late_delay:  30, hf_reference: 5000, hf_decay_ratio:  59, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  5850, early_late_mix:  64, wet_level: -11.7 }
-#macro FMOD_PRESET_CONCERTHALL                     { decay_time:  3900, early_delay:  20, late_delay:  29, hf_reference: 5000, hf_decay_ratio:  70, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  5650, early_late_mix:  80, wet_level:  -9.8 }
-#macro FMOD_PRESET_CAVE                            { decay_time:  2900, early_delay:  15, late_delay:  22, hf_reference: 5000, hf_decay_ratio: 100, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut: 20000, early_late_mix:  59, wet_level: -11.3 }
-#macro FMOD_PRESET_ARENA                           { decay_time:  7200, early_delay:  20, late_delay:  30, hf_reference: 5000, hf_decay_ratio:  33, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  4500, early_late_mix:  80, wet_level:  -9.6 }
-#macro FMOD_PRESET_HANGAR                          { decay_time: 10000, early_delay:  20, late_delay:  30, hf_reference: 5000, hf_decay_ratio:  23, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  3400, early_late_mix:  72, wet_level:  -7.4 }
-#macro FMOD_PRESET_CARPETTEDHALLWAY                { decay_time:   300, early_delay:   2, late_delay:  30, hf_reference: 5000, hf_decay_ratio:  10, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:   500, early_late_mix:  56, wet_level: -24.0 }
-#macro FMOD_PRESET_HALLWAY                         { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  59, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  7800, early_late_mix:  87, wet_level:  -5.5 }
-#macro FMOD_PRESET_STONECORRIDOR                   { decay_time:   270, early_delay:  13, late_delay:  20, hf_reference: 5000, hf_decay_ratio:  79, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  9000, early_late_mix:  86, wet_level:  -6.0 }
-#macro FMOD_PRESET_ALLEY                           { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  86, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  8300, early_late_mix:  80, wet_level:  -9.8 }
-#macro FMOD_PRESET_FOREST                          { decay_time:  1500, early_delay: 162, late_delay:  88, hf_reference: 5000, hf_decay_ratio:  54, diffusion:  79, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:   760, early_late_mix:  94, wet_level: -12.3 }
-#macro FMOD_PRESET_CITY                            { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  67, diffusion:  50, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  4050, early_late_mix:  66, wet_level: -26.0 }
-#macro FMOD_PRESET_MOUNTAINS                       { decay_time:  1500, early_delay: 300, late_delay: 100, hf_reference: 5000, hf_decay_ratio:  21, diffusion:  27, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  1220, early_late_mix:  82, wet_level: -24.0 }
-#macro FMOD_PRESET_QUARRY                          { decay_time:  1500, early_delay:  61, late_delay:  25, hf_reference: 5000, hf_decay_ratio:  83, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  3400, early_late_mix: 100, wet_level:  -5.0 }
-#macro FMOD_PRESET_PLAIN                           { decay_time:  1500, early_delay: 179, late_delay: 100, hf_reference: 5000, hf_decay_ratio:  50, diffusion:  21, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  1670, early_late_mix:  65, wet_level: -28.0 }
-#macro FMOD_PRESET_PARKINGLOT                      { decay_time:  1700, early_delay:   8, late_delay:  12, hf_reference: 5000, hf_decay_ratio: 100, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut: 20000, early_late_mix:  56, wet_level: -19.5 }
-#macro FMOD_PRESET_SEWERPIPE                       { decay_time:  2800, early_delay:  14, late_delay:  21, hf_reference: 5000, hf_decay_ratio:  14, diffusion:  80, density:  60, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:  3400, early_late_mix:  66, wet_level:   1.2 }
-#macro FMOD_PRESET_UNDERWATER                      { decay_time:  1500, early_delay:   7, late_delay:  11, hf_reference: 5000, hf_decay_ratio:  10, diffusion: 100, density: 100, low_shelf_frequency: 250, low_shelf_gain: 0, high_cut:   500, early_late_mix:  92, wet_level:   7.0 }
-
-#macro FMOD_MAX_CHANNEL_WIDTH                      32
-#macro FMOD_MAX_SYSTEMS                            8
-#macro FMOD_MAX_LISTENERS                          8
-#macro FMOD_REVERB_MAXINSTANCES                    4
-
 enum FMOD_THREAD_TYPE
 {
     MIXER,
@@ -286,10 +229,8 @@ enum FMOD_THREAD_TYPE
     STUDIO_LOAD_SAMPLE,
     CONVOLUTION1,
     CONVOLUTION2,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_RESULT
 {
 	OK,
@@ -373,17 +314,14 @@ enum FMOD_RESULT
     ERR_ALREADY_LOCKED,
     ERR_NOT_LOCKED,
     ERR_RECORD_DISCONNECTED,
-    ERR_TOOMANYSAMPLES,
-};
-
+    ERR_TOOMANYSAMPLES
+}
 enum FMOD_CHANNELCONTROL_TYPE
 {
     CHANNEL,
     CHANNELGROUP,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_OUTPUTTYPE
 {
     AUTODETECT,
@@ -407,17 +345,14 @@ enum FMOD_OUTPUTTYPE
     AAUDIO,
     AUDIOWORKLET,
     PHASE,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_DEBUG_MODE
 {
     TTY,
     FILE,
-    CALLBACK,
-};
-
+    CALLBACK
+}
 enum FMOD_SPEAKERMODE
 {
     DEFAULT,
@@ -429,10 +364,8 @@ enum FMOD_SPEAKERMODE
     _5POINT1,
     _7POINT1,
     _7POINT1POINT4,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_SPEAKER
 {
     NONE = -1,
@@ -448,10 +381,8 @@ enum FMOD_SPEAKER
     TOP_FRONT_RIGHT,
     TOP_BACK_LEFT,
     TOP_BACK_RIGHT,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_CHANNELORDER
 {
     DEFAULT,
@@ -460,19 +391,15 @@ enum FMOD_CHANNELORDER
     ALLMONO,
     ALLSTEREO,
     ALSA,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_PLUGINTYPE
 {
     OUTPUT,
     CODEC,
     DSP,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_SOUND_TYPE
 {
     UNKNOWN,
@@ -500,10 +427,8 @@ enum FMOD_SOUND_TYPE
     MEDIACODEC,
     FADPCM,
     OPUS,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_SOUND_FORMAT
 {
     NONE,
@@ -513,10 +438,8 @@ enum FMOD_SOUND_FORMAT
     PCM32,
     PCMFLOAT,
     BITSTREAM,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_OPENSTATE
 {
     READY,
@@ -527,37 +450,29 @@ enum FMOD_OPENSTATE
     SEEKING,
     PLAYING,
     SETPOSITION,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_SOUNDGROUP_BEHAVIOR
 {
     FAIL,
     MUTE,
     STEALLOWEST,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_CHANNELCONTROL_CALLBACK_TYPE
 {
     END,
     VIRTUALVOICE,
     SYNCPOINT,
     OCCLUSION,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_CHANNELCONTROL_DSP_INDEX
 {
-    HEAD     = -1,
-    FADER    = -2,
-    TAIL     = -3,
-
-};
-
+    HEAD = -1,
+    FADER = -2,
+    TAIL = -3
+}
 enum FMOD_ERRORCALLBACK_INSTANCETYPE
 {
     NONE,
@@ -578,9 +493,8 @@ enum FMOD_ERRORCALLBACK_INSTANCETYPE
     STUDIO_BUS,
     STUDIO_VCA,
     STUDIO_BANK,
-    STUDIO_COMMANDREPLAY,
-};
-
+    STUDIO_COMMANDREPLAY
+}
 enum FMOD_DSP_RESAMPLER
 {
     DEFAULT,
@@ -588,27 +502,21 @@ enum FMOD_DSP_RESAMPLER
     LINEAR,
     CUBIC,
     SPLINE,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_DSP_CALLBACK_TYPE
 {
     DATAPARAMETERRELEASE,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_DSPCONNECTION_TYPE
 {
     STANDARD,
     SIDECHAIN,
     SEND,
     SEND_SIDECHAIN,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_TAGTYPE
 {
     UNKNOWN,
@@ -622,10 +530,8 @@ enum FMOD_TAGTYPE
     PLAYLIST,
     FMOD,
     USER,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_TAGDATATYPE
 {
     BINARY,
@@ -635,10 +541,8 @@ enum FMOD_TAGDATATYPE
     STRING_UTF16,
     STRING_UTF16BE,
     STRING_UTF8,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_PORT_TYPE
 {
     MUSIC,
@@ -648,26 +552,14 @@ enum FMOD_PORT_TYPE
     PERSONAL,
     VIBRATION,
     AUX,
-
-    MAX,
-};
-
-/* Codec constants */
-
-#macro FMOD_CODEC_PLUGIN_VERSION 1
-
+    MAX
+}
 enum FMOD_CODEC_SEEK_METHOD 
 {
-	SET      = 0,
-	CURRENT  = 1,
-	END      = 2,
+	SET = 0,
+	CURRENT = 1,
+	END = 2
 }
-
-/* DSP Constants */
-
-#macro FMOD_PLUGIN_SDK_VERSION             110
-#macro FMOD_DSP_GETPARAM_VALUESTR_LENGTH   32
-
 enum FMOD_DSP_TYPE
 {
 	UNKNOWN,
@@ -704,82 +596,69 @@ enum FMOD_DSP_TYPE
     OBJECTPAN,
     MULTIBAND_EQ,
     MULTIBAND_DYNAMICS,
-	
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_DSP_OSCILLATOR
 {
     TYPE,
     RATE
-};
-
+}
 enum FMOD_DSP_LOWPASS
 {
     CUTOFF,
     RESONANCE
-};
-
+}
 enum FMOD_DSP_ITLOWPASS
 {
     CUTOFF,
     RESONANCE
-};
-
+}
 enum FMOD_DSP_HIGHPASS
 {
     CUTOFF,
     RESONANCE
-};
-
+}
 enum FMOD_DSP_ECHO
 {
     DELAY,
     FEEDBACK,
     DRYLEVEL,
     WETLEVEL
-};
-
+}
 enum FMOD_DSP_FADER
 {
     GAIN,
-    OVERALL_GAIN,
-};
-
+    OVERALL_GAIN
+}
 enum FMOD_DSP_FLANGE
 {
     MIX,
     DEPTH,
     RATE
-};
-
+}
 enum FMOD_DSP_DISTORTION
 {
     LEVEL
-};
-
+}
 enum FMOD_DSP_NORMALIZE
 {
     FADETIME,
     THRESHOLD,
     MAXAMP
-};
-
+}
 enum FMOD_DSP_LIMITER
 {
     RELEASETIME,
     CEILING,
     MAXIMIZERGAIN,
-    MODE,
-};
-
+    MODE
+}
 enum FMOD_DSP_PARAMEQ
 {
     CENTER,
     BANDWIDTH,
     GAIN
-};
-
+}
 enum FMOD_DSP_MULTIBAND_EQ
 {
     A_FILTER,
@@ -801,9 +680,8 @@ enum FMOD_DSP_MULTIBAND_EQ
     E_FILTER,
     E_FREQUENCY,
     E_Q,
-    E_GAIN,
-};
-
+    E_GAIN
+}
 enum FMOD_DSP_MULTIBAND_EQ_FILTER_TYPE
 {
     DISABLED,
@@ -818,24 +696,21 @@ enum FMOD_DSP_MULTIBAND_EQ_FILTER_TYPE
     PEAKING,
     BANDPASS,
     NOTCH,
-    ALLPASS,
-};
-
+    ALLPASS
+}
 enum FMOD_DSP_PITCHSHIFT
 {
     PITCH,
     FFTSIZE,
     OVERLAP,
     MAXCHANNELS
-};
-
+}
 enum FMOD_DSP_CHORUS
 {
     MIX,
     RATE,
-    DEPTH,
-};
-
+    DEPTH
+}
 enum FMOD_DSP_ITECHO
 {
     WETDRYMIX,
@@ -843,8 +718,7 @@ enum FMOD_DSP_ITECHO
     LEFTDELAY,
     RIGHTDELAY,
     PANDELAY
-};
-
+}
 enum FMOD_DSP_COMPRESSOR
 {
     THRESHOLD, 
@@ -854,8 +728,7 @@ enum FMOD_DSP_COMPRESSOR
     GAINMAKEUP,
     USESIDECHAIN,
     LINKED
-};
-
+}
 enum FMOD_DSP_SFXREVERB
 {
     DECAYTIME,
@@ -871,13 +744,11 @@ enum FMOD_DSP_SFXREVERB
     EARLYLATEMIX,
     WETLEVEL,
     DRYLEVEL
-};
-
+}
 enum FMOD_DSP_LOWPASS_SIMPLE
 {
     CUTOFF
-};
-
+}
 enum FMOD_DSP_DELAY
 {
     CH0,
@@ -897,8 +768,7 @@ enum FMOD_DSP_DELAY
     CH14,
     CH15,
     MAXDELAY
-};
-
+}
 enum FMOD_DSP_TREMOLO
 {
     FREQUENCY,
@@ -909,38 +779,32 @@ enum FMOD_DSP_TREMOLO
     SQUARE,
     PHASE,
     SPREAD
-};
-
+}
 enum FMOD_DSP_SEND
 {
     RETURNID,
-    LEVEL,
-};
-
+    LEVEL
+}
 enum FMOD_DSP_RETURN
 {
     ID,
     INPUT_SPEAKER_MODE
-};
-
+}
 enum FMOD_DSP_HIGHPASS_SIMPLE
 {
     CUTOFF
-};
-
+}
 enum FMOD_DSP_PAN_2D_STEREO_MODE_TYPE
 {
     DISTRIBUTED,
     DISCRETE
-};
-
+}
 enum FMOD_DSP_PAN_MODE_TYPE
 {
     MONO,
     STEREO,
     SURROUND
-};
-
+}
 enum FMOD_DSP_PAN_3D_ROLLOFF_TYPE
 {
     LINEARSQUARED,
@@ -948,15 +812,13 @@ enum FMOD_DSP_PAN_3D_ROLLOFF_TYPE
     INVERSE,
     INVERSETAPERED,
     CUSTOM
-};
-
+}
 enum FMOD_DSP_PAN_3D_EXTENT_MODE_TYPE
 {
     AUTO,
     USER,
     OFF
-};
-
+}
 enum FMOD_DSP_PAN
 {
     MODE,
@@ -983,15 +845,13 @@ enum FMOD_DSP_PAN
     _2D_HEIGHT_BLEND,
     ATTENUATION_RANGE,
     OVERRIDE_RANGE
-};
-
+}
 enum FMOD_DSP_THREE_EQ_CROSSOVERSLOPE_TYPE
 {
     _12DB,
     _24DB,
     _48DB
-};
-
+}
 enum FMOD_DSP_THREE_EQ
 {
     LOWGAIN,
@@ -1000,8 +860,7 @@ enum FMOD_DSP_THREE_EQ
     LOWCROSSOVER,
     HIGHCROSSOVER,
     CROSSOVERSLOPE
-};
-
+}
 enum FMOD_DSP_FFT_WINDOW_TYPE
 {
     RECT,
@@ -1010,8 +869,7 @@ enum FMOD_DSP_FFT_WINDOW_TYPE
     HANNING,
     BLACKMAN,
     BLACKMANHARRIS
-};
-
+}
 enum FMOD_DSP_FFT
 {
 	WINDOWSIZE,
@@ -1024,17 +882,13 @@ enum FMOD_DSP_FFT
 	IMMEDIATE_MODE,
 	DOWNMIX,
 	CHANNEL
-};
-
-#macro FMOD_DSP_LOUDNESS_METER_HISTOGRAM_SAMPLES 66
-
+}
 enum FMOD_DSP_LOUDNESS_METER
 {
     STATE,
     WEIGHTING,
     INFO
-};
-
+}
 enum FMOD_DSP_LOUDNESS_METER_STATE_TYPE
 {
     RESET_INTEGRATED = -3,
@@ -1042,24 +896,21 @@ enum FMOD_DSP_LOUDNESS_METER_STATE_TYPE
     RESET_ALL = -1,
     PAUSED = 0,
     ANALYZING = 1
-};
-
+}
 enum FMOD_DSP_ENVELOPEFOLLOWER
 {
     ATTACK,
     RELEASE,
     ENVELOPE,
     USESIDECHAIN
-};
-
+}
 enum FMOD_DSP_CONVOLUTION_REVERB_PARAM
 {
     IR,
     WET,
     DRY,
     LINKED
-};
-
+}
 enum FMOD_DSP_CHANNELMIX_OUTPUT
 {
     DEFAULT,
@@ -1070,8 +921,7 @@ enum FMOD_DSP_CHANNELMIX_OUTPUT
     ALL7POINT1,
     ALLLFE,
     ALL7POINT1POINT4
-};
-
+}
 enum FMOD_DSP_CHANNELMIX
 {
     OUTPUTGROUPING,
@@ -1139,24 +989,21 @@ enum FMOD_DSP_CHANNELMIX
     OUTPUT_CH29,
     OUTPUT_CH30,
     OUTPUT_CH31
-};
-
+}
 enum FMOD_DSP_TRANSCEIVER_SPEAKERMODE
 {
     AUTO = -1,
     MONO = 0,
     STEREO,
     SURROUND,
-};
-
+}
 enum FMOD_DSP_TRANSCEIVER
 {
     TRANSMIT,
     GAIN,
     CHANNEL,
     TRANSMITSPEAKERMODE
-};
-
+}
 enum FMOD_DSP_OBJECTPAN
 {
     _3D_POSITION,
@@ -1170,116 +1017,95 @@ enum FMOD_DSP_OBJECTPAN
     OUTPUTGAIN,
     ATTENUATION_RANGE,
     OVERRIDE_RANGE
-};
-
-/* Output constants */
-
-#macro FMOD_OUTPUT_PLUGIN_VERSION 5
-
+}
 enum FMOD_OUTPUT_METHOD
 {
-	MIX_DIRECT    = 0,
-	MIX_BUFFERED  = 1,
+	MIX_DIRECT = 0,
+	MIX_BUFFERED = 1
 }
-
-#endregion
-
-#region Studio Definitions
-
-#macro FMOD_STUDIO_LOAD_MEMORY_ALIGNMENT                   32
-
 enum FMOD_STUDIO_INIT 
 {
-	NORMAL                  = 0x00000000,
-	LIVEUPDATE              = 0x00000001,
-	ALLOW_MISSING_PLUGINS   = 0x00000002,
-	SYNCHRONOUS_UPDATE      = 0x00000004,
-	DEFERRED_CALLBACKS      = 0x00000008,
-	LOAD_FROM_UPDATE        = 0x00000010,
-	MEMORY_TRACKING         = 0x00000020,
+	NORMAL = 0x00000000,
+	LIVEUPDATE = 0x00000001,
+	ALLOW_MISSING_PLUGINS = 0x00000002,
+	SYNCHRONOUS_UPDATE = 0x00000004,
+	DEFERRED_CALLBACKS = 0x00000008,
+	LOAD_FROM_UPDATE = 0x00000010,
+	MEMORY_TRACKING = 0x00000020
 }
-
 enum FMOD_STUDIO_PARAMETER_FLAGS 
 {
-	READONLY    = 0x00000001,
-	AUTOMATIC   = 0x00000002,
-	GLOBAL      = 0x00000004,
-	DISCRETE    = 0x00000008,
-	LABELED     = 0x00000010,
+	READONLY = 0x00000001,
+	AUTOMATIC = 0x00000002,
+	GLOBAL = 0x00000004,
+	DISCRETE = 0x00000008,
+	LABELED = 0x00000010
 }
-
 enum FMOD_STUDIO_SYSTEM_CALLBACK 
 {
-	PREUPDATE               = 0x00000001,
-	POSTUPDATE              = 0x00000002,
-	BANK_UNLOAD             = 0x00000004,
-	LIVEUPDATE_CONNECTED    = 0x00000008,
+	PREUPDATE = 0x00000001,
+	POSTUPDATE = 0x00000002,
+	BANK_UNLOAD = 0x00000004,
+	LIVEUPDATE_CONNECTED = 0x00000008,
 	LIVEUPDATE_DISCONNECTED = 0x00000010,
-	ALL                     = 0xFFFFFFFF,
+	ALL = 0xFFFFFFFF
 }
-
 enum FMOD_STUDIO_EVENT_CALLBACK 
 {
-	CREATED                   = 0x00000001,
-	DESTROYED                 = 0x00000002,
-	STARTING                  = 0x00000004,
-	STARTED                   = 0x00000008,
-	RESTARTED                 = 0x00000010,
-	STOPPED                   = 0x00000020,
-	START_FAILED              = 0x00000040,
-	CREATE_PROGRAMMER_SOUND   = 0x00000080,
-	DESTROY_PROGRAMMER_SOUND  = 0x00000100,
-	PLUGIN_CREATED            = 0x00000200,
-	PLUGIN_DESTROYED          = 0x00000400,
-	TIMELINE_MARKER           = 0x00000800,
-	TIMELINE_BEAT             = 0x00001000,
-	SOUND_PLAYED              = 0x00002000,
-	SOUND_STOPPED             = 0x00004000,
-	REAL_TO_VIRTUAL           = 0x00008000,
-	VIRTUAL_TO_REAL           = 0x00010000,
-	START_EVENT_COMMAND       = 0x00020000,
-	NESTED_TIMELINE_BEAT      = 0x00040000,
-	ALL                       = 0xFFFFFFFF,
+	CREATED = 0x00000001,
+	DESTROYED = 0x00000002,
+	STARTING = 0x00000004,
+	STARTED = 0x00000008,
+	RESTARTED = 0x00000010,
+	STOPPED = 0x00000020,
+	START_FAILED = 0x00000040,
+	CREATE_PROGRAMMER_SOUND = 0x00000080,
+	DESTROY_PROGRAMMER_SOUND = 0x00000100,
+	PLUGIN_CREATED = 0x00000200,
+	PLUGIN_DESTROYED = 0x00000400,
+	TIMELINE_MARKER = 0x00000800,
+	TIMELINE_BEAT = 0x00001000,
+	SOUND_PLAYED = 0x00002000,
+	SOUND_STOPPED = 0x00004000,
+	REAL_TO_VIRTUAL = 0x00008000,
+	VIRTUAL_TO_REAL = 0x00010000,
+	START_EVENT_COMMAND = 0x00020000,
+	NESTED_TIMELINE_BEAT = 0x00040000,
+	ALL = 0xFFFFFFFF
 }
-
 enum FMOD_STUDIO_LOAD_BANK 
 {
-	NORMAL              = 0x00000000,
-	NONBLOCKING         = 0x00000001,
-	DECOMPRESS_SAMPLES  = 0x00000002,
-	UNENCRYPTED         = 0x00000004,
+	NORMAL = 0x00000000,
+	NONBLOCKING = 0x00000001,
+	DECOMPRESS_SAMPLES = 0x00000002,
+	UNENCRYPTED = 0x00000004
 }
-
 enum FMOD_STUDIO_COMMANDCAPTURE 
 {
-	NORMAL              = 0x00000000,
-	FILEFLUSH           = 0x00000001,
-	SKIP_INITIAL_STATE  = 0x00000002,
+	NORMAL = 0x00000000,
+	FILEFLUSH = 0x00000001,
+	SKIP_INITIAL_STATE = 0x00000002
 }
-
 enum FMOD_STUDIO_COMMANDREPLAY
 {
-	NORMAL              = 0x00000000,
-	SKIP_CLEANUP        = 0x00000001,
-	FAST_FORWARD        = 0x00000002,
-	SKIP_BANK_LOAD      = 0x00000004,
+	NORMAL = 0x00000000,
+	SKIP_CLEANUP = 0x00000001,
+	FAST_FORWARD = 0x00000002,
+	SKIP_BANK_LOAD = 0x00000004
 }
-
 enum FMOD_STUDIO_LOADING_STATE
 {
     UNLOADING,
     UNLOADED,
     LOADING,
     LOADED,
-    ERROR,
-};
-
+    ERROR
+}
 enum FMOD_STUDIO_LOAD_MEMORY_MODE
 {
     MEMORY,
-    MEMORY_POINT,
-};
-
+    MEMORY_POINT
+}
 enum FMOD_STUDIO_PARAMETER_TYPE
 {
     GAME_CONTROLLED,
@@ -1292,18 +1118,15 @@ enum FMOD_STUDIO_PARAMETER_TYPE
     AUTOMATIC_SPEED,
     AUTOMATIC_SPEED_ABSOLUTE,
     AUTOMATIC_DISTANCE_NORMALIZED,
-
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_STUDIO_USER_PROPERTY_TYPE
 {
     INTEGER,
     BOOLEAN,
     FLOAT,
-    STRING,
-};
-
+    STRING
+}
 enum FMOD_STUDIO_EVENT_PROPERTY
 {
     CHANNELPRIORITY,
@@ -1312,24 +1135,21 @@ enum FMOD_STUDIO_EVENT_PROPERTY
     MINIMUM_DISTANCE,
     MAXIMUM_DISTANCE,
     COOLDOWN,
-    MAX,
-};
-
+    MAX
+}
 enum FMOD_STUDIO_PLAYBACK_STATE
 {
     PLAYING,
     SUSTAINING,
     STOPPED,
     STARTING,
-    STOPPING,
-};
-
+    STOPPING
+}
 enum FMOD_STUDIO_STOP_MODE
 {
     ALLOWFADEOUT,
-    IMMEDIATE,
-};
-
+    IMMEDIATE
+}
 enum FMOD_STUDIO_INSTANCETYPE
 {
     NONE,
@@ -1340,53 +1160,26 @@ enum FMOD_STUDIO_INSTANCETYPE
     BUS,
     VCA,
     BANK,
-    COMMANDREPLAY,
-};
-
-#endregion
-
-
+    COMMANDREPLAY
+}
 global.Fmod3dDefaults = 
 {
-    position: 
-    {
-        x: 0,
-        y: 0,
-        z: 0
-    },
-    velocity: 
-    {
-        x: 0,
-        y: 0,
-        z: 0
-    },
-    forward: 
-    {
-        x: 0,
-        y: 0,
-        z: 1
-    },
-    up: 
-    {
-        x: 0,
-        y: 1,
-        z: 0
-    }
-};
-global.FMOD_existingEvents = [];
-
+    position: {x: 0, y: 0, z: 0},
+    velocity: {x: 0, y: 0, z: 0},
+    forward: {x: 0, y: 0, z: 1},
+    up: {x: 0, y: 1, z: 0}
+}
+global.FMOD_existingEvents = []
 function FMODget_eventLength(arg0){return fmod_studio_event_description_get_length(fmod_studio_system_get_event(arg0))}
 function FMODevent_isplaying(arg0){return fmod_studio_event_instance_get_playback_state(arg0) == FMOD_STUDIO_PLAYBACK_STATE.PLAYING}
-function FMODevent_isstarting(arg0){return fmod_studio_event_instance_get_playback_state(arg0) == FMOD_STUDIO_PLAYBACK_STATE.STARTING;}
+function FMODevent_isstarting(arg0){return fmod_studio_event_instance_get_playback_state(arg0) == FMOD_STUDIO_PLAYBACK_STATE.STARTING}
 function FMODget_path(arg0){return fmod_studio_event_description_get_path(fmod_studio_event_instance_get_description(arg0))}
-
 function FMODcreate_event(arg0)
 {
-    var _inst = fmod_studio_event_description_create_instance(fmod_studio_system_get_event(arg0));
-    array_push(global.FMOD_existingEvents, _inst);
-    return _inst;
+    var _inst = fmod_studio_event_description_create_instance(fmod_studio_system_get_event(arg0))
+    array_push(global.FMOD_existingEvents, _inst)
+    return _inst
 }
-
 function FMODevent_oneshot(arg0, arg1 = "", arg2 = "")
 {
     var _inst = FMODcreate_event(arg0)
@@ -1394,21 +1187,14 @@ function FMODevent_oneshot(arg0, arg1 = "", arg2 = "")
         FMODSet3dPos(_inst, arg1, arg2)
 	fmod_studio_event_instance_start(_inst)
     fmod_studio_event_instance_release(_inst)
-    return _inst;
+    return _inst
 }
-
 function FMODSet3dPos(arg0, arg1, arg2)
 {
-    var _att = global.Fmod3dDefaults;
-    _att.position = 
-    {
-        x: arg1,
-        y: arg2,
-        z: 0
-    };
-    fmod_studio_event_instance_set_3d_attributes(arg0, _att);
+    var _att = global.Fmod3dDefaults
+    _att.position = {x: arg1, y: arg2, z: 0}
+    fmod_studio_event_instance_set_3d_attributes(arg0, _att)
 }
-
 function FMODsetPauseAll(arg0)
 {
     for (var i = array_length(global.FMOD_existingEvents)-1; i >= 0; i--)
@@ -1417,7 +1203,6 @@ function FMODsetPauseAll(arg0)
             fmod_studio_event_instance_set_paused(global.FMOD_existingEvents[i], arg0);
     }
 }
-
 function FMODstopAll()
 {
     for (var i = array_length(global.FMOD_existingEvents)-1; i >= 0; i--)
@@ -1430,760 +1215,364 @@ function FMODstopAll()
 		array_delete(global.FMOD_existingEvents, i, 1)
     }
 }
-
-// feather ignore GM1041
-// feather ignore GM1042
-
-/// @ignore
 function fmod_handle_async_events() 
 {
-	static _async_buffer = buffer_create(2024, buffer_grow, 1);
-	
-	var _buffer_address = buffer_get_address(_async_buffer);
-	var _buffer_size = buffer_get_size(_async_buffer);
-	
-	buffer_poke(_async_buffer, 0, buffer_u8, BUFFER_UNDEFINED);
-	
-	var _size = fmod_fetch_callbacks(_buffer_address, _buffer_size);
-	
-	// This is a special case that signals the runner that the buffer size needs to be increased.
-	if (_size < 0) {
-		// Scale by a factor of 2
-		return buffer_resize(_async_buffer, -_size * 2);
-	}
-	
-	buffer_seek(_async_buffer, buffer_seek_start, 0);
-	var _map_array = ext_buffer_unpack(_async_buffer, true);
-	
-	if (is_undefined(_map_array)) return 0;
-	
-	var _array_size = array_length(_map_array);
-	for (var _i = 0; _i < _array_size; _i++) {
-		event_perform_async(ev_async_social, _map_array[_i]);
-	}
+	static _async_buffer = buffer_create(2024, buffer_grow, 1)
+	buffer_poke(_async_buffer, 0, buffer_u8, BUFFER_UNDEFINED)
+	var _size = fmod_fetch_callbacks(buffer_get_address(_async_buffer), buffer_get_size(_async_buffer))
+	if _size < 0
+		return buffer_resize(_async_buffer, -_size * 2)
+	buffer_seek(_async_buffer, buffer_seek_start, 0)
+	var _map_array = ext_buffer_unpack(_async_buffer, true)
+	if is_undefined(_map_array)
+		return 0
+	var _array_size = array_length(_map_array)
+	for (var _i = 0; _i < _array_size; _i++)
+		event_perform_async(ev_async_social, _map_array[_i])
 }
-
-#region Common
-
-function FmodVector() constructor {
-	x = 0;
-	y = 0;
-	z = 0;
+function FmodVector() constructor
+{
+	x = 0
+	y = 0
+	z = 0
 }
-
-function FmodCPUUsage() constructor {
-	dsp = 0;
-	stream = 0;
-	geometry = 0;
-	update = 0;
-	convolution1 = 0;
-	convolution2 = 0;
+function FmodCPUUsage() constructor
+{
+	dsp = 0
+	stream = 0
+	geometry = 0
+	update = 0
+	convolution1 = 0
+	convolution2 = 0
 }
-
-function FmodCPUTimeUsage() constructor {
-	inclusive = 0;
-	exclusive = 0;
+function FmodCPUTimeUsage() constructor
+{
+	inclusive = 0
+	exclusive = 0
 }
-
-function FmodLoopPoints() constructor {
-	loop_start = 0;
-	loop_end = 0;
+function FmodLoopPoints() constructor
+{
+	loop_start = 0
+	loop_end = 0
 }
-
-function FmodMinMaxDistance() constructor {
-	min_distance = 0;
-	max_distance = 0;
+function FmodMinMaxDistance() constructor
+{
+	min_distance = 0
+	max_distance = 0
 }
-
-function FmodReverbProperties() constructor {
-	decay_time = 1500;
-	early_delay = 7;
-	late_delay = 11;
-	hf_reference = 5000;
-	hf_decay_ratio = 50;
-	diffusion = 50;
-	density = 100;
-	low_shelf_frequency = 250;
-	low_shelf_gain = 0;
-	high_cut = 200000;
-	early_late_mix = 0;
-	wet_level = -6;
+function FmodReverbProperties() constructor
+{
+	decay_time = 1500
+	early_delay = 7
+	late_delay = 11
+	hf_reference = 5000
+	hf_decay_ratio = 50
+	diffusion = 50
+	density = 100
+	low_shelf_frequency = 250
+	low_shelf_gain = 0
+	high_cut = 200000
+	early_late_mix = 0
+	wet_level = -6
 }
-
-function Fmod3DConeSettings() constructor {
-	inside_cone_angle = 0;
-	outside_cone_angle = 0;
-	outside_volume = 0;
+function Fmod3DConeSettings() constructor
+{
+	inside_cone_angle = 0
+	outside_cone_angle = 0
+	outside_volume = 0
 }
-
-function Fmod3DAttributes() constructor {
-	position = new FmodVector();
-	velocity = new FmodVector();
-	forward = new FmodVector();
-	up = new FmodVector();
+function Fmod3DAttributes() constructor
+{
+	position = new FmodVector()
+	velocity = new FmodVector()
+	forward = new FmodVector()
+	up = new FmodVector()
 }
-
-function FmodMemoryStats() constructor {
-	current_alloced = 0;
-	max_alloced = 0;
+function FmodMemoryStats() constructor
+{
+	current_alloced = 0
+	max_alloced = 0
 }
-
-/// @returns {struct.FmodMemoryStats}
 function fmod_memory_get_stats(_blocking)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_memory_get_stats_multiplatform(_blocking, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_memory_get_stats_multiplatform(_blocking, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {enum.FMOD_DEBUG_FLAGS} flags 
-/// @param {enum.FMOD_DEBUG_MODE} mode 
-/// @param {string|pointer} filename 
-/// @returns {real}
 function fmod_debug_initialize(_flags, _mode = FMOD_DEBUG_MODE.TTY, _filename = pointer_null)
 {
-	return fmod_debug_initialize_multiplatform(_flags, _mode, _filename);
+	return fmod_debug_initialize_multiplatform(_flags, _mode, _filename)
 }
-
-#endregion
-
-#region System
-
-function FmodSystemCreateSoundExInfo() constructor {
-	length = 0;
-	file_offset = 0;
-	num_channels = 0;
-	default_frequency = 0;
-	format = 0;
-	decode_buffer_size = 0;
-	initial_subsound = 0;
-	num_subsounds = 0;
-	inclusion_list_num = 0;
-	dls_name = pointer_null;
-	encryption_key = pointer_null;
-	max_polyphony = 64;
-	suggested_sound_type = 0;
-	file_buffer_size = 0;
-	channel_order = 0;
-	initial_seek_position = 0;
-	initial_seek_pos_type = 0;
-	ignore_set_filesystem = 0;
-	audio_queue_policy = 0;
-	min_midi_granularity = 512;
-	non_block_thread_id = 0;
+function FmodSystemCreateSoundExInfo() constructor
+{
+	length = 0
+	file_offset = 0
+	num_channels = 0
+	default_frequency = 0
+	format = 0
+	decode_buffer_size = 0
+	initial_subsound = 0
+	num_subsounds = 0
+	inclusion_list_num = 0
+	dls_name = pointer_null
+	encryption_key = pointer_null
+	max_polyphony = 64
+	suggested_sound_type = 0
+	file_buffer_size = 0
+	channel_order = 0
+	initial_seek_position = 0
+	initial_seek_pos_type = 0
+	ignore_set_filesystem = 0
+	audio_queue_policy = 0
+	min_midi_granularity = 512
+	non_block_thread_id = 0
 }
-
-/// @param {string|Id.Buffer} name_or_buff
-/// @param {enum.FMOD_MODE} mode
-/// @param {struct.FmodSystemCreateSoundExInfo} extra
 function fmod_system_create_sound(_name_or_buff, _mode, _extra = {})
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _extra, undefined ] // struct
-	]
-	
-	if(!is_string(_name_or_buff)) {
-		_name_or_buff = buffer_get_address(_name_or_buff);
-	}
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_create_sound_multiplatform(_name_or_buff, _mode, _args_buffer_address);
+	return fmod_system_create_sound_multiplatform(!is_string(_name_or_buff) ? buffer_get_address(_name_or_buff) : _name_or_buff, _mode, ext_pack_args([[_extra, undefined]]))
 }
-
-/// @param {string|Id.Buffer} name_or_buff
-/// @param {enum.FMOD_MODE} mode
-/// @param {struct.FmodSystemCreateSoundExInfo} extra
 function fmod_system_create_stream(_name_or_buff, _mode, _extra = {})
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _extra, undefined ] // struct
-	]
-	
-	if(!is_string(_name_or_buff)) {
-		_name_or_buff = buffer_get_address(_name_or_buff);
-	}
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_create_stream_multiplatform(_name_or_buff, _mode, _args_buffer_address);
+	return fmod_system_create_stream_multiplatform(!is_string(_name_or_buff) ? buffer_get_address(_name_or_buff) : _name_or_buff, _mode, ext_pack_args([[_extra, undefined]]))
 }
-
-function FmodSystemAdvancedSettings() constructor {
-	max_mpeg_codecs = 32;
-	max_adpcm_codecs = 32;
-	max_xma_codecs = 32;
-	max_vorbis_codecs = 32;
-	max_at9_codecs = 32;
-	max_fadpcm_codecs = 32;
-	max_pcm_codecs = 32;
-	asio_num_channels = 0;
-	vol0_virtual_vol = 0;
-	default_decode_buffer_size = 400;
-	profile_port = 9264;
-	geometry_max_fade_time = 500;
-	distance_filter_center_freq = 1500;
-	reverb_3d_instance = 0;
-	dsp_buffer_pool_size = 8;
-	resampler_method = 0;
-	random_seed = 0;
-	max_convolution_threads = 3;
-	max_opus_codecs = 32;
+function FmodSystemAdvancedSettings() constructor
+{
+	max_mpeg_codecs = 32
+	max_adpcm_codecs = 32
+	max_xma_codecs = 32
+	max_vorbis_codecs = 32
+	max_at9_codecs = 32
+	max_fadpcm_codecs = 32
+	max_pcm_codecs = 32
+	asio_num_channels = 0
+	vol0_virtual_vol = 0
+	default_decode_buffer_size = 400
+	profile_port = 9264
+	geometry_max_fade_time = 500
+	distance_filter_center_freq = 1500
+	reverb_3d_instance = 0
+	dsp_buffer_pool_size = 8
+	resampler_method = 0
+	random_seed = 0
+	max_convolution_threads = 3
+	max_opus_codecs = 32
 }
-
-/// @param {struct.FmodSystemAdvancedSettings} settings
 function fmod_system_set_advanced_settings(_settings)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _settings, undefined ] // struct
-	]
-		
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_set_advanced_settings_multiplatform(_args_buffer_address);
+	return fmod_system_set_advanced_settings_multiplatform(ext_pack_args([[_settings, undefined]]))
 }
-
-/// @returns {struct.FmodSystemAdvancedSettings}
 function fmod_system_get_advanced_settings()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_advanced_settings_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_advanced_settings_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} sound_ref
-/// @param {bool} pause
-/// @param {real} channel_group_ref
-/// @returns {real}
 function fmod_system_play_sound(_sound_ref, _pause, _channel_group_ref = undefined)
 {
-	_channel_group_ref ??= fmod_system_get_master_channel_group();
-	return fmod_system_play_sound_multiplatform(_sound_ref, _channel_group_ref, _pause);
+	_channel_group_ref ??= fmod_system_get_master_channel_group()
+	return fmod_system_play_sound_multiplatform(_sound_ref, _channel_group_ref, _pause)
 }
-
-/// @param {real} dsp_ref
-/// @param {bool} pause
-/// @param {real} channel_group_ref
-/// @returns {real}
 function fmod_system_play_dsp(_dsp_ref, _pause, _channel_group_ref = undefined)
 {
-	_channel_group_ref ??= fmod_system_get_master_channel_group();
-	return fmod_system_play_dsp_multiplatform(_dsp_ref, _channel_group_ref, _pause);
+	_channel_group_ref ??= fmod_system_get_master_channel_group()
+	return fmod_system_play_dsp_multiplatform(_dsp_ref, _channel_group_ref, _pause)
 }
-
-/// @param {enum.FMOD_SPEAKERMODE} source_speaker_mode 
-/// @param {enum.FMOD_SPEAKERMODE} target_speaker_mode 
-/// @param {real} matrix_hop
-/// @returns {Array<real>}
-function fmod_system_get_default_mix_matrix(_source_speaker_mode, _target_speaker_mode, _matrix_hop) {
-
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_default_mix_matrix_multiplatform(_source_speaker_mode, _target_speaker_mode, _matrix_hop, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+function fmod_system_get_default_mix_matrix(_source_speaker_mode, _target_speaker_mode, _matrix_hop)
+{
+	fmod_system_get_default_mix_matrix_multiplatform(_source_speaker_mode, _target_speaker_mode, _matrix_hop, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 
 }
-
-function FmodSystemDriverInfo() constructor {
-	index = 0;
-	name = "";
-	guid = "";
-	system_rate = 0;
-	speaker_mode = 0;
-	speaker_mode_channels = 0;
+function FmodSystemDriverInfo() constructor
+{
+	index = 0
+	name = ""
+	guid = ""
+	system_rate = 0
+	speaker_mode = 0
+	speaker_mode_channels = 0
 }
-
-/// @param {real} driver_index
-/// @returns {struct.FmodSystemDriverInfo}
 function fmod_system_get_driver_info(_driver_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_driver_info_multiplatform(_driver_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_driver_info_multiplatform(_driver_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemSoftwareFormat() constructor {
-	sample_rate = 0;
-	speaker_mode = 0;
-	num_raw_speakers = 0;
+function FmodSystemSoftwareFormat() constructor
+{
+	sample_rate = 0
+	speaker_mode = 0
+	num_raw_speakers = 0
 }
-
-/// @returns {struct.FmodSystemSoftwareFormat}
 function fmod_system_get_software_format()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_software_format_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_software_format_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemDSPBufferSize() constructor {
-	buff_size = 0;
-	num_buffers = 0;
+function FmodSystemDSPBufferSize() constructor
+{
+	buff_size = 0
+	num_buffers = 0
 }
-
-/// @returns {struct.FmodSystemDSPBufferSize}
 function fmod_system_get_dsp_buffer_size()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_dsp_buffer_size_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_dsp_buffer_size_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemStreamBufferSize() constructor {
-	file_buffer_size = 0;
-	file_buffer_size_type = 0;
+function FmodSystemStreamBufferSize() constructor
+{
+	file_buffer_size = 0
+	file_buffer_size_type = 0
 }
-
-/// @returns {struct.FmodSystemStreamBufferSize}
 function fmod_system_get_stream_buffer_size()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_stream_buffer_size_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_stream_buffer_size_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemSpeakerPosition() constructor {
-	x = 0;
-	y = 0;
-	active = false;
+function FmodSystemSpeakerPosition() constructor
+{
+	x = 0
+	y = 0
+	active = false
 }
-
-/// @param {enum.FMOD_SPEAKER} speaker
-/// @returns {struct.FmodSystemSpeakerPosition}
 function fmod_system_get_speaker_position(_speaker)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_speaker_position_multiplatform(_speaker, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_speaker_position_multiplatform(_speaker, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystem3DSettings() constructor {
-	doppler_scale = 0;
-	distance_factor = 0;
-	rolloff_scale = 0;
+function FmodSystem3DSettings() constructor
+{
+	doppler_scale = 0
+	distance_factor = 0
+	rolloff_scale = 0
 }
-
-/// @returns {struct.FmodSystem3DSettings}
 function fmod_system_get_3d_settings()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_3d_settings_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_3d_settings_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-//function fmod_system_get_plugin_info(handle,type)
-//{
-//	var buff_return = buffer_create(512,buffer_fixed,1)
-//	fmod_system_get_plugin_info_multiplatform(handle,type,buffer_get_address(buff_return))
-//	var struct = ext_buffer_unpack(buff_return)
-//	buffer_delete(buff_return)
-//	return struct
-//}
-
-function FmodSystemChannelsPlaying() constructor {
-	doppler_scale = 0;
-	distance_factor = 0;
-	rolloff_scale = 0;
+function FmodSystemChannelsPlaying() constructor
+{
+	doppler_scale = 0
+	distance_factor = 0
+	rolloff_scale = 0
 }
-
-/// @returns {struct.FmodSystemChannelsPlaying}
 function fmod_system_get_channels_playing()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_channels_playing_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_channels_playing_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @returns {struct.FmodCPUUsage}
 function fmod_system_get_cpu_usage()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_cpu_usage_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_cpu_usage_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemFileUsage() constructor {
-	sample_bytes_read = 0;
-	stream_bytes_read = 0;
-	other_bytes_read = 0;
+function FmodSystemFileUsage() constructor
+{
+	sample_bytes_read = 0
+	stream_bytes_read = 0
+	other_bytes_read = 0
 }
-
-/// @returns {struct.FmodSystemFileUsage}
 function fmod_system_get_file_usage()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_file_usage_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
+	fmod_system_get_file_usage_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-//function fmod_system_get_dsp_info_by_type()
-//{
-//	var buff_return = buffer_create(512,buffer_fixed,1)
-//	fmod_system_get_dsp_info_by_type_multiplatform( buffer_get_address(buff_return))
-//	var struct = ext_buffer_unpack(buff_return)
-//	buffer_delete(buff_return)
-//	return struct
-//}
-
-/// @param {real} listener_index
-/// @param {struct.FmodVector} position
-/// @param {struct.FmodVector} velocity
-/// @param {struct.FmodVector} forward
-/// @param {struct.FmodVector} up
 function fmod_system_set_3d_listener_attributes(_listener_index, _position, _velocity, _forward, _up)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _position, buffer_f32 ], // struct<float>
-		[ _velocity, buffer_f32 ], // struct<float>
-		[ _forward,	 buffer_f32 ], // struct<float>
-		[ _up,		 buffer_f32 ], // struct<float>
-	]
-		
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_set_3d_listener_attributes_multiplatform(_listener_index, _args_buffer_address);
+	return fmod_system_set_3d_listener_attributes_multiplatform(_listener_index, ext_pack_args([[_position, buffer_f32],[_velocity, buffer_f32],[_forward, buffer_f32],[_up, buffer_f32]]))
 }
-
-/// @param {real} listener_index
-/// @returns {struct.Fmod3DAttributes}
 function fmod_system_get_3d_listener_attributes(_listener_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_3d_listener_attributes_multiplatform(_listener_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_3d_listener_attributes_multiplatform(_listener_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} port_type
-/// @param {real} port_index
-/// @param {real} channel_group_ref
-/// @param {bool} pass_thru
 function fmod_system_attach_channel_group_to_port(_port_type, _port_index, _channel_group_ref, _pass_thru = true)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _port_type, buffer_s32 ], 
-		[ _port_index, buffer_u64 ],
-		[ _channel_group_ref, buffer_u64 ], 
-		[ _pass_thru, buffer_bool ],
-	]
-		
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_attach_channel_group_to_port_multiplatform(_args_buffer_address);
+	return fmod_system_attach_channel_group_to_port_multiplatform(ext_pack_args([[_port_type, buffer_s32], [_port_index, buffer_u64],[_channel_group_ref, buffer_u64], [_pass_thru, buffer_bool]]))
 }
-
-function FmodSystemRecordNumDrivers() constructor {
-	num_drivers = 0;
-	num_connected = 0;
+function FmodSystemRecordNumDrivers() constructor
+{
+	num_drivers = 0
+	num_connected = 0
 }
-
-/// @returns {struct.FmodSystemRecordNumDrivers}
 function fmod_system_get_record_num_drivers()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_record_num_drivers_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_record_num_drivers_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemRecordDriverInfo() constructor {
-	name = "";
-	guid = "";
-	system_rate = 0;
-	speaker_mode = 0;
-	speaker_mode_channels = 0;
-	state = 0;
+function FmodSystemRecordDriverInfo() constructor
+{
+	name = ""
+	guid = ""
+	system_rate = 0
+	speaker_mode = 0
+	speaker_mode_channels = 0
+	state = 0
 }
-
-/// @param {real} record_driver_index
-/// @returns {struct.FmodSystemRecordDriverInfo}
 function fmod_system_get_record_driver_info(_record_driver_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_record_driver_info_multiplatform(_record_driver_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_record_driver_info_multiplatform(_record_driver_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodSystemGeometryOcclusion() constructor {
-	direct = 0;
-	reverb = 0;
-	listener = new FmodVector();
-	source = new FmodVector();
+function FmodSystemGeometryOcclusion() constructor
+{
+	direct = 0
+	reverb = 0
+	listener = new FmodVector()
+	source = new FmodVector()
 }
-
-/// @returns {struct.FmodSystemGeometryOcclusion}
 function fmod_system_get_geometry_occlusion()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_geometry_occlusion_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_geometry_occlusion_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} reverb_instance_index
-/// @param {struct.FmodReverbProperties} properties
-function fmod_system_set_reverb_properties(_reverb_instance_index, _properties) {
-
-	var _args = [
-		// [ value, forced_type ]
-		[ _properties, buffer_f32 ], // struct<float>
-	]
-		
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_set_reverb_properties_multiplatform(_reverb_instance_index, _args_buffer_address);
-
+function fmod_system_set_reverb_properties(_reverb_instance_index, _properties)
+{
+	return fmod_system_set_reverb_properties_multiplatform(_reverb_instance_index, ext_pack_args([[_properties, buffer_f32]]))
 }
-
-/// @param {real} reverb_instance_index
-/// @returns {struct.FmodReverbProperties}
 function fmod_system_get_reverb_properties(_reverb_instance_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_system_get_reverb_properties_multiplatform(_reverb_instance_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_system_get_reverb_properties_multiplatform(_reverb_instance_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {Id.Buffer} buffer_id
-/// @param {real} length
-function fmod_system_load_geometry(_buffer_id, _length) {
-	
-	var _args = [
-		// [ value, forced_type ]
-		[ _buffer_id, BUFFER_BUFFER ], // buffer
-	]
-		
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_system_load_geometry_multiplatform(_args_buffer_address, _length);
+function fmod_system_load_geometry(_buffer_id, _length)
+{
+	return fmod_system_load_geometry_multiplatform(ext_pack_args([[_buffer_id, BUFFER_BUFFER]]), _length)
 }
-
-function fmod_system_update() {
-	fmod_handle_async_events();
-	return fmod_system_update_multiplatform();
+function fmod_system_update()
+{
+	fmod_handle_async_events()
+	return fmod_system_update_multiplatform()
 }
-
-#endregion
-
-#region Channel
-
-/// @param {real}_channel_ref
-/// @param {enum.FMOD_TIMEUNIT} loop_start_type
-/// @param {enum.FMOD_TIMEUNIT} loop_end_type
-/// @returns {struct.FmodLoopPoints}
 function fmod_channel_get_loop_points(_channel_ref, _loop_start_type, _loop_end_type)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_get_loop_points_multiplatform(_channel_ref, _loop_start_type, _loop_end_type, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
-	
+	fmod_channel_get_loop_points_multiplatform(_channel_ref, _loop_start_type, _loop_end_type, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-#endregion
-
-#region Channel Group
-
-/// @param {real} channel_group_ref
-/// @param {real} child_channel_group_ref
-/// @param {bool} propagate_dsp_clock
-function fmod_channel_group_add_group(_channel_group_ref, _child_channel_group_ref, _propagate_dsp_clock = true) {
-	return fmod_channel_group_add_group_multiplatform(_channel_group_ref, _child_channel_group_ref, _propagate_dsp_clock);
+function fmod_channel_group_add_group(_channel_group_ref, _child_channel_group_ref, _propagate_dsp_clock = true)
+{
+	return fmod_channel_group_add_group_multiplatform(_channel_group_ref, _child_channel_group_ref, _propagate_dsp_clock)
 }
-
-#endregion
-
-#region Channel Control
-
-/// @param {real} control_ref
-/// @param {struct.FmodVector} pos
-/// @param {struct.FmodVector} vel
 function fmod_channel_control_set_3d_attributes(_control_ref, _pos, _vel)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _pos, buffer_f32 ], // struct (x, y, z)
-		[ _vel, buffer_f32 ], // struct (z, y, z)
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_3d_attributes_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_3d_attributes_multiplatform(_control_ref, ext_pack_args([[_pos, buffer_f32],[_vel, buffer_f32]]))
 }
-
-function FmodControl3DAttributes() constructor {
-	pos = new FmodVector();
-	vel = new FmodVector();
+function FmodControl3DAttributes() constructor
+{
+	pos = new FmodVector()
+	vel = new FmodVector()
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControl3DAttributes}
 function fmod_channel_control_get_3d_attributes(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_attributes_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_attributes_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @param {struct.FmodVector} orientation
 function fmod_channel_control_set_3d_cone_orientation(_control_ref, _orientation)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _orientation, buffer_f32 ], // struct (x, y, z)
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_3d_cone_orientation_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_3d_cone_orientation_multiplatform(_control_ref, ext_pack_args([[_orientation, buffer_f32]]))
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodVector}
 function fmod_channel_control_get_3d_cone_orientation(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_cone_orientation_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_cone_orientation_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
 
 /// @param {real} control_ref
@@ -2482,11 +1871,6 @@ function fmod_channel_control_get_fade_points(_control_ref)
 
 	return _return_value;
 }
-
-#endregion
-
-#region DSP
-
 /// @param {real} dsp_ref
 /// @param {real} dsp_input_ref
 /// @param {enum.FMOD_DSPCONNECTION_TYPE} dsp_connection_type
@@ -2751,11 +2135,6 @@ function fmod_dsp_get_cpu_usage(_dsp_ref)
 function fmod_dsp_disconnect_from(_dsp_ref, _dsp_other_ref = 0, _dsp_connection_ref = 0) {
 	return fmod_dsp_disconnect_from_mutliplatform(_dsp_ref, _dsp_other_ref, _dsp_connection_ref);
 }
-
-#endregion
-
-#region DSP Connection
-
 /// @param {real} dsp_connection_ref
 /// @param {array<real>} matrix
 /// @param {real} out_channels
@@ -2798,11 +2177,6 @@ function fmod_dsp_connection_get_mix_matrix(_dsp_ref, _in_channel_hop)
 	
 	return _return_value ?? new FmodDSPConnectionMixMatrix();
 }
-
-#endregion
-
-#region Geometry
-
 function FmodGeometryPolygonAttributes() constructor {
 	direct_occlusion = 0;
 	reverb_occlusion = 0;
@@ -3012,11 +2386,6 @@ function fmod_geometry_save(_geometry_ref, _buffer_id) {
 	return fmod_geometry_save_multiplatform(_geometry_ref, _args_buffer_address);
 }
 
-
-#endregion
-
-#region Reverb 3D
-
 /// @param {real} reverb_3d_ref
 /// @param {struct.FmodVector} position
 /// @param {real} min_distance
@@ -3068,10 +2437,6 @@ function fmod_reverb_3d_get_properties(_reverb_3d_ref)
 	
 	return _return_value ?? new FmodReverbProperties();
 }
-
-#endregion
-
-#region Sound
 
 function FmodSoundFormat() constructor {
 	type = FMOD_SOUND_TYPE.UNKNOWN;
@@ -3376,10 +2741,6 @@ function fmod_sound_get_sync_point(_sound_ref, _point_index, _offset_type)
 	return _return_value ?? new FmodSyncPoint();
 }
 
-#endregion
-
-#region Studio Common
-
 function FmodStudioMemoryUsage() constructor {
 	inclusive = 0;
 	exclusive = 0;
@@ -3395,10 +2756,6 @@ function FmodStudioParameterId() constructor {
 	data1 = 0;
 	data2 = 0;
 }
-
-#endregion
-
-#region Studio Bus
 
 /// @param {real} bus_ref
 /// @param {real} port_index
@@ -3463,10 +2820,6 @@ function fmod_studio_bus_get_memory_usage(_bus_ref)
 	return _return_value ?? new FmodStudioMemoryUsage();
 }
 
-#endregion
-
-#region Studio Command Replay
-
 function FmodCommandReplayCurrentCommand() constructor {
 	command_index = 0;
 	command_time = 0;
@@ -3514,10 +2867,6 @@ function fmod_studio_command_replay_get_command_info(_command_replay_ref, _comma
 	
 	return _return_value ?? new FmodCommandReplayCommandInfo();
 }
-
-#endregion
-
-#region Studio Event Description
 
 /// @param {real} event_description_ref
 /// @returns {struct.FmodMinMaxDistance}
@@ -3575,10 +2924,6 @@ function fmod_studio_event_description_get_user_property_by_index(_event_descrip
 	
 	return _return_value ?? new FmodStudioUserProperty();
 }
-
-#endregion
-
-#region Studio Event Instance
 
 function FmodStudioEventInstanceVolume() constructor {
 	volume = 0;
@@ -3664,644 +3009,229 @@ function fmod_studio_event_instance_get_parameter_by_name(_event_instance_ref, _
 	
 	return _return_value ?? new FmodStudioParameter();
 }
-
-/// @param {real} event_instance_ref
-/// @param {string} name
-/// @param {real} value
-/// @param {bool} ignore_seek_speed
-function fmod_studio_event_instance_set_parameter_by_name(_event_instance_ref, _name, _value, _ignore_seek_speed = false) {
-	return fmod_studio_event_instance_set_parameter_by_name_multiplatform(_event_instance_ref, _name, _value, _ignore_seek_speed);
+function fmod_studio_event_instance_set_parameter_by_name(_event_instance_ref, _name, _value, _ignore_seek_speed = false)
+{
+	return fmod_studio_event_instance_set_parameter_by_name_multiplatform(_event_instance_ref, _name, _value, _ignore_seek_speed)
 }
-
-/// @param {real} event_instance_ref
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {real} value
-/// @param {bool} ignore_seek_speed
 function fmod_studio_event_instance_set_parameter_by_id(_event_instance_ref, _paramater_id, _value, _ignore_seek_speed = false)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _paramater_id, buffer_u32 ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_event_instance_set_parameter_by_id_multiplatform(_event_instance_ref, _args_buffer_address, _value, _ignore_seek_speed);
+	return fmod_studio_event_instance_set_parameter_by_id_multiplatform(_event_instance_ref, ext_pack_args([[_paramater_id, buffer_u32]]), _value, _ignore_seek_speed);
 }
-
-/// @param {real} event_instance_ref
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {string} label
-/// @param {bool} ignore_seek_speed
-function fmod_studio_event_instance_set_parameter_by_id_with_label(_event_instance_ref, _parameter_id, _label, _ignore_seek_speed = false)
+function fmod_studio_event_instance_set_parameter_by_id_with_label(_event_instance_ref, _paramater_id, _label, _ignore_seek_speed = false)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _paramater_id, buffer_u32 ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_event_instance_set_parameter_by_id_with_label_multiplatform(_event_instance_ref, _args_buffer_address, _label, _ignore_seek_speed);
+	return fmod_studio_event_instance_set_parameter_by_id_with_label_multiplatform(_event_instance_ref, ext_pack_args([[_paramater_id, buffer_u32]]), _label, _ignore_seek_speed)
 }
-
-/// @param {real} event_instance_ref
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @returns {struct.FmodStudioParameter}
 function fmod_studio_event_instance_get_parameter_by_id(_event_instance_ref, _paramater_id)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _paramater_id, buffer_u32 ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_studio_event_instance_get_parameter_by_id_multiplatform(_event_instance_ref, _args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameter();
+	fmod_studio_event_instance_get_parameter_by_id_multiplatform(_event_instance_ref, ext_pack_args([[_paramater_id, buffer_u32]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameter()
 }
-
-/// @param {real} event_instance_ref
-/// @returns {struct.FmodCPUUsage}
 function fmod_studio_event_instance_get_cpu_usage(_event_instance_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_cpu_usage_multiplatform(_event_instance_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodCPUUsage();
+	fmod_studio_event_instance_get_cpu_usage_multiplatform(_event_instance_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodCPUUsage()
 }
-
-/// @param {real} event_instance_ref
-/// @returns {struct.FmodStudioMemoryUsage}
 function fmod_studio_event_instance_get_memory_usage(_event_instance_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_instance_get_memory_usage_multiplatform(_event_instance_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioMemoryUsage();
+	fmod_studio_event_instance_get_memory_usage_multiplatform(_event_instance_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioMemoryUsage()
 }
-
-#endregion
-
-#region Studio System
-
-/// @param {real} buff_data
-/// @param {real} length
-/// @param {enum.FMOD_STUDIO_LOAD_MEMORY_MODE} mode
-/// @param {enum.FMOD_STUDIO_LOAD_BANK} flags
-/// @returns {real}
 function fmod_studio_system_load_bank_memory(_buff_data, _length, _mode, _flags)
 {
-	return fmod_studio_system_load_bank_memory_multiplatform(buffer_get_address(_buff_data), _length, _mode, _flags);
+	return fmod_studio_system_load_bank_memory_multiplatform(buffer_get_address(_buff_data), _length, _mode, _flags)
 }
-
-/// @param {real} listener_index
-/// @param {struct.Fmod3DAttributes} attributes
-/// @param {struct.FmodVector} [attenuation=undefined]
 function fmod_studio_system_set_listener_attributes(_listener_index, _attributes, _attenuation = undefined)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _attributes, buffer_f32 ],	// struct<struct<<float>>
-	];
-	
-	// Options argument
-	if (!is_undefined(_attenuation)) {
-		array_push(_args, [
-			_attenuation, buffer_f32,	// struct<float>
-		])
-	}
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_system_set_listener_attributes_multiplatform(_listener_index, _args_buffer_address);
+	var _args = [[_attributes, buffer_f32]]
+	if !is_undefined(_attenuation)
+		array_push(_args, [_attenuation, buffer_f32])
+	return fmod_studio_system_set_listener_attributes_multiplatform(_listener_index, ext_pack_args(_args))
 }
 
-function FmodStudioListenerAttributes() constructor {
-	attributes = new Fmod3DAttributes();
-	attenuation = new FmodVector();
+function FmodStudioListenerAttributes() constructor
+{
+	attributes = new Fmod3DAttributes()
+	attenuation = new FmodVector()
 }
-
-/// @param {real} listener_index
-/// @returns {struct.FmodStudioListenerAttributes}
 function fmod_studio_system_get_listener_attributes(_listener_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_listener_attributes_multiplatform(_listener_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioListenerAttributes();
+	fmod_studio_system_get_listener_attributes_multiplatform(_listener_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioListenerAttributes()
 }
-
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {struct.FmodStudioParameter}
 function fmod_studio_system_get_parameter_by_id(_parameter_id)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ],	// struct<u32>
-	];
-	
-	// Get args and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_studio_system_get_parameter_by_id_multiplatform(_args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_studio_system_get_parameter_by_id_multiplatform(ext_pack_args([[_parameter_id, buffer_u32]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {real} value
-/// @param {bool} ignore_seek_speed
 function fmod_studio_system_set_parameter_by_id(_parameter_id, _value, _ignore_seek_speed = false)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ],	// struct<u32>
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_system_set_parameter_by_id_multiplatform(_args_buffer_address, _value, _ignore_seek_speed);
+	return fmod_studio_system_set_parameter_by_id_multiplatform(ext_pack_args([[_parameter_id, buffer_u32]]), _value, _ignore_seek_speed)
 }
-
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {string} label
-/// @param {bool} ignore_seek_speed
 function fmod_studio_system_set_parameter_by_id_with_label(_parameter_id, _label, _ignore_seek_speed = false)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ],	// struct<u32>
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_system_set_parameter_by_id_with_label_multiplatform(_args_buffer_address, _label, _ignore_seek_speed);
+	return fmod_studio_system_set_parameter_by_id_with_label_multiplatform(ext_pack_args([[_parameter_id, buffer_u32]]), _label, _ignore_seek_speed)
 }
-
-/// @param {string} name
-/// @returns {struct.FmodStudioParameter}
 function fmod_studio_system_get_parameter_by_name(_name)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_studio_system_get_parameter_by_name_multiplatform(_name, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameter();
+	fmod_studio_system_get_parameter_by_name_multiplatform(_name, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameter()
 }
-
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {real} label_index
-/// @returns {string}
 function fmod_studio_system_get_parameter_label_by_id(_parameter_id, _label_index)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ],	// struct<u32>
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_system_get_parameter_label_by_id_multiplatform(_args_buffer_address, _label_index);
+	return fmod_studio_system_get_parameter_label_by_id_multiplatform(ext_pack_args([[_parameter_id, buffer_u32]]), _label_index)
 }
-
-function FmodStudioBufferInfo() constructor {
-	current_usage = 0;
-	peak_usage = 0;
-	capacity = 0;
-	stall_count = 0;
-	stall_time = 0;
+function FmodStudioBufferInfo() constructor
+{
+	current_usage = 0
+	peak_usage = 0
+	capacity = 0
+	stall_count = 0
+	stall_time = 0
 }
-
-function FmodStudioBufferUsage() constructor {
-	command_queue = FmodStudioBufferInfo();
-	// handle = new FmodStudioBufferInfo();
+function FmodStudioBufferUsage() constructor
+{
+	command_queue = FmodStudioBufferInfo()
 }
-
-
-/// @returns {struct.FmodStudioBufferUsage}
 function fmod_studio_system_get_buffer_usage()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_buffer_usage_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioBufferUsage();
+	fmod_studio_system_get_buffer_usage_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioBufferUsage()
 }
-
-/// @returns {struct.FmodStudioMemoryUsage}
 function fmod_studio_system_get_memory_usage()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_memory_usage_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioMemoryUsage();
+	fmod_studio_system_get_memory_usage_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioMemoryUsage()
 }
-
-function FmodStudioCPUUsage() constructor {
-	core = new FmodCPUUsage();
-	studio = { update: 0 };
+function FmodStudioCPUUsage() constructor
+{
+	core = new FmodCPUUsage()
+	studio = {update: 0}
 }
-
-/// @returns {struct.FmodStudioCPUUsage}
 function fmod_studio_system_get_cpu_usage()
 {
-	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_cpu_usage_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioCPUUsage();
+	fmod_studio_system_get_cpu_usage_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioCPUUsage()
 }
-
-/// @returns {array<real>}
 function fmod_studio_system_get_bank_list()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_bank_list_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_system_get_bank_list_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-/// @param {string} name
-/// @returns {struct.FmodStudioParameterDescription}
 function fmod_studio_system_get_parameter_description_by_name(_name)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_parameter_description_by_name_multiplatform(_name, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameterDescription();
+	fmod_studio_system_get_parameter_description_by_name_multiplatform(_name, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameterDescription()
 }
-
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @returns {struct.FmodStudioParameterDescription}
 function fmod_studio_system_get_parameter_description_by_id(_parameter_id)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ],	// struct<u32>
-	];
-	
-	// Get args and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_studio_system_get_parameter_description_by_id_multiplatform(_args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameterDescription();
+	fmod_studio_system_get_parameter_description_by_id_multiplatform(ext_pack_args([[_parameter_id, buffer_u32]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameterDescription()
 }
-
-/// @returns {array<struct.FmodStudioParameterDescription>}
 function fmod_studio_system_get_parameter_description_list()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_parameter_description_list_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_system_get_parameter_description_list_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-function FmodStudioAdvancedSettings() constructor {
-	command_queue_size = 32768;
-	handle_initial_size = 8192 * 8;
-	studio_update_period = 20;
-	idle_sampledata_pool_size = 262144;
+function FmodStudioAdvancedSettings() constructor
+{
+	command_queue_size = 32768
+	handle_initial_size = 8192 * 8
+	studio_update_period = 20
+	idle_sampledata_pool_size = 262144
 	streaming_schedule_delay = 8192
-	encryption_key = pointer_null;
+	encryption_key = pointer_null
 }
-
-/// @param {struct.FmodStudioAdvancedSettings} settings
 function fmod_studio_system_set_advanced_settings(_settings)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _settings.command_queue_size, buffer_u32 ],
-		[ _settings.handle_initial_size, buffer_u32 ],
-		[ _settings.studio_update_period, buffer_s32 ],
-		[ _settings.idle_sample_data_pool_size, buffer_s32 ],
-		[ _settings.streaming_schedule_delay, buffer_u32 ],
-		[ _settings.encryption_key, buffer_string ],
-	];
-	
-	// Get args buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_studio_system_set_advanced_settings_multiplatform(_args_buffer_address);
+	return fmod_studio_system_set_advanced_settings_multiplatform(ext_pack_args([[_settings.command_queue_size, buffer_u32],[_settings.handle_initial_size, buffer_u32],[_settings.studio_update_period, buffer_s32],[_settings.idle_sample_data_pool_size, buffer_s32],[_settings.streaming_schedule_delay, buffer_u32],[_settings.encryption_key, buffer_string]]))
 }
-
-/// @returns {struct.FmodStudioAdvancedSettings}
 function fmod_studio_system_get_advanced_settings()
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_advanced_settings_multiplatform(_return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioAdvancedSettings();
+	fmod_studio_system_get_advanced_settings_multiplatform(ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioAdvancedSettings()
 }
-
-function FmodStudioSoundInfo() constructor {
-	ext_info = new FmodSystemCreateSoundExInfo();
+function FmodStudioSoundInfo() constructor
+{
+	ext_info = new FmodSystemCreateSoundExInfo()
 	name_or_data = ""
-	mode = 0;
-	sub_sound_index = 0;
+	mode = 0
+	sub_sound_index = 0
 }
-
-/// @param {string} key
-/// @returns {struct.FmodStudioSoundInfo}
 function fmod_studio_system_get_sound_info(_key)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_system_get_sound_info_multiplatform(_key, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioSoundInfo();
+	fmod_studio_system_get_sound_info_multiplatform(_key, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioSoundInfo()
 }
-
-/// @param {string} name
-/// @param {real} value
-/// @param {bool} ignore_seek_speed
 function fmod_studio_system_set_parameter_by_name(_name, _value, _ignore_seek_speed = false)
 {
 	return fmod_studio_system_set_parameter_by_name_multiplatform(_name, _value, _ignore_seek_speed)
 }
-
-/// @param {string} name
-/// @param {string} label
-/// @param {bool} ignore_seek_speed
 function fmod_studio_system_set_parameter_by_name_with_label(_name, _label, _ignore_seek_speed = false)
 {
 	return fmod_studio_system_set_parameter_by_name_with_label_multiplatform(_name, _label, _ignore_seek_speed)
 }
-
-function fmod_studio_system_update() {
-	fmod_handle_async_events();
-	return fmod_studio_system_update_multiplatform();
+function fmod_studio_system_update()
+{
+	fmod_handle_async_events()
+	return fmod_studio_system_update_multiplatform()
 }
-
-
-
-#endregion
-
-#region Studio Bank
-
-/// @param {real} bank_ref
-/// @returns {array<real>}
 function fmod_studio_bank_get_event_description_list(_bank_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bank_get_event_description_list_multiplatform(_bank_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_bank_get_event_description_list_multiplatform(_bank_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-/// @param {real} bank_ref
-/// @returns {array<real>}
 function fmod_studio_bank_get_bus_list(_bank_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bank_get_bus_list_multiplatform(_bank_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_bank_get_bus_list_multiplatform(_bank_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-/// @param {real} bank_ref
-/// @returns {array<real>}
 function fmod_studio_bank_get_vca_list(_bank_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bank_get_vca_list_multiplatform(_bank_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_bank_get_vca_list_multiplatform(_bank_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-function FmodStudioStringInfo() constructor {
-	path = "";
-	guid = "";
+function FmodStudioStringInfo() constructor
+{
+	path = ""
+	guid = ""
 }
-
-/// @param {real} bank_ref
-/// @param {real} string_index
-/// @returns {struct.FmodStudioStringInfo}
 function fmod_studio_bank_get_string_info(_bank_ref, _string_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_bank_get_string_info_multiplatform(_bank_ref, _string_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioStringInfo();
+	fmod_studio_bank_get_string_info_multiplatform(_bank_ref, _string_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioStringInfo()
 }
-
-#endregion
-
-#region Studio Event Description
-
-function FmodStudioParameterDescription() constructor {
-	name = "";
-	parameter_id = new FmodStudioParameterId();
-	minimum = 0;
-	maximum = 0;
-	default_value = 0;
-	type = 0;
-	flags = 0;
-	guid = 0;
+function FmodStudioParameterDescription() constructor
+{
+	name = ""
+	parameter_id = new FmodStudioParameterId()
+	minimum = 0
+	maximum = 0
+	default_value = 0
+	type = 0
+	flags = 0
+	guid = 0
 }
-
-/// @param {real} event_descriptor_ref
-/// @returns {array<real>}
 function fmod_studio_event_description_get_instance_list(_event_descriptor_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_instance_list_multiplatform(_event_descriptor_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_studio_event_description_get_instance_list_multiplatform(_event_descriptor_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-/// @param {real} event_descriptor_ref
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @returns {struct.FmodStudioParameterDescription}
 function fmod_studio_event_description_get_parameter_description_by_id(_event_descriptor_ref, _parameter_id)
 {	
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ], // struct<u32>
-	];
-	
-	// Get args and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_parameter_description_by_id_multiplatform(_event_descriptor_ref, _args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameterDescription();
+	fmod_studio_event_description_get_parameter_description_by_id_multiplatform(_event_descriptor_ref, ext_pack_args([[_parameter_id, buffer_u32]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameterDescription()
 }
-
-/// @param {real} event_descriptor_ref
-/// @param {struct.FmodStudioParameterId} parameter_id
-/// @param {real} label_index
-/// @returns {string}
 function fmod_studio_event_description_get_parameter_label_by_id(_event_descriptor_ref, _parameter_id, _label_index)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _parameter_id, buffer_u32 ], // struct<u32>
-	];
-	
-	// Get args and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-
-	// Call to fmod extensions
-	return fmod_studio_event_description_get_parameter_label_by_id_multiplatform(_event_descriptor_ref, _args_buffer_address, _label_index);
+	return fmod_studio_event_description_get_parameter_label_by_id_multiplatform(_event_descriptor_ref, ext_pack_args([[_parameter_id, buffer_u32]]), _label_index)
 }
-
-/// @param {real} event_descriptor_ref
-/// @param {real} parameter_index
-/// @returns {struct.FmodStudioParameterDescription}
 function fmod_studio_event_description_get_parameter_description_by_index(_event_descriptor_ref, _parameter_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_parameter_description_by_index_multiplatform(_event_descriptor_ref, _parameter_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameterDescription();
+	fmod_studio_event_description_get_parameter_description_by_index_multiplatform(_event_descriptor_ref, _parameter_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameterDescription()
 }
-
-/// @param {real} event_descriptor_ref
-/// @param {string} name
-/// @returns {struct.FmodStudioParameterDescription}
 function fmod_studio_event_description_get_parameter_description_by_name(_event_descriptor_ref, _name)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_studio_event_description_get_parameter_description_by_name_multiplatform(_event_descriptor_ref, _name, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodStudioParameterDescription();
+	fmod_studio_event_description_get_parameter_description_by_name_multiplatform(_event_descriptor_ref, _name, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodStudioParameterDescription()
 }
-
-#endregion
