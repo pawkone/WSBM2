@@ -18,7 +18,7 @@ function pattern_draw(_spr, _subimg, _x, _y, _xscale, _yscale, _rot, _col, _alph
 			_patSpr = _patSpr[_palIdx]
 		else
 			_patSpr = -4
-	}
+	}                  
 	if !sprite_exists(_patSpr) exit
 	var _w = sprite_get_width(_spr), _h = sprite_get_height(_spr), _ox = sprite_get_xoffset(_spr), _oy = sprite_get_yoffset(_spr), _a = sprite_get_texture(_colorSpr, 0), _b = sprite_get_uvs(_colorSpr, 0)
 	
