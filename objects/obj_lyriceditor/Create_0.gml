@@ -1,5 +1,9 @@
-event = "event:/Music/General/escape"
-state = 2
+audio_stop_all()
+scr_music(-4, false)
+FMODstopAll()
+
+event = mu_baconfivelap1
+state = 0
 
 if is_string(event)
 {

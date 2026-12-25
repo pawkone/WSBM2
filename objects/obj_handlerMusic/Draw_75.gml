@@ -7,13 +7,11 @@ if global.escapeActive && global.escapeLap && fmod_studio_event_instance_get_par
 	_file = "escapeInst_2"
 	captions.curtime = fmod_studio_event_instance_get_timeline_position(escapeInst)/1000
 }
-/*
-else if audio_exists(global.music) && global.musicAsset == mu_sodalap1
+else if audio_exists(global.music) && global.musicAsset == mu_baconfivelap1
 {
-	_file = "mu_sodalap1"
+	_file = "mu_baconfivelap1"
 	captions.curtime = audio_sound_get_track_position(global.music)
 }
-*/
 
 if captions.file != _file
 {

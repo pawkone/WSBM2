@@ -294,6 +294,7 @@
     {"$GMIncludedFile":"","%Name":"fnf_still.json","CopyToMask":-1,"filePath":"datafiles/data/misc","name":"fnf_still.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"miltwo_credits.json","CopyToMask":-1,"filePath":"datafiles/data/misc","name":"miltwo_credits.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"escapeInst_2.json","CopyToMask":-1,"filePath":"datafiles/data/misc/song","name":"escapeInst_2.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"mu_baconfivelap1.json","CopyToMask":-1,"filePath":"datafiles/data/misc/song","name":"mu_baconfivelap1.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"why.txt","CopyToMask":0,"filePath":"datafiles/data/misc","name":"why.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"tv1.mp4","CopyToMask":-1,"filePath":"datafiles/data/video","name":"tv1.mp4","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"tv2.mp4","CopyToMask":-1,"filePath":"datafiles/data/video","name":"tv2.mp4","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
