@@ -2,7 +2,7 @@ var _m = 0
 with obj_hipnatuese
 {
 	if obj_player.character == chars.baconfive
-		_m = 0.4+redAlpha*0.6
+		_m = redAlpha*0.6
 }
 if _m > 0
 {
