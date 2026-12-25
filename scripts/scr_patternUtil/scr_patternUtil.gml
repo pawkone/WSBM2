@@ -22,12 +22,10 @@ function pattern_draw(_spr, _subimg, _x, _y, _xscale, _yscale, _rot, _col, _alph
 	if !sprite_exists(_patSpr) exit
 	var _w = sprite_get_width(_spr), _h = sprite_get_height(_spr), _ox = sprite_get_xoffset(_spr), _oy = sprite_get_yoffset(_spr), _a = sprite_get_texture(_colorSpr, 0), _b = sprite_get_uvs(_colorSpr, 0)
 	
-	
 	if !surface_exists(global.patternSurf)
 		global.patternSurf = surface_create(_w, _h)
 	else if surface_get_width(global.patternSurf) != _w || surface_get_height(global.patternSurf) != _h
 		surface_resize(global.patternSurf, _w, _h)
-	
 	
 	surface_set_target(global.patternSurf)
 	draw_clear_alpha(c_black, 0)

@@ -17,7 +17,6 @@ playingSecret = false;
 monolith = FMODcreate_event("event:/Music/General/monolith");
 escapeInst = FMODcreate_event("event:/Music/General/escape");
 pillar = 0;
-voices = 1;
 pauseMusic = false;
 
 stop_music = function(externaltoo = true, _instant = false)

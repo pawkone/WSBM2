@@ -8,8 +8,14 @@ if (stateTimer <= 0)
     fadein = !fadein;
     if (fadein)
 	{
-		var _old_pi = patternIndex
-		while _old_pi == patternIndex
-			patternIndex = irandom_range(0, sprite_get_number(spr_tileDoodles));
+		var _old_pi = patternIndex, _n = sprite_get_number(spr_tileDoodles), _i = 0
+		if _n > 0
+		{
+			while _old_pi == patternIndex && _i < 20
+			{
+				patternIndex = irandom(_n)
+				_i++
+			}
+		}
 	}
 }

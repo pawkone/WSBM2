@@ -52,8 +52,6 @@ else
     }
 	else
 	{
-	    if global.musicAsset == mu_defaultlap3
-			stop_music(true, true)
 	    if (global.escapeLap == 2)
 	    {
 			var _arr = [
@@ -86,10 +84,7 @@ else
 				}
 			}
 			if _not
-			{
-				fmod_studio_event_instance_set_parameter_by_name(escapeInst, "state", 2);
-				fmod_studio_event_instance_set_callback(escapeInst, FMOD_STUDIO_EVENT_CALLBACK.TIMELINE_BEAT);
-			}
+				fmod_studio_event_instance_set_parameter_by_name(escapeInst, "state", 2)
 		}
 		else
 		{
@@ -140,7 +135,6 @@ else
 }
 
 fmod_studio_event_instance_set_parameter_by_name(monolith, "flitzani", pillar, true)
-fmod_studio_system_set_parameter_by_name("singer", voices, true)
 if isSecret != isSecretStart
 {
     isSecret = isSecretStart

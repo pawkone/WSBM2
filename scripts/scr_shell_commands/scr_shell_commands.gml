@@ -1,23 +1,9 @@
-global.shinfo_rooms = [];
+global.shinfo_rooms = []
 for (var i = 0; room_exists(i); i++)
-    global.shinfo_rooms[i] = room_get_name(i);
-global.shinfo_objects = [];
+    global.shinfo_rooms[i] = room_get_name(i)
+global.shinfo_objects = []
 for (var i = 0; object_exists(i); i++)
-    global.shinfo_objects[i] = object_get_name(i);
-
-function meta_explode()
-{
-    return 
-    {
-        description: "explodes you"
-    };
-}
-
-function sh_explode(arg0)
-{
-	instance_destroy(obj_die)
-	instance_create(0,0,obj_die)
-}
+    global.shinfo_objects[i] = object_get_name(i)
 
 function meta_noclip()
 {

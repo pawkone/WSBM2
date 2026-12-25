@@ -1,2 +1,1 @@
-if surface_exists(photoSurf)
-	surface_free(photoSurf)
+surface_free(photoSurf)

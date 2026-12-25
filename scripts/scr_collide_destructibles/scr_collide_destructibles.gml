@@ -48,11 +48,12 @@ function scr_collide_destructibles_helper(xx,yy)
 {
 	if place_meeting(xx, yy, obj_destructibles)
 	{
-		var _list = ds_list_create()
-		var _num = instance_place_list(xx, yy, obj_destructibles, _list, false)
-		for (var i = 0; i < _num; i++)
-			instance_destroy(_list[| i])
-		ds_list_destroy(_list)
+		static _l = ds_list_create()
+		ds_list_clear(_l)
+		var _n = instance_place_list(xx, yy, obj_destructibles, _l, false)
+		for (var i = 0; i < _n; i++)
+			instance_destroy(_l[| i])
+		ds_list_destroy(_l)
 		return 1
 	}
 	return 0

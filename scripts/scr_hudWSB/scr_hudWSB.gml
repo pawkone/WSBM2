@@ -222,9 +222,11 @@ function scr_hudWSB_draw()
 	    }
 	
 	    var rankX = x + (sin(current_time * 0.001) * 2), rankY = (y + (cos(current_time * 0.001) * 2)) - offset
-		var top = sprite_get_height(spr_hudRanksFill) - (sprite_get_height(spr_hudRanksFill) * scr_rankGetPrec())
+		var h = sprite_get_height(spr_hudRanksFill)
+		var top = h - (h * scr_rankGetPrec())
 	    draw_sprite_ext(spr_hudRanks, rankindex, rankX + 160, rankY + _offset2, rankScale, rankScale, 0, c_white, 1)
-	    draw_sprite_part_ext(spr_hudRanksFill, rankindex, 0, top, sprite_get_width(spr_hudRanksFill), sprite_get_height(spr_hudRanksFill) - top, (rankX + 160) - sprite_get_xoffset(spr_hudRanksFill), (rankY - sprite_get_yoffset(spr_hudRanksFill)) + top + _offset2, rankScale, rankScale, c_white, 1)
+	    if h - top > 0
+			draw_sprite_part_ext(spr_hudRanksFill, rankindex, 0, top, sprite_get_width(spr_hudRanksFill), h - top, (rankX + 160) - sprite_get_xoffset(spr_hudRanksFill), (rankY - sprite_get_yoffset(spr_hudRanksFill)) + top + _offset2, rankScale, rankScale, c_white, 1)
 		
 		offset = approach(offset, (obj_player.x < 295 && obj_player.y < 170) ? 300 : 0, 50);
 	}

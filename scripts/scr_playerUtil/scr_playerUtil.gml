@@ -110,13 +110,16 @@ function generalReset()
 	instance_destroy(obj_hipnatuese)
 	instance_destroy(obj_hipnatueseDead)
 	instance_destroy(obj_whiteflash)
+	
 	if !variable_global_exists("saveroom") global.saveroom = ds_list_create()
 	else ds_list_clear(global.saveroom)
 	if !variable_global_exists("escaperoom") global.escaperoom = ds_list_create()
 	else ds_list_clear(global.escaperoom)
 	if !variable_global_exists("followers") global.followers = ds_list_create()
 	else ds_list_clear(global.followers)
-	fmod_studio_system_set_parameter_by_name("musicfade", 0, false)
+	
+	with obj_handlerAudio
+		fmod_studio_system_set_parameter_by_name("musicfade", 0, false)
 	global.magician = false
 	global.collect = 0
 	global.secretCount = 0

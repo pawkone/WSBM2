@@ -1,12 +1,9 @@
-var _paused = !instance_exists(obj_handlerPause) || obj_handlerPause.active
-
-fmod_studio_system_set_parameter_by_name("SfxVolume", global.SfxVolume, true);
-if (instance_exists(obj_monolith) && !_paused)
-	fmod_studio_system_set_parameter_by_name("MusicVolume", (global.MusicVolume * 1) - obj_handlerMusic.pillar, true);
+fmod_studio_system_set_parameter_by_name("SfxVolume", global.SfxVolume, true)
+if instance_exists(obj_monolith) && !(!instance_exists(obj_handlerPause) || obj_handlerPause.active)
+	fmod_studio_system_set_parameter_by_name("MusicVolume", global.MusicVolume - obj_handlerMusic.pillar, true)
 else
-	fmod_studio_system_set_parameter_by_name("MusicVolume", global.MusicVolume, true);
-fmod_studio_system_set_parameter_by_name("MasterVolume", global.MasterVolume, true);
-
+	fmod_studio_system_set_parameter_by_name("MusicVolume", global.MusicVolume, true)
+fmod_studio_system_set_parameter_by_name("MasterVolume", global.MasterVolume, true)
 unfoxusvol = approach(unfoxusvol, !window_has_focus() && global.unfocus_mute, 0.05)
 fmod_studio_system_set_parameter_by_name("unfocusMute", unfoxusvol, true)
 
@@ -27,4 +24,4 @@ if audio_is_playing(global.musicOld)
 }
 
 if instance_exists(obj_player)
-	fmod_studio_system_set_parameter_by_name("character", obj_player.character == chars.milton, true)
+	fmod_studio_system_set_parameter_by_name("character", real(obj_player.character == chars.milton), true)

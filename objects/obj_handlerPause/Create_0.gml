@@ -114,10 +114,10 @@ function doUnpause()
 	if vinylSND >= 0
 		fmod_studio_event_instance_stop(vinylSND, FMOD_STUDIO_STOP_MODE.ALLOWFADEOUT);
 	
-    if (sprite_exists(screenSprite))
-        sprite_delete(screenSprite);
-    if (sprite_exists(screenSprite2))
-        sprite_delete(screenSprite2);
+    if sprite_exists(screenSprite)
+        sprite_delete(screenSprite)
+    if sprite_exists(screenSprite2)
+        sprite_delete(screenSprite2)
     
     active = false;
 }

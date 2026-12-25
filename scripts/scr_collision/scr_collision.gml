@@ -10,6 +10,10 @@ function scr_collision()
 	if !grounded
 		vsp += grav / (place_meeting(x,y,obj_water) ? 3 : 1)
     var o_x = x, o_y = y, finalHsp = round(hsp), finalVsp = round(vsp)
+	if !is_real(finalHsp) || is_nan(finalHsp) || is_infinity(finalHsp)
+		finalHsp = 0
+	if !is_real(finalVsp) || is_nan(finalVsp) || is_infinity(finalVsp)
+		finalVsp = 0
 	if finalVsp != 0
 	{
 	    repeat abs(finalVsp)
@@ -71,34 +75,42 @@ function scr_collision_slopeCheck(arg0, arg1, arg2)
 }
 function scr_slope(arg0, arg1)
 {
-	with instance_place(arg0, arg1, obj_slope)
-		return scr_collision_slopeCheck(other, arg0, arg1)
+	if place_meeting(arg0, arg1, obj_slope)
+	{
+		static _l = ds_list_create()
+		ds_list_clear(_l)
+		var _n = instance_place_list(arg0, arg1, obj_slope, _l, false)
+		for (var i = 0; i < _n; i++)
+		{
+			with _l[| i]
+			{
+				if scr_collision_slopeCheck(other, arg0, arg1)
+					return true
+			}
+		}
+	}
 	return false
 }
 function scr_solid(arg0, arg1)
 {
-	if place_meeting(arg0, arg1, obj_solid) return 1
-	with instance_place(arg0, arg1, obj_platform)
-	{
-		if other.bbox_bottom - 1 <= bbox_top + 1 && other.vsp >= 0 && !(other.object_index == obj_player && other.state == scr_player_ladder)
-			return 1
-	}
-	if place_meeting(arg0, arg1, obj_slope)
-	{
-		var _list = ds_list_create()
-		var _num = instance_place_list(arg0, arg1, obj_slope, _list, false)
-		for (var i = 0; i < _num; i++)
-		{
-			with _list[| i]
-			{
-				if scr_collision_slopeCheck(other, arg0, arg1)
-				{
-					ds_list_destroy(_list)
-					return 1
-				}
-			}
-		}
-		ds_list_destroy(_list)
-	}
+	if place_meeting(arg0, arg1, obj_solid)
+		return 1
+    if vsp >= 0 && !(object_index == obj_player && state == scr_player_ladder)
+    {
+        if place_meeting(arg0, arg1, obj_platform)
+        {
+            static _l = ds_list_create()
+			ds_list_clear(_l)
+            var _n = instance_place_list(arg0, arg1, obj_platform, _l, false), _y = bbox_bottom + arg1 - y
+            for (var i = 0; i < _n; i++)
+            {
+                var _q = _l[| i]
+                if _y <= _q.bbox_top + 1
+                    return 1
+            }
+        }
+    }
+    if scr_slope(arg0, arg1)
+        return 1
 	return 0
 }
