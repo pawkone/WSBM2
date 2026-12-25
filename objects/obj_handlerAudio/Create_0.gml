@@ -1,10 +1,7 @@
 fadee = 1
 unfoxusvol = 0
-
 fmod_studio_system_create()
-fmod_studio_system_init(256, FMOD_STUDIO_INIT.LIVEUPDATE, FMOD_INIT.NORMAL)
-fmod_studio_system_get_core_system()
-
+fmod_studio_system_init(1024, FMOD_STUDIO_INIT.NORMAL, FMOD_INIT.NORMAL)
 var _fn = file_find_first("data/audio/*.bank", fa_none)
 while _fn != ""
 {

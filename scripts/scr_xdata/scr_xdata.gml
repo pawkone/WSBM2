@@ -174,7 +174,7 @@ function xdata_load()
 }
 function xdata_read(_sec, _key, _default)
 {
-	return ___tmpxdatafile == -4 ? (ds_map_exists(___tmpxdatainf, _sec) && ds_map_exists(___tmpxdatainf[? _sec], _key) ? ___tmpxdatainf[? _sec][? _key][1] : _default) : -4
+	return ___tmpxdatafile == -4 ? -4 : (ds_map_exists(___tmpxdatainf, _sec) && ds_map_exists(___tmpxdatainf[? _sec], _key) ? ___tmpxdatainf[? _sec][? _key][1] : _default)
 }
 function xdata_section_exists(_sec)
 {

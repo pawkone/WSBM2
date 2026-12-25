@@ -1,1 +1,1 @@
-text = "[wave]By the way bro, you should probably grab these guys bro, they're kind of important bro";
+text = string_dict("dialogue_uncleflo_tutorial_6_1")
