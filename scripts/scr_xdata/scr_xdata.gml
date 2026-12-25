@@ -25,11 +25,7 @@ function xdata_close()
 	___tmpxdatafile = -4
 	var sections = ds_map_keys_to_array(___tmpxdatainf)
 	for (var i = 0; i < array_length(sections); i++)
-	{
-		var sec = sections[i]
-		var sec_map = ___tmpxdatainf[? sec]
-		ds_map_destroy(sec_map)
-	}
+		ds_map_destroy(___tmpxdatainf[? sections[i]])
 	ds_map_destroy(___tmpxdatainf)
 	___tmpxdatainf = -4
 	___tmpxdatachange = false
@@ -118,13 +114,12 @@ function xdata_load()
 		var buf = buffer_decompress(raw_buf)
 		buffer_delete(raw_buf)
 		___tmpxdatainf = ds_map_create()
-		var magic = buffer_read(buf, buffer_u32)
-		var version = buffer_read(buf, buffer_u32)
-		if magic != (ord("X") | (ord("D")<<8) | (ord("A")<<16) | (ord("T")<<24))
+		if buffer_read(buf, buffer_u32) != (ord("X") | (ord("D")<<8) | (ord("A")<<16) | (ord("T")<<24))
 		{
 			buffer_delete(buf)
 			return 0
 		}
+		buffer_read(buf, buffer_u32) //redundant
 		while (buffer_tell(buf) < buffer_get_size(buf))
 		{
 			var sec_len = buffer_read(buf, buffer_u8)
@@ -173,27 +168,19 @@ function xdata_load()
 	}
 	catch (e)
 	{
-		show_debug_message("xdata_load failed: " + string(e))
+		show_debug_message($"xdata_load failed: {e}")
 		return 0
 	}
 }
 function xdata_read(_sec, _key, _default)
 {
-	if ___tmpxdatafile == -4
-		return -4
-	if ds_map_exists(___tmpxdatainf, _sec) && ds_map_exists(___tmpxdatainf[? _sec], _key)
-		return ___tmpxdatainf[? _sec][? _key][1]
-	return _default
+	return ___tmpxdatafile == -4 ? (ds_map_exists(___tmpxdatainf, _sec) && ds_map_exists(___tmpxdatainf[? _sec], _key) ? ___tmpxdatainf[? _sec][? _key][1] : _default) : -4
 }
 function xdata_section_exists(_sec)
 {
-	if ___tmpxdatafile == -4
-		return 0
-	return ds_map_exists(___tmpxdatainf, _sec)
+	return ___tmpxdatafile == -4 ? 0 : ds_map_exists(___tmpxdatainf, _sec)
 }
 function xdata_key_exists(_sec, _key)
 {
-	if ___tmpxdatafile == -4 || !ds_map_exists(___tmpxdatainf, _sec)
-		return 0
-	return ds_map_exists(___tmpxdatainf[? _sec], _key)
+	return (___tmpxdatafile == -4 || !ds_map_exists(___tmpxdatainf, _sec)) ? 0 : ds_map_exists(___tmpxdatainf[? _sec], _key)
 }
