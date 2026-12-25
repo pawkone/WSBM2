@@ -51,10 +51,12 @@ function scr_collide_destructibles_helper(xx,yy)
 		static _l = ds_list_create()
 		ds_list_clear(_l)
 		var _n = instance_place_list(xx, yy, obj_destructibles, _l, false)
-		for (var i = 0; i < _n; i++)
-			instance_destroy(_l[| i])
-		ds_list_destroy(_l)
-		return 1
+		if _n > 0 //idk how this would happen but idk man
+		{
+			for (var i = 0; i < _n; i++)
+				instance_destroy(_l[| i])
+			return 1
+		}
 	}
 	return 0
 }

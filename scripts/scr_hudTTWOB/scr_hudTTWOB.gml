@@ -18,9 +18,34 @@ function scr_hudTTWOB_init()
 function scr_hudTTWOB_step()
 {
 	var p = obj_player
+	
 	var idle = spr_tv_idleB3
 	if global.escapeActive idle = spr_tv_escapeB3
 	if global.combo.amt >= 3 idle = spr_tv_comboB3
+	
+	if tv_state == "expression" && collectyspr >= 0
+	{
+		if tv_spr != collectyspr
+		{
+			switchindex = 0
+			tv_state = "transition"
+			expressionsprite = collectyspr
+			expressiontimer = 0
+		}
+		else
+		{
+			collectytimer--
+			if collectytimer <= 0
+			{
+				collectyspr = -4
+				switchindex = 0
+				tv_state = "transition"
+				expressionsprite = idle
+				expressiontimer = 0
+			}
+		}
+	}
+	
 	switch tv_state
 	{
 		case "expression":
@@ -113,31 +138,6 @@ function scr_hudTTWOB_step()
 						expressiontimer = 0
 					}
 					break
-				case spr_tv_hurtheavy1B3: 
-				case spr_tv_hurtheavy2B3:
-				case spr_tv_hurtheavy3B3: 
-				case spr_tv_hurtheavy4B3:
-				case spr_tv_hurtheavy5B3:
-					expressiontimer = approach(expressiontimer, 0, 1) 
-					if expressiontimer <= 0
-					{
-						switchindex = 0
-						tv_state = "transition"
-						expressionsprite = idle
-						expressiontimer = 0
-					}
-					break
-				case spr_tv_hurtB3:
-				case spr_tv_happyB3:
-					expressiontimer = approach(expressiontimer, 0, 1)
-					if expressiontimer <= 0
-					{
-						switchindex = 0
-						tv_state = "transition"
-						expressionsprite = idle
-						expressiontimer = 0
-					}
-				break
 			}
 			break
 		case "transition":

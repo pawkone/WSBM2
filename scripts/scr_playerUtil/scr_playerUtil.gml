@@ -34,6 +34,9 @@ function hurt_player(arg0 = -4)
 		sprite_index = sprites.hurt
         FMODevent_oneshot("event:/Sfx/Player/hurt", x, y);
 		plrsnds_play(sfx.voice_hurt, x,y)
+		var _tv = struct_get(tv_sprites, "hurt")
+		if _tv >= 0
+			tv_anim(_tv, 90)
 		global.hurtCounter++
         global.collect = max(0, global.collect-100)
         global.combo.timer = clamp(global.combo.timer - 25, 0, 60)
@@ -322,25 +325,16 @@ function doTaunt(_force = false, _supertauntenabled = true)
     }
 }
 
-global.__baconera_cache = ds_map_create()
 function get_baconera(arg0, arg1, notexists_returnnone = false)
 {
-	var _key = $"{arg0}|{arg1}"
-	if ds_map_exists(global.__baconera_cache, _key)
-		return global.__baconera_cache[? _key]
-	var _asset = sprite_get_name(arg0), _spr = arg0, _result = arg0
-	if string_starts_with(_asset, "spr_player3") // for finisher / escape animations, hacky!
-		_spr = asset_get_index(string_replace(_asset, "spr_player3", "spr_" + global.PlayerCharacters[arg1].ps))
-	else if string_starts_with(_asset, "spr_player")
-		_spr = asset_get_index(string_replace(_asset, "spr_player", "spr_" + global.PlayerCharacters[arg1].ps))
-	else
-		_spr = asset_get_index(string_concat(_asset, global.PlayerCharacters[arg1].ms))
-	if sprite_exists(_spr)
-		_result = _spr
-	else if notexists_returnnone
-		return -4
-	global.__baconera_cache[? _key] = _result
-	return _result
+	var _result = arg0
+	if arg1 > 0
+	{
+		var _asset = is_string(arg0) ? arg0 : sprite_get_name(arg0)
+		var _spr = string_starts_with(_asset, "spr_player") ? asset_get_index(string_replace(_asset, "spr_player", "spr_" + global.PlayerCharacters[arg1].ps)) : asset_get_index(string_concat(_asset, global.PlayerCharacters[arg1].ms))
+		_result = sprite_exists(_spr) ? _spr : (notexists_returnnone ? -4 : arg0)
+	}
+	return is_string(_result) ? -4 : _result
 }
 
 function playerUtil_realSpr()
@@ -420,8 +414,8 @@ function playerUtil_spr(_e)
 	}
 	
 	// optional animations
-	st.player.idleEscape = get_baconera(spr_player3_idleEscape, _e, 1)
-	st.player.moveEscape = get_baconera(spr_player3_moveEscape, _e, 1)
+	st.player.idleEscape = get_baconera("spr_player_idleEscape", _e, 1)
+	st.player.moveEscape = get_baconera("spr_player_moveEscape", _e, 1)
 	st.player.idleanim1 = get_baconera(spr_player_idleanim1, _e, 1)
 	st.player.idleanim2 = get_baconera(spr_player_idleanim2, _e, 1)
 	st.player.idleanim3 = get_baconera(spr_player_idleanim3, _e, 1)
@@ -429,7 +423,7 @@ function playerUtil_spr(_e)
 	st.player.idleanim5 = get_baconera(spr_player_idleanim5, _e, 1)
 	st.player.finisher1 = get_baconera(spr_player_finisher1, _e)
 	st.player.finisher2 = get_baconera(spr_player_finisher2, _e, 1)
-	st.player.finisher3 = get_baconera(spr_player3_finisher3, _e, 1)
+	st.player.finisher3 = get_baconera("spr_player_finisher3", _e, 1)
 	
 	//misc
 	st.player.collect1 = get_baconera(spr_collect1, _e)
@@ -449,6 +443,7 @@ function playerUtil_spr(_e)
     st.tv.mach = get_baconera(spr_tv_mach, _e);
 	st.tv.combo = get_baconera(spr_tv_combo, _e);
 	st.tv.happy = get_baconera(spr_tv_happy, _e);
+	st.tv.hurt = get_baconera("spr_tv_hurt", _e, 1);
     st.tv.crazyrun = get_baconera(spr_tv_crazyrun, _e);
 	st.tv.escape = get_baconera(spr_tv_escape, _e);
 	st.tv.secret = get_baconera(spr_tv_secret, _e);

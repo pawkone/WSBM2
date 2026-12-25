@@ -19,6 +19,7 @@ exception_unhandled_handler(function(e)
 	{
 		var _e = (GM_build_type == "run" ? "- Source ??w?? -" : $"- Build {string_delete(string(date_get_year(GM_build_date)),0,2)}w{date_get_week(GM_build_date)} -") + $"\n\n{e.message}\n\n{_str}\n{e.longMessage}"
 		show_message($"CRASH\n\n\n{_e}")
+		show_debug_message(_e)
 		if show_question($"Would you like to copy the crash information to your clipboard?")
 			clipboard_set_text(_e)
 	}
@@ -152,17 +153,12 @@ function scr_fadeout(_accel = 0.1)
 	return false
 }
 
-function tv_anim(arg0, arg1 = 0)
+function tv_anim(arg0, arg1 = 60)
 {
-    with (obj_handlerGameUI.tv)
+    with obj_handlerGameUI
     {
-        if (expressionSprite != arg0)
-        {
-            switchindex = 0
-            state = "move"
-            expressionSprite = arg0
-            expressionTimer = arg1
-        }
+		collectyspr = arg0
+		collectytimer = arg1
     }
 }
 function scr_cutoff()

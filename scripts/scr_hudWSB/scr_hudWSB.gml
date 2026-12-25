@@ -21,7 +21,6 @@ function scr_hudWSB_init()
 	tv.expressionSprite = spr_tv_idle;
 	tv.expressionTimer = 0;
 	tv.switchindex = 0;
-	tv.switchexpr = -4
 	tv.offset = 0;
 	combometer = {};
 	combometer.x = 811;
@@ -74,6 +73,7 @@ function scr_hudWSB_step()
 	}
 	
 	var _sprites = sprites
+	var _ui = id
 	with (tv)
 	{
 	    if (other.hud_alpha < 0.8)
@@ -87,41 +87,53 @@ function scr_hudWSB_step()
 		    switch (state)
 		    {
 		        case scr_player_normal:
-					if expressionSprite < 0
-						expressionTimer = 0
-					if expressionTimer <= 0
+					if _ui.collectyspr >= 0 && _ui.collectytimer >= 0
 					{
-						var _cur = -4
-						if obj_player.state == scr_player_mach3
-						|| obj_player.state == scr_player_climbwall
-						|| obj_player.state == scr_player_buzzsaw
+						if sprite_index != _ui.collectyspr
 						{
-				            if (obj_player.movespeed >= 16)
-								_cur = _sprites.crazyrun
-							else
-								_cur = _sprites.mach
+					        switchindex = 0
+					        expressionSprite = _ui.collectyspr
+							state = "move"
 						}
 						else
-						{
-							if (obj_handlerMusic.isSecretStart)
-						        _cur = _sprites.secret
-						    else if (global.combo.amt >= 15)
-						        _cur = _sprites.combo
-						    else if (global.escapeActive)
-						        _cur = _sprites.escape
-							else
-								_cur = _sprites.idle
-						}
-					
-						if sprite_index != _cur
-						{
-				            switchindex = 0
-				            switchexpr = _cur
-							state = "move2"
-						}
+							_ui.collectytimer--
 					}
 					else
-						expressionTimer--
+					{
+						if expressionTimer <= 0
+						{
+							var _cur = -4
+							if obj_player.state == scr_player_mach3
+							|| obj_player.state == scr_player_climbwall
+							|| obj_player.state == scr_player_buzzsaw
+							{
+					            if (obj_player.movespeed >= 16)
+									_cur = _sprites.crazyrun
+								else
+									_cur = _sprites.mach
+							}
+							else
+							{
+								if (obj_handlerMusic.isSecretStart)
+							        _cur = _sprites.secret
+							    else if (global.combo.amt >= 15)
+							        _cur = _sprites.combo
+							    else if (global.escapeActive)
+							        _cur = _sprites.escape
+								else
+									_cur = _sprites.idle
+							}
+					
+							if sprite_index != _cur
+							{
+					            switchindex = 0
+					            expressionSprite = _cur
+								state = "move"
+							}
+						}
+						else
+							expressionTimer--
+					}
 		            break;
 				case "off":
 					if sprite_index != _sprites.turnon
@@ -135,13 +147,12 @@ function scr_hudWSB_step()
 		                state = scr_player_normal
 		            }
 		            break;
-		        case "move2":
 		        case "move":
 					var _n = sprite_get_number(_sprites.trans) - 0.35
 		            switchindex = approach(switchindex, _n, 0.35)
 		            if switchindex >= _n
 		            {
-		                sprite_index = state == "move2" ? switchexpr : expressionSprite;
+		                sprite_index = expressionSprite;
 						expressionSprite = -4
 		                state = scr_player_normal;
 						switchindex = 0
@@ -361,7 +372,7 @@ function scr_hudWSB_draw()
 				shader_reset()
 		    pattern_draw(sprite_index, image_index, x, y - offset + _offset2, 1, 1, 0, 16777215, 1);
     
-		    if (state == "move" || state == "move2")
+		    if state == "move"
 		        draw_sprite(_sprites.trans, switchindex, x, y - offset + _offset2);
 	
 			if _heh
