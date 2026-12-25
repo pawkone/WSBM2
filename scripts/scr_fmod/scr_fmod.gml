@@ -1200,7 +1200,7 @@ function FMODsetPauseAll(arg0)
     for (var i = array_length(global.FMOD_existingEvents)-1; i >= 0; i--)
     {
         if fmod_studio_event_instance_is_valid(global.FMOD_existingEvents[i])
-            fmod_studio_event_instance_set_paused(global.FMOD_existingEvents[i], arg0);
+            fmod_studio_event_instance_set_paused(global.FMOD_existingEvents[i], arg0)
     }
 }
 function FMODstopAll()
@@ -1574,1171 +1574,461 @@ function fmod_channel_control_get_3d_cone_orientation(_control_ref)
 	fmod_channel_control_get_3d_cone_orientation_multiplatform(_control_ref, ext_return_buffer_address())
 	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @returns {struct.Fmod3DConeSettings}
 function fmod_channel_control_get_3d_cone_settings(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_cone_settings_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_cone_settings_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @param {array[struct.FmodVector]} points
 function fmod_channel_control_set_3d_custom_rolloff(_control_ref, _points)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _points, buffer_f32 ], // array<struct<float>>
-	]
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_3d_custom_rolloff_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_3d_custom_rolloff_multiplatform(_control_ref, ext_pack_args([[_points, buffer_f32]]))
 }
-
-/// @param {real} control_ref
-/// @returns {array[struct.FmodVector]}
 function fmod_channel_control_get_3d_custom_rolloff(_control_ref)
 {	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_custom_rolloff_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_channel_control_get_3d_custom_rolloff_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-function FmodControl3DDistanceFilter() constructor {
-	custom = false;
-	custom_level = 0;
-	center_freq = 0;
+function FmodControl3DDistanceFilter() constructor
+{
+	custom = false
+	custom_level = 0
+	center_freq = 0
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControl3DDistanceFilter}
 function fmod_channel_control_get_3d_distance_filter(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_distance_filter_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_distance_filter_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodControl3DMinMaxDistance() constructor {
-	min_dist = 0;
-	max_dist = 0;
+function FmodControl3DMinMaxDistance() constructor
+{
+	min_dist = 0
+	max_dist = 0
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControl3DMinMaxDistance}
 function fmod_channel_control_get_3d_min_max_distance(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_min_max_distance_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_min_max_distance_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodControl3DOcclusion() constructor {
-	direct = 0;
-	reverb = 0;
+function FmodControl3DOcclusion() constructor
+{
+	direct = 0
+	reverb = 0
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControl3DOcclusion}
 function fmod_channel_control_get_3d_occlusion(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_3d_occlusion_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_3d_occlusion_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @param {array<real>} levels
 function fmod_channel_control_set_mix_levels_input(_control_ref, _levels)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _levels, buffer_f32 ], // array<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_mix_levels_input_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_mix_levels_input_multiplatform(_control_ref, ext_pack_args([[_levels, buffer_f32]]))
 }
-
-/// @param {real} control_ref
-/// @param {array<real>} matrix
-/// @param {real} out_channels
-/// @param {real} in_channels
-/// @param {real} in_channel_hop
 function fmod_channel_control_set_mix_matrix(_control_ref, _matrix, _out_channels, _in_channels, _in_channel_hop = 0)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _matrix ?? [], buffer_f32 ],		// array<float>
-		[ _out_channels, buffer_s32 ],		// s32
-		[ _in_channels, buffer_s32 ],		// s32
-		[ _in_channel_hop, buffer_s32 ],	// s32
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_mix_matrix_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_mix_matrix_multiplatform(_control_ref, ext_pack_args([[_matrix ?? [], buffer_f32],[_out_channels, buffer_s32],[_in_channels, buffer_s32],[_in_channel_hop, buffer_s32]]))
 }
-
-function FmodControlMixMatrix() constructor {
-	matrix = [];
-	out_channels = 0;
-	in_channels = 0;
+function FmodControlMixMatrix() constructor
+{
+	matrix = []
+	out_channels = 0
+	in_channels = 0
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControlMixMatrix}
 function fmod_channel_control_get_mix_matrix(_control_ref, _in_channel_hop)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_mix_matrix_multiplatform(_control_ref, _in_channel_hop, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_mix_matrix_multiplatform(_control_ref, _in_channel_hop, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-function FmodControlDSPClock() constructor {
-	dsp_clock = 0;
-	parent_clock = 0;
+function FmodControlDSPClock() constructor
+{
+	dsp_clock = 0
+	parent_clock = 0
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControlDSPClock}
 function fmod_channel_control_get_dsp_clock(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_dsp_clock_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_dsp_clock_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @param {real} dsp_clock_start
-/// @param {real} dsp_clock_end
-/// @param {bool} stop_channels
 function fmod_channel_control_set_delay(_control_ref, _dsp_clock_start = 0, _dsp_clock_end = 0, _stop_channels = true)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _dsp_clock_start, buffer_u64 ],
-		[ _dsp_clock_end, buffer_u64 ],
-		[ _stop_channels, buffer_bool ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_delay_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_delay_multiplatform(_control_ref, ext_pack_args([[_dsp_clock_start, buffer_u64],[_dsp_clock_end, buffer_u64],[_stop_channels, buffer_bool]]))
 }
 
-function FmodControlDelay() constructor {
-	dsp_clock_start = 0;
-	dsp_clock_end = 0;
-	stop_channels = false;
+function FmodControlDelay() constructor
+{
+	dsp_clock_start = 0
+	dsp_clock_end = 0
+	stop_channels = false
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControlDelay}
 function fmod_channel_control_get_delay(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_delay_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_channel_control_get_delay_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} control_ref
-/// @param {real} dsp_clock
-/// @param {real} volume
 function fmod_channel_control_add_fade_point(_control_ref, _dsp_clock, _volume)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _dsp_clock, buffer_u64 ],
-		[ clamp(_volume, 0, infinity), buffer_f32 ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_add_fade_point_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_add_fade_point_multiplatform(_control_ref, ext_pack_args([[_dsp_clock, buffer_u64 ],[max(_volume, 0), buffer_f32]]))
 }
-
-/// @param {real} control_ref
-/// @param {real} dsp_clock
-/// @param {real} volume
 function fmod_channel_control_set_fade_point_ramp(_control_ref, _dsp_clock, _volume)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _dsp_clock, buffer_u64 ],
-		[ clamp(_volume, 0, infinity), buffer_f32 ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_set_fade_point_ramp_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_set_fade_point_ramp_multiplatform(_control_ref, ext_pack_args([[_dsp_clock, buffer_u64],[max(_volume, 0), buffer_f32]]))
 }
-
-/// @param {real} control_ref
-/// @param {real} dsp_clock_start
-/// @param {real} dsp_clock_end
 function fmod_channel_control_remove_fade_points(_control_ref, _dsp_clock_start, _dsp_clock_end)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _dsp_clock_start, buffer_u64 ],
-		[ _dsp_clock_end, buffer_u64 ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_channel_control_remove_fade_points_multiplatform(_control_ref, _args_buffer_address);
+	return fmod_channel_control_remove_fade_points_multiplatform(_control_ref, ext_pack_args([[_dsp_clock_start, buffer_u64],[_dsp_clock_end, buffer_u64]]))
 }
-
-function FmodControlFadePoints() constructor {
-	num_points = 0;
-	point_dsp_clock = [];
-	point_volume = [];
+function FmodControlFadePoints() constructor
+{
+	num_points = 0
+	point_dsp_clock = []
+	point_volume = []
 }
-
-/// @param {real} control_ref
-/// @returns {struct.FmodControlFadePoints}
 function fmod_channel_control_get_fade_points(_control_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_channel_control_get_fade_points_multiplatform(_control_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-
-	return _return_value;
+	fmod_channel_control_get_fade_points_multiplatform(_control_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-/// @param {real} dsp_ref
-/// @param {real} dsp_input_ref
-/// @param {enum.FMOD_DSPCONNECTION_TYPE} dsp_connection_type
 function fmod_dsp_add_input(_dsp_ref, _dsp_input_ref, _dsp_connection_type = FMOD_DSPCONNECTION_TYPE.STANDARD)
 {
-	return fmod_dsp_add_input_multiplatform(_dsp_ref, _dsp_input_ref, _dsp_connection_type);
+	return fmod_dsp_add_input_multiplatform(_dsp_ref, _dsp_input_ref, _dsp_connection_type)
 }
-
-function FmodDSPConnectionData() constructor {
-	dsp_ref = 0;
-	dsp_connection_ref = 0;
+function FmodDSPConnectionData() constructor
+{
+	dsp_ref = 0
+	dsp_connection_ref = 0
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPConnectionData}
 function fmod_dsp_get_input(_dsp_ref, _dsp_chain_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_input_multiplatform(_dsp_ref, _dsp_chain_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_dsp_get_input_multiplatform(_dsp_ref, _dsp_chain_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPConnectionData}
 function fmod_dsp_get_output(_dsp_ref, _dsp_chain_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_output_multiplatform(_dsp_ref, _dsp_chain_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value;
+	fmod_dsp_get_output_multiplatform(_dsp_ref, _dsp_chain_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer())
 }
-
-/// @param {real} dsp_ref
-/// @param {real} parameter_index
-/// @param {Id.Buffer} buffer
-/// @param {real} length
 function fmod_dsp_set_parameter_data(_dsp_ref, _parameter_index, _buffer, _length = undefined)
 {
-	_length ??= buffer_get_size(_buffer);
-	fmod_dsp_set_parameter_data_multiplatform(_dsp_ref, _parameter_index, buffer_get_address(_buffer), _length);
+	_length ??= buffer_get_size(_buffer)
+	fmod_dsp_set_parameter_data_multiplatform(_dsp_ref, _parameter_index, buffer_get_address(_buffer), _length)
 }
-
-/// @param {real} dsp_ref
-/// @param {real} parameter_index
-/// @param {Id.Buffer} buffer
-/// @param {real} length
 function fmod_dsp_get_parameter_data(_dsp_ref, _parameter_index, _buffer, _length = undefined)
 {
-	_length ??= buffer_get_size(_buffer);
-	return fmod_dsp_get_parameter_data_multiplatform(_dsp_ref, _parameter_index, buffer_get_address(_buffer), _length);
+	_length ??= buffer_get_size(_buffer)
+	return fmod_dsp_get_parameter_data_multiplatform(_dsp_ref, _parameter_index, buffer_get_address(_buffer), _length)
 }
-
-function FmodDspParameterDescValue() constructor {
-	default_val = 0;
-	maximum = 0;
-	minimum = 0;
+function FmodDspParameterDescValue() constructor
+{
+	default_val = 0
+	maximum = 0
+	minimum = 0
 }
-
-function FmodDspParameterDesc() constructor {
-	type = 0;
-	name = "";
-	label = "";
-	description = "";
-	int_value = new FmodDspParameterDescValue();
-	float_value = new FmodDspParameterDescValue();
-	bool_value = new FmodDspParameterDescValue();
+function FmodDspParameterDesc() constructor
+{
+	type = 0
+	name = ""
+	label = ""
+	description = ""
+	int_value = new FmodDspParameterDescValue()
+	float_value = new FmodDspParameterDescValue()
+	bool_value = new FmodDspParameterDescValue()
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDspParameterDesc}
 function fmod_dsp_get_parameter_info(_dsp_ref, _parameter_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_parameter_info_multiplatform(_dsp_ref, _parameter_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDspParameterDesc(); 
+	fmod_dsp_get_parameter_info_multiplatform(_dsp_ref, _parameter_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDspParameterDesc()
 }
-
-function FmodDSPChannelFormat() constructor {
-	channel_mask = 0;
-	num_channels = 0;
-	speaker_mode = 0;
+function FmodDSPChannelFormat() constructor
+{
+	channel_mask = 0
+	num_channels = 0
+	speaker_mode = 0
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPChannelFormat}
 function fmod_dsp_get_channel_format(_dsp_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_channel_format_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPChannelFormat();
+	fmod_dsp_get_channel_format_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPChannelFormat()
 }
-
-/// @param {real} dsp_ref
-/// @param {enum.FMOD_CHANNELMASK} channel_mask_in
-/// @param {real} num_channels_in
-/// @param {enum.FMOD_SPEAKERMODE} speaker_mode_in
-/// @returns {struct.FmodDSPChannelFormat}
 function fmod_dsp_get_output_channel_format(_dsp_ref, _channel_mask_in, _num_channels_in, _speaker_mode_in)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _channel_mask_in, buffer_u32 ],
-		[ _num_channels_in, buffer_s32 ],
-		[ _speaker_mode_in, buffer_u32 ],
-	];
-	
-	// Get arguments and return buffer addresses
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_output_channel_format_multiplatform(_dsp_ref, _args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPChannelFormat();
+	fmod_dsp_get_output_channel_format_multiplatform(_dsp_ref, ext_pack_args([[_channel_mask_in, buffer_u32],[_num_channels_in, buffer_s32],[_speaker_mode_in, buffer_u32]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPChannelFormat()
 }
-
-function FmodDSPMeteringInfo() constructor {
-	num_samples = 0;
-	peak_level = [];
-	rms_level = [];
-	num_channels = 0;
+function FmodDSPMeteringInfo() constructor
+{
+	num_samples = 0
+	peak_level = []
+	rms_level = []
+	num_channels = 0
 }
-
-function FmodDSPInOutMeteringInfo() constructor {
-	in = new FmodDSPMeteringInfo();
-	out = new FmodDSPMeteringInfo();
+function FmodDSPInOutMeteringInfo() constructor
+{
+	in = new FmodDSPMeteringInfo()
+	out = new FmodDSPMeteringInfo()
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPInOutMeteringInfo}
 function fmod_dsp_get_metering_info(_dsp_ref)
-{	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_metering_info_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPInOutMeteringInfo();
+{
+	fmod_dsp_get_metering_info_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPInOutMeteringInfo()
 }
-
-function FmodDSPMeteringEnableInfo() constructor {
-	enabled_in = false;
-	enabled_out = false;
+function FmodDSPMeteringEnableInfo() constructor
+{
+	enabled_in = false
+	enabled_out = false
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPMeteringEnableInfo}
 function fmod_dsp_get_metering_enabled(_dsp_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_metering_enabled_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPMeteringEnableInfo();
+	fmod_dsp_get_metering_enabled_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPMeteringEnableInfo()
 }
-
-function FmodDSPWetDryMixInfo() constructor {
-	pre_wet = 0;
-	post_wet = 0;
-	dry = 0;
+function FmodDSPWetDryMixInfo() constructor
+{
+	pre_wet = 0
+	post_wet = 0
+	dry = 0
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPWetDryMixInfo}
 function fmod_dsp_get_wet_dry_mix(_dsp_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_wet_dry_mix_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? FmodDSPWetDryMixInfo();
+	fmod_dsp_get_wet_dry_mix_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? FmodDSPWetDryMixInfo()
 }
-
-function FmodDSPInfo() constructor {
-	name = "";
-	version = 0;
-	channels = 0;
-	config_width = 0;
-	config_height = 0;
+function FmodDSPInfo() constructor
+{
+	name = ""
+	version = 0
+	channels = 0
+	config_width = 0
+	config_height = 0
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodDSPInfo}
 function fmod_dsp_get_info(_dsp_ref)
-{	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_info_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPInfo();
+{
+	fmod_dsp_get_info_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPInfo()
 }
-
-/// @param {real} dsp_ref
-/// @returns {struct.FmodCPUTimeUsage}
 function fmod_dsp_get_cpu_usage(_dsp_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_get_cpu_usage_multiplatform(_dsp_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodCPUTimeUsage();
+	fmod_dsp_get_cpu_usage_multiplatform(_dsp_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodCPUTimeUsage()
 }
-
-/// @param {real} dsp_ref
-/// @param {real} dsp_other_ref
-/// @param {real} dsp_connection_ref
-/// @returns {real}
-function fmod_dsp_disconnect_from(_dsp_ref, _dsp_other_ref = 0, _dsp_connection_ref = 0) {
-	return fmod_dsp_disconnect_from_mutliplatform(_dsp_ref, _dsp_other_ref, _dsp_connection_ref);
+function fmod_dsp_disconnect_from(_dsp_ref, _dsp_other_ref = 0, _dsp_connection_ref = 0)
+{
+	return fmod_dsp_disconnect_from_mutliplatform(_dsp_ref, _dsp_other_ref, _dsp_connection_ref)
 }
-/// @param {real} dsp_connection_ref
-/// @param {array<real>} matrix
-/// @param {real} out_channels
-/// @param {real} in_channels
-/// @param {real} in_channel_hop
 function fmod_dsp_connection_set_mix_matrix(_dsp_connection_ref, _matrix, _out_channels, _in_channels, _in_channel_hop = 0)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _matrix, buffer_f32 ],
-		[ _out_channels, buffer_s32 ],
-		[ _in_channels, buffer_s32 ],
-		[ _in_channel_hop, buffer_s32 ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_dsp_connection_set_mix_matrix_multiplatform(_dsp_connection_ref, _args_buffer_address);
+	return fmod_dsp_connection_set_mix_matrix_multiplatform(_dsp_connection_ref, ext_pack_args([[_matrix, buffer_f32],[_out_channels, buffer_s32],[_in_channels, buffer_s32],[_in_channel_hop, buffer_s32]]))
 }
-
-function FmodDSPConnectionMixMatrix() constructor {
-	matrix = [];
-	out_channels = 0;
-	in_channels = 0;
+function FmodDSPConnectionMixMatrix() constructor
+{
+	matrix = []
+	out_channels = 0
+	in_channels = 0
 }
-
-/// @param {real} dsp_connection_ref
-/// @param {real} in_channel_hop
-/// @returns {struct.FmodDSPConnectionMixMatrix}
 function fmod_dsp_connection_get_mix_matrix(_dsp_ref, _in_channel_hop)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_dsp_connection_get_mix_matrix_multiplatform(_dsp_ref, _in_channel_hop, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodDSPConnectionMixMatrix();
+	fmod_dsp_connection_get_mix_matrix_multiplatform(_dsp_ref, _in_channel_hop, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodDSPConnectionMixMatrix()
 }
-function FmodGeometryPolygonAttributes() constructor {
-	direct_occlusion = 0;
-	reverb_occlusion = 0;
-	double_sided = false;
+function FmodGeometryPolygonAttributes() constructor
+{
+	direct_occlusion = 0
+	reverb_occlusion = 0
+	double_sided = false
 }
-
-/// @param {real} geometry_ref
-/// @param {real} polygon_index
-/// @returns {struct.FmodGeometryPolygonAttributes}
 function fmod_geometry_get_polygon_attributes(_geometry_ref, _polygon_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_polygon_attributes_multiplatform(_geometry_ref, _polygon_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodGeometryPolygonAttributes();
+	fmod_geometry_get_polygon_attributes_multiplatform(_geometry_ref, _polygon_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodGeometryPolygonAttributes()
 }
-
-/// @param {real} geometry_ref
-/// @param {real} polygon_index
-/// @param {real} vertex_index
-/// @param {struct.FmodVector} position
 function fmod_geometry_set_polygon_vertex(_geometry_ref, _polygon_index, _vertex_index, _position)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _position, buffer_f32 ], // struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_set_polygon_vertex_multiplatform(_geometry_ref, _polygon_index, _vertex_index, _args_buffer_address);
+	return fmod_geometry_set_polygon_vertex_multiplatform(_geometry_ref, _polygon_index, _vertex_index, ext_pack_args([[_position, buffer_f32]]))
 }
-
-/// @param {real} geometry_ref
-/// @param {real} polygon_index
-/// @param {real} vertex_index
-/// @returns {struct.FmodVector}
 function fmod_geometry_get_polygon_vertex(_geometry_ref,_polygon_index,_vertex_index)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_polygon_vertex_multiplatform(_geometry_ref, _polygon_index, _vertex_index, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodVector();
+	fmod_geometry_get_polygon_vertex_multiplatform(_geometry_ref, _polygon_index, _vertex_index, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodVector()
 }
-
-/// @param {real} geometry_ref
-/// @param {struct.FmodVector} position
 function fmod_geometry_set_position(_geometry_ref, _position)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _position, buffer_f32 ], // struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_set_position_multiplatform(_geometry_ref, _args_buffer_address);
+	return fmod_geometry_set_position_multiplatform(_geometry_ref, ext_pack_args([[_position, buffer_f32]]))
 }
-
-/// @param {real} geometry_ref
-/// @returns {struct.FmodVector}
 function fmod_geometry_get_position(_geometry_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_position_multiplatform(_geometry_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodVector();
+	fmod_geometry_get_position_multiplatform(_geometry_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodVector()
 }
-
-/// @param {real} geometry_ref
-/// @param {struct.FmodVector} forward
-/// @param {struct.FmodVector} up
 function fmod_geometry_set_rotation(_geometry_ref, _forward, _up)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _forward, buffer_f32 ],	// struct<float>
-		[ _up, buffer_f32 ],		// struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_set_rotation_multiplatform(_geometry_ref, _args_buffer_address);
+	return fmod_geometry_set_rotation_multiplatform(_geometry_ref, ext_pack_args([[_forward, buffer_f32],[_up, buffer_f32]]))
 }
-
-function FmodGeometryRotation() constructor {
-	forward = new FmodVector();
-	up = new FmodVector();
+function FmodGeometryRotation() constructor
+{
+	forward = new FmodVector()
+	up = new FmodVector()
 }
-
-/// @param {real} geometry_ref
-/// @returns {struct.FmodGeometryRotation} position
 function fmod_geometry_get_rotation(_geometry_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_rotation_multiplatform(_geometry_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodGeometryRotation();
+	fmod_geometry_get_rotation_multiplatform(_geometry_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodGeometryRotation()
 }
-
-/// @param {real} geometry_ref
-/// @param {struct.FmodVector} scale
 function fmod_geometry_set_scale(_geometry_ref, _scale)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _scale, buffer_f32 ],	// struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_set_scale_multiplatform(_geometry_ref, _args_buffer_address);
+	return fmod_geometry_set_scale_multiplatform(_geometry_ref, ext_pack_args([[_scale, buffer_f32]]))
 }
-
-/// @param {real} geometry_ref
-/// @returns {struct.FmodVector}
 function fmod_geometry_get_scale(_geometry_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_scale_multiplatform(_geometry_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodVector();
+	fmod_geometry_get_scale_multiplatform(_geometry_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodVector()
 }
-
-/// @param {real} geometry_ref
-/// @param {real} direct_occlusion
-/// @param {real} reverb_occlusion
-/// @param {bool} double_sided
-/// @param {array<struct.FmodVector>} vertices
 function fmod_geometry_add_polygon(_geometry_ref, _direct_occlusion, _reverb_occlusion, _double_sided, _vertices)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _direct_occlusion, buffer_f32 ],	// float
-		[ _reverb_occlusion, buffer_f32 ],	// float
-		[ _double_sided, buffer_bool ],		// bool
-		[ _vertices, buffer_f32 ],			// array<struct<float>>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_add_polygon_multiplatform(_geometry_ref, _args_buffer_address);
+	return fmod_geometry_add_polygon_multiplatform(_geometry_ref, ext_pack_args([[_direct_occlusion, buffer_f32],[_reverb_occlusion, buffer_f32],[_double_sided, buffer_bool],[_vertices, buffer_f32]]))
 }
-
-function FmodMaxPolygonsInfo() constructor {
-	max_polygons = 0;
-	max_vertices = 0;
+function FmodMaxPolygonsInfo() constructor
+{
+	max_polygons = 0
+	max_vertices = 0
 }
-
-/// @param {real} geometry_ref
-/// @returns {struct.FmodMaxPolygonsInfo}
-function fmod_geometry_get_max_polygons(_geometry_ref) {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_geometry_get_max_polygons_multiplatform(_geometry_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodMaxPolygonsInfo();
+function fmod_geometry_get_max_polygons(_geometry_ref)
+{
+	fmod_geometry_get_max_polygons_multiplatform(_geometry_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodMaxPolygonsInfo()
 }
-
-/// @param {real} geometry_ref
-/// @param {Id.Buffer} buffer_id
-/// @returns {real}
-function fmod_geometry_save(_geometry_ref, _buffer_id) {
-
-	var _args = [
-		// [ value, forced_type ]
-		[ _buffer_id, BUFFER_BUFFER ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_geometry_save_multiplatform(_geometry_ref, _args_buffer_address);
+function fmod_geometry_save(_geometry_ref, _buffer_id)
+{
+	return fmod_geometry_save_multiplatform(_geometry_ref, ext_pack_args([[_buffer_id, BUFFER_BUFFER]]))
 }
-
-/// @param {real} reverb_3d_ref
-/// @param {struct.FmodVector} position
-/// @param {real} min_distance
-/// @param {real} max_distance
 function fmod_reverb_3d_set_3d_attributes(_reverb_3d_ref, _position, _min_distance, _max_distance)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _position, buffer_f32 ],	// struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_reverb_3d_set_3d_attributes_multiplatform(_reverb_3d_ref, _args_buffer_address, _min_distance, _max_distance);
+	return fmod_reverb_3d_set_3d_attributes_multiplatform(_reverb_3d_ref, ext_pack_args([[_position, buffer_f32]]), _min_distance, _max_distance)
 }
-
-function FmodReverb3DAttributes() : FmodMinMaxDistance() constructor {
-	position = new FmodVector();
+function FmodReverb3DAttributes() : FmodMinMaxDistance() constructor
+{
+	position = new FmodVector()
 }
-
-/// @param {real} reverb_3d_ref
-/// @returns {struct.FmodReverb3DAttributes}
 function fmod_reverb_3d_get_3d_attributes(_reverb_3d_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_reverb_3d_get_3d_attributes_multiplatform(_reverb_3d_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodReverb3DAttributes();
+	fmod_reverb_3d_get_3d_attributes_multiplatform(_reverb_3d_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodReverb3DAttributes()
 }
-
-/// @param {real} reverb_3d_ref
-/// @returns {struct.FmodReverbProperties}
 function fmod_reverb_3d_get_properties(_reverb_3d_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_reverb_3d_get_properties_multiplatform(_reverb_3d_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodReverbProperties();
+	fmod_reverb_3d_get_properties_multiplatform(_reverb_3d_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodReverbProperties()
 }
-
-function FmodSoundFormat() constructor {
-	type = FMOD_SOUND_TYPE.UNKNOWN;
-	format = FMOD_SOUND_FORMAT.NONE;
-	channels = 0;
-	bits = 0;
+function FmodSoundFormat() constructor
+{
+	type = FMOD_SOUND_TYPE.UNKNOWN
+	format = FMOD_SOUND_FORMAT.NONE
+	channels = 0
+	bits = 0
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.FmodSoundFormat}
 function fmod_sound_get_format(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_format_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundFormat();
+	fmod_sound_get_format_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundFormat()
 }
-
-function FmodSoundNumTags() constructor {
-	num_tags = 0;
-	num_tags_updated = 0;
+function FmodSoundNumTags() constructor
+{
+	num_tags = 0
+	num_tags_updated = 0
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.FmodSoundNumTags}
 function fmod_sound_get_num_tags(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_num_tags_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundNumTags();
+	fmod_sound_get_num_tags_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundNumTags()
 }
-
-function FmodSoundTag() constructor {
-	name = "";
-	type = 0;
-	update = 0;
-	data_len = 0;
-	data_type = 0;
+function FmodSoundTag() constructor
+{
+	name = ""
+	type = 0
+	update = 0
+	data_len = 0
+	data_type = 0
 }
-
-/// @param {real} sound_ref
-/// @param {real} tag_index
-/// @param {Id.Buffer} data_buffer
-/// @returns {struct.FmodSoundTag}
 function fmod_sound_get_tag(_sound_ref, _tag_index, _data_buffer)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _data_buffer, BUFFER_BUFFER ], // Id.Buffer
-	];
-	
-	// Get args buffer and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_sound_get_tag_multiplatform(_sound_ref, _tag_index, _args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundTag();
+	fmod_sound_get_tag_multiplatform(_sound_ref, _tag_index, ext_pack_args([[_data_buffer, BUFFER_BUFFER]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundTag()
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.Fmod3DConeSettings}
 function fmod_sound_get_3d_cone_settings(_sound_ref)
-{	
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_3d_cone_settings_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new Fmod3DConeSettings();
+{
+	fmod_sound_get_3d_cone_settings_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new Fmod3DConeSettings()
 }
-
-/// @param {real} sound_ref
-/// @param {array<struct.FmodVector>} points
 function fmod_sound_set_3d_custom_rolloff(_sound_ref, _points)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _points, buffer_f32 ], // struct<float>
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_sound_set_3d_custom_rolloff_multiplatform(_sound_ref, _args_buffer_address);
+	return fmod_sound_set_3d_custom_rolloff_multiplatform(_sound_ref, ext_pack_args([[_points, buffer_f32]]))
 }
-
-/// @param {real} sound_ref
-/// @returns {array<struct.FmodVector>}
 function fmod_sound_get_3d_custom_rolloff(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_3d_custom_rolloff_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? [];
+	fmod_sound_get_3d_custom_rolloff_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? []
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.FmodMinMaxDistance}
 function fmod_sound_get_3d_min_max_distance(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_3d_min_max_distance_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodMinMaxDistance();
+	fmod_sound_get_3d_min_max_distance_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodMinMaxDistance()
 }
-
-function FmodSoundDefaults() constructor {
-	frequency = 0;
-	priority = 0;
+function FmodSoundDefaults() constructor
+{
+	frequency = 0
+	priority = 0
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.FmodSoundDefaults}
 function fmod_sound_get_defaults(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_defaults_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundDefaults();
+	fmod_sound_get_defaults_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundDefaults()
 }
-
-/// @param {real} sound_ref
-/// @param {real} loop_start_type
-/// @param {real} loop_end_type
-/// @returns {struct.FmodLoopPoints}
 function fmod_sound_get_loop_points(_sound_ref, _loop_start_type, _loop_end_type)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_loop_points_multiplatform(_sound_ref, _loop_start_type, _loop_end_type, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodLoopPoints();
+	fmod_sound_get_loop_points_multiplatform(_sound_ref, _loop_start_type, _loop_end_type, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodLoopPoints()
 }
-
-function FmodSoundOpenState() constructor {
-	open_state = 0;
-	percent_buffered = 0;
-	starving = false;
-	disk_busy = false;
+function FmodSoundOpenState() constructor
+{
+	open_state = 0
+	percent_buffered = 0
+	starving = false
+	disk_busy = false
 }
-
-/// @param {real} sound_ref
-/// @returns {struct.FmodSoundOpenState}
 function fmod_sound_get_open_state(_sound_ref)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_open_state_multiplatform(_sound_ref, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundOpenState();
+	fmod_sound_get_open_state_multiplatform(_sound_ref, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundOpenState()
 }
-
-/// @param {real} sound_ref
-/// @param {Id.Buffer} buff
-/// @param {real} length
-/// @param {real} offset
 function fmod_sound_read_data(_sound_ref, _buff, _length, _offset)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _buff, BUFFER_BUFFER ],
-		[ _length, buffer_u32 ], 
-		[ _offset, buffer_u32 ],
-	];
-	
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_sound_read_data_multiplatform(_sound_ref, _args_buffer_address);
+	return fmod_sound_read_data_multiplatform(_sound_ref, ext_pack_args([[_buff, BUFFER_BUFFER],[_length, buffer_u32], [_offset, buffer_u32]]))
 }
-
-function FmodSoundLockChunck() constructor {
-	length = 0;
-	patch_address = pointer_null;
+function FmodSoundLockChunck() constructor
+{
+	length = 0
+	patch_address = pointer_null
 }
-
-function FmodSoundLock() constructor {
-	buffer1 = new FmodSoundLockChunck();
-	buffer2 = new FmodSoundLockChunck();
+function FmodSoundLock() constructor
+{
+	buffer1 = new FmodSoundLockChunck()
+	buffer2 = new FmodSoundLockChunck()
 }
-
-/// @param {real} sound_ref
-/// @param {real} offset
-/// @param {real} length
-/// @param {Id.Buffer} buff1
-/// @param {Id.Buffer} buff2
-/// @returns {struct.FmodSoundLock}
 function fmod_sound_lock(_sound_ref, _offset, _length, _buff1, _buff2)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _offset, buffer_u32 ],
-		[ _length, buffer_u32 ], 
-		[ _buff1, BUFFER_BUFFER ],
-		[ _buff2, BUFFER_BUFFER ],
-	];
-	
-	// Get args buffer and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	var _return_buffer_address = ext_return_buffer_address();
-	
-	fmod_sound_lock_multiplatform(_sound_ref, _args_buffer_address, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSoundLock();
+	fmod_sound_lock_multiplatform(_sound_ref, ext_pack_args([[_offset, buffer_u32],[_length, buffer_u32], [_buff1, BUFFER_BUFFER],[_buff2, BUFFER_BUFFER]]), ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSoundLock()
 }
-
-/// @param {real} sound_ref
-/// @param {real} buff1
-/// @param {real} len1
-/// @param {real} address1
-/// @param {real} buff2
-/// @param {real} len2
-/// @param {real} address2
 function fmod_sound_unlock(_sound_ref, _buff1, _len1, _address1, _buff2 = undefined, _len2 = undefined, _address2 = undefined)
 {
-	var _args = [
-		// [ value, forced_type ]
-		[ _buff1, BUFFER_BUFFER ],
-		[ _len1, buffer_u32 ],
-		[ _address1, BUFFER_POINTER ],
-		[ _buff2, BUFFER_BUFFER ],
-		[ _len2, buffer_u32 ],
-		[ _address2, BUFFER_POINTER ],
-	];
-	
-	// Get args buffer and return buffer address
-	var _args_buffer_address = ext_pack_args(_args);
-	
-	return fmod_sound_unlock_multiplatform(_sound_ref, _args_buffer_address);
+	return fmod_sound_unlock_multiplatform(_sound_ref, ext_pack_args([[_buff1, BUFFER_BUFFER],[_len1, buffer_u32],[_address1, BUFFER_POINTER],[_buff2, BUFFER_BUFFER],[_len2, buffer_u32],[_address2, BUFFER_POINTER]]))
 }
-
-function FmodSyncPoint() constructor {
-	name = "";
-	offset = 0;
+function FmodSyncPoint() constructor
+{
+	name = ""
+	offset = 0
 }
-
-/// @param {real} sound_ref
-/// @param {real} point_index
-/// @param {enum.FMOD_TIMEUNIT} offset_type
-/// @returns {struct.FmodSyncPoint}
 function fmod_sound_get_sync_point(_sound_ref, _point_index, _offset_type)
 {
-	// Get return buffer address
-	var _return_buffer_address = ext_return_buffer_address();
-
-	// Call to fmod extensions
-	fmod_sound_get_sync_point_multiplatform(_sound_ref, _point_index, _offset_type, _return_buffer_address);
-	
-	// Unpack return value
-	var _return_value = ext_buffer_unpack(ext_return_buffer());
-	
-	return _return_value ?? new FmodSyncPoint();
+	fmod_sound_get_sync_point_multiplatform(_sound_ref, _point_index, _offset_type, ext_return_buffer_address())
+	return ext_buffer_unpack(ext_return_buffer()) ?? new FmodSyncPoint()
 }
 function FmodStudioMemoryUsage() constructor
 {
@@ -2859,7 +2149,7 @@ function fmod_studio_event_instance_set_parameter_by_name(_event_instance_ref, _
 }
 function fmod_studio_event_instance_set_parameter_by_id(_event_instance_ref, _paramater_id, _value, _ignore_seek_speed = false)
 {
-	return fmod_studio_event_instance_set_parameter_by_id_multiplatform(_event_instance_ref, ext_pack_args([[_paramater_id, buffer_u32]]), _value, _ignore_seek_speed);
+	return fmod_studio_event_instance_set_parameter_by_id_multiplatform(_event_instance_ref, ext_pack_args([[_paramater_id, buffer_u32]]), _value, _ignore_seek_speed)
 }
 function fmod_studio_event_instance_set_parameter_by_id_with_label(_event_instance_ref, _paramater_id, _label, _ignore_seek_speed = false)
 {

@@ -42,25 +42,20 @@ function scr_player_climbwall()
     
     wallgrab--;
     
-    if (!place_meeting(x + (32 * xscale), y, obj_solid))
+    if !place_meeting(x + (32 * xscale), y, obj_solid)
     {
-        var o_y = y;
-        var rep = 0;
-        
-        while (!place_meeting(x + xscale, y + 1, obj_solid))
+        var o_y = y, rep = 0
+        while !place_meeting(x + xscale, y + 1, obj_solid)
         {
-            y++;
-            rep++;
-            
-            if (rep > 32)
+            y++
+            rep++
+            if rep > 32
             {
-                y = o_y;
-                break;
+                y = o_y
+                break
             }
         }
-		
-        wallgrab = 0;
-        
+        wallgrab = 0
         if (isMildred && !scr_slope(x+xscale,y)) //no spin if slope, feels nicer
         {
             state = scr_player_buzzsaw;

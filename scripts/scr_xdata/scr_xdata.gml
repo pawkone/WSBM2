@@ -114,8 +114,9 @@ function xdata_load()
 		return 0
 	try
 	{
-		var buf = buffer_load(___tmpxdatafile)
-		buf = buffer_decompress(buf)
+		var raw_buf = buffer_load(___tmpxdatafile)
+		var buf = buffer_decompress(raw_buf)
+		buffer_delete(raw_buf)
 		___tmpxdatainf = ds_map_create()
 		var magic = buffer_read(buf, buffer_u32)
 		var version = buffer_read(buf, buffer_u32)

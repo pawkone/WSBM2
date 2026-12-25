@@ -37,8 +37,9 @@ if doorOBJ && instance_exists(doorOBJ)
 		{
 			x = _hallway.x + savedpos * _hallway.sprite_width
 			y = doorOBJ.y + hallwayDirection * 100
-			while scr_solid(x,y)
-				x = approach(x, _hallway.x + _hallway.sprite_width/2, 1)
+			var _xx = _hallway.x + _hallway.sprite_width / 2
+			while scr_solid(x, y) && x != _xx
+				x = approach(x, _xx, 1)
 			vsp = savedspd
 		}
 	}
