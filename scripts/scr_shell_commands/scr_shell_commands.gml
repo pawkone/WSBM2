@@ -105,21 +105,22 @@ function meta_escape()
 
 function sh_escape(arg0)
 {
-    arg0[2] = real(arg0[2]);
-    arg0[3] = real(arg0[3]);
-    
-    if (arg0[1] == "true")
-        global.escapeActive = true;
-    else if (arg0[1] == "false")
-        global.escapeActive = false;
-    else if (!is_bool(arg0[1]))
-        global.escapeActive = !global.escapeActive;
-    global.escapeTimer = (arg0[2] * 60 * 60) + (arg0[3] * 60);
-    if (global.escapeActive)
-    {
-        instance_create(x, y, obj_goodmourning);
-        instance_create(x, y, obj_whiteflash);
-    }
+	arg0[1] = string_lower(arg0[1])
+	if arg0[1] == "true" || arg0[1] == "1"
+		arg0[1] = true
+	else if arg0[1] == "false" || arg0[1] == "0"
+		arg0[1] = false
+	else
+		arg0[1] = !global.escapeActive
+	global.escapeTimer = array_length(arg0) <= 3 ? global.escapeMaxTimer : (real(arg0[2]) * 3600 + real(arg0[3]) * 60)
+	if arg0[1]
+	{
+		var _pe = instance_exists(obj_player)
+		with instance_create(_pe ? (obj_player.x-(bbox_left+bbox_right)/2) : 0, _pe ? (obj_player.y-(bbox_top+bbox_bottom)/2) : 0, obj_monolithpillar)
+			instance_destroy()
+	}
+	else
+		global.escapeActive = false
 }
 
 function meta_goto_room()
@@ -142,11 +143,7 @@ function sh_goto_room(arg0)
 	        targetRoom = arg0[1]
 	        door = arg0[2]
 	        hallway = false
-	        if scr_fadeout()
-			{
-		        with (instance_nearest(0, 0, obj_fadeout))
-		            targetRoom = other.targetRoom;
-			}
+	        scr_fadeout()
 		}
 		else
 			return "Room doesn't exist"
@@ -165,21 +162,7 @@ function meta_instance_create()
 
 function sh_instance_create(arg0)
 {
-    arg0[1] = asset_get_index(arg0[1])
-    if arg0[1]
-	{
-		if array_length(arg0) <= 3
-		{
-			arg0[2] = mouse_x
-			arg0[3] = mouse_y
-		}
-		else
-		{
-			arg0[2] = real(arg0[2])
-			arg0[3] = real(arg0[3])
-		}
-		instance_create(arg0[2], arg0[3], arg0[1])
-	}
+	instance_create(array_length(arg0) <= 3 ? real(arg0[2]) : mouse_x, array_length(arg0) <= 3 ? real(arg0[3]) : mouse_y, asset_get_index(arg0[1]))
 }
 
 function meta_instance_destroy()

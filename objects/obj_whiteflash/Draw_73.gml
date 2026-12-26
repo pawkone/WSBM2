@@ -16,7 +16,7 @@ with (obj_player)
 }
 with obj_baddiedead
 {
-    if sprite_index == spr_mugmonolith_dead
+    if sprite_index == spr_monolithpillar_dead
         draw_sprite_ext(sprite_index, image_index, x - camera_get_view_x(view_camera[0]), y - camera_get_view_y(view_camera[0]), image_xscale, image_yscale, image_angle, c_black, other.image_alpha);
 }
 

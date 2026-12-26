@@ -1,13 +1,13 @@
 {
   "$GMObject":"",
-  "%Name":"obj_monolith",
+  "%Name":"obj_monolithpillar",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":1,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":4,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_monolith",
+  "name":"obj_monolithpillar",
   "overriddenProperties":[],
   "parent":{
     "name":"Escape",
@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_mugmonolith",
-    "path":"sprites/spr_mugmonolith/spr_mugmonolith.yy",
+    "name":"spr_monolithpillar",
+    "path":"sprites/spr_monolithpillar/spr_monolithpillar.yy",
   },
   "spriteMaskId":null,
   "visible":true,

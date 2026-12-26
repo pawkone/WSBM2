@@ -3,9 +3,12 @@ if fadein
     image_alpha += accel
     if image_alpha >= 1
     {
-		try {
+		try
+		{
 			room_goto(targetRoom)
-		} catch(e) {
+		}
+		catch(e)
+		{
 			instance_destroy()
 			if instance_exists(obj_message)
 				instance_destroy(obj_message)

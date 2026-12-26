@@ -8,7 +8,7 @@ obj_shell.whitelist = ["toggle_collisions", "toggle_debug"]
 
 instance_destroy(obj_monolithblock_sleep, false)
 instance_destroy(obj_monolithblock_wake, false)
-instance_destroy(obj_monolith, false)
+instance_destroy(obj_monolithpillar, false)
 
 instance_destroy(obj_potablePickup, false)
 instance_destroy(obj_magicianPickup, false)

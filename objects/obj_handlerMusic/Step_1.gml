@@ -118,13 +118,13 @@ else
 	}
 }
 
-if instance_exists(obj_monolith)
+if instance_exists(obj_monolithpillar)
 {
     if !FMODevent_isplaying(monolith) && !FMODevent_isstarting(monolith)
         fmod_studio_event_instance_start(monolith)
     fmod_studio_event_instance_set_paused(monolith, false)
     var _cam = 0
-    with (obj_monolith) _cam = in_camera()
+    with (obj_monolithpillar) _cam = in_camera()
     pillar = approach(pillar, _cam, 1/60)
 }
 else
