@@ -1,7 +1,7 @@
 if fadein
 {
-    image_alpha += accel
-    if image_alpha >= 1
+    alpha += accel
+    if alpha >= 1.2
     {
 		try
 		{
@@ -20,7 +20,7 @@ if fadein
 }
 else
 {
-    image_alpha -= accel
-    if image_alpha <= 0
+    alpha -= accel
+    if alpha <= 0
         instance_destroy()
 }

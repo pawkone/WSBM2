@@ -102,6 +102,11 @@ function scr_player_hammerattack()
     {
 		if doBump(40, abs(hsp) + 1)
 		{
+            with create_particleStatic(spr_miltonEffect, x + sign(hsp), y, 1, -2)
+			{
+				pal_spr = other.spr_palette
+				pal_ind = other.palIndex
+			}
 	        state = scr_player_hammerwirl;
 	        xscale *= -1;
 	        movespeed = 9 * xscale;

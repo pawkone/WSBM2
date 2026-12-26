@@ -103,10 +103,10 @@ if extension_exists("MultiClient")
 	}
 }
 
-function animation_end(){return (image_index + (image_speed * sprite_get_speed(sprite_index))) >= image_number;}
+function instance_create(obj_x, obj_y, obj, _varstruct = -4){return _varstruct == -4 ? instance_create_depth(obj_x, obj_y, 0, obj) : instance_create_depth(obj_x, obj_y, 0, obj, _varstruct)}
 function shake_camera(intesteyt, time = -4){if (time == -4) time = intesteyt; array_push(obj_handlerCamera.cameraShakeArray, [time, time, intesteyt])}
-function instance_create(obj_x, obj_y, obj, _varstruct = {}){return instance_create_depth(obj_x, obj_y, 0, obj, _varstruct)}
-function create_smalltext(arg0, arg1 = x, arg2 = y){instance_create(arg1, arg2, obj_smalltext).text = arg0;}
+function animation_end(){return (image_index + (image_speed * sprite_get_speed(sprite_index))) >= image_number}
+function create_smalltext(arg0, arg1 = x, arg2 = y){instance_create(arg1, arg2, obj_smalltext).text = arg0}
 
 global.stringDict = ds_map_create()
 function string_dict(arg0)
@@ -182,38 +182,38 @@ function scr_cutoff()
 function in_camera(arg0 = bbox_left, arg1 = bbox_right, arg2 = bbox_bottom, arg3 = bbox_top)
 {
     var camx = camera_get_view_x(view_camera[0]), camy = camera_get_view_y(view_camera[0])
-    return arg0 < (camx + camera_get_view_width(view_camera[0])) && arg1 > camx && arg3 < (camy + camera_get_view_height(view_camera[0])) && arg2 > camy;
+    return arg0 < (camx + camera_get_view_width(view_camera[0])) && arg1 > camx && arg3 < (camy + camera_get_view_height(view_camera[0])) && arg2 > camy
 }
 
 function tile_delete(arg0, arg1)
 {
-	var layers = layer_get_all()
-	for (var i = 0; i < array_length(layers); i++)
+	with obj_handlerCamera
 	{
-		var lay = layers[i]
-		var layer_name = layer_get_name(lay)
-		if layer_name != "Tiles_BG1" && layer_name != "Tiles_BG" && layer_name != "Tiles_BG2" && layer_name != "Tiles_BG3"
+		for (var i = 0; i < layers_length; i++)
 		{
-			var tilemapID = layer_tilemap_get_id(lay)
-			tile_set_empty(tilemap_get_at_pixel(tilemapID, arg0, arg1))
-			tilemap_set_at_pixel(tilemapID, 0, arg0, arg1)
+			var _t = layer_tilemap_get_id(layers[i])
+			if _t >= 0 && !string_starts_with(layers_name[i], "Tiles_BG")
+				tilemap_set_at_pixel(_t, 0, arg0, arg1)
 		}
 	}
 }
 
 function escape_background(arg0, arg1)
 {
-    for (var i = 0; i < array_length(layers_name); i++)
-    {
-        var BGID = layer_background_get_id(layer_get_id(layers_name[i]))
-		if global.escapeActive
-		{
-	        if layer_background_get_sprite(BGID) == arg0
-	            layer_background_sprite(BGID, arg1)
-		}
-		else if layer_background_get_sprite(BGID) == arg1
-			layer_background_sprite(BGID, arg0)
-    }
+	with obj_handlerCamera
+	{
+	    for (var i = 0; i < layers_length; i++)
+	    {
+	        var BGID = layer_background_get_id(layer_get_id(layers_name[i]))
+			if global.escapeActive
+			{
+		        if layer_background_get_sprite(BGID) == arg0
+		            layer_background_sprite(BGID, arg1)
+			}
+			else if layer_background_get_sprite(BGID) == arg1
+				layer_background_sprite(BGID, arg0)
+	    }
+	}
 }
 
 function scr_transfotip(arg0)

@@ -24,7 +24,11 @@ if instance_exists(obj_player) && obj_player.character == chars.milton
 	with obj_player
 		FMODevent_oneshot("event:/Sfx/Player/punch", x, y)
 	FMODevent_oneshot("event:/Sfx/General/Enemy/dart", x, y)
-	create_particleStatic(spr_miltonEffect,(obj_player.x+x+image_xscale*48)/2, (obj_player.y+y+image_yscale*32)/2, 1, depth+1);
+	with create_particleStatic(spr_miltonEffect,(obj_player.x+x+image_xscale*48)/2, (obj_player.y+y+image_yscale*32)/2, 1, depth+1)
+	{
+		pal_spr = obj_player.spr_palette
+		pal_ind = obj_player.palIndex
+	}
 	create_particleStatic(spr_parryeffect,x+image_xscale*48, y+image_yscale*32, 1, depth+1)
 	repeat 4
 	{

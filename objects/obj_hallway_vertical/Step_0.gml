@@ -18,6 +18,8 @@ with instance_place(x,y,obj_player)
 		targetRoom = other.targetRoom
 		hallway = 2
 		hallwayDirection = -sign(other.image_yscale)
+		with obj_fadeout
+			type = (other.hallwayDirection == 1) + 3
 		savedspd = vsp
 		savedpos = clamp(abs(x - other.x) / other.sprite_width, 0, 1)
 		instance_destroy(other)

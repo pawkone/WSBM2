@@ -1,8 +1,7 @@
 escapeactiveold = global.escapeActive
 cameraShakeArray = []
-layers = []
-state = "normal";
-xOffset = 0;
+state = "normal"
+xOffset = 0
 camera = 
 {
     target: obj_player,
@@ -11,4 +10,5 @@ camera =
     zoom: 1,
     width: 960,
     height: 540
-};
+}
+event_perform(ev_other, ev_room_start)

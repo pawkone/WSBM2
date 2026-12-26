@@ -569,7 +569,7 @@ add_option_press(MODDED, "option_modded_menuonline", function()
 });
 add_option_press(MODDED, "option_modded_credits", function()
 {
-	instance_create(0,0,obj_miltwoCredits)
+	instance_create(0,0,obj_m2Credits)
 });
 add_option_press(MODDED, "option_modded_redosetup", function()
 {

@@ -167,12 +167,12 @@ function scr_player_dreamcrusher()
     {
 		if (scr_slope(x, y + 1) && sprite_index != sprites.piledriver)
         {
-            var slope = instance_place(x, y + 1, obj_slope);
-            xscale = -sign(slope.image_xscale);
-            movespeed = (freefallsmash >= 10) ? 12 : 8;
-            state = scr_player_tumble;
-            sprite_index = sprites.rolling;
-            create_particleStatic(spr_superdashcloud, x, y, xscale, 1);
+            var slope = instance_place(x, y + 1, obj_slope)
+            xscale = -sign(slope.image_xscale)
+            movespeed = 12
+            state = scr_player_tumble
+            sprite_index = sprites.rolling
+            create_particleStatic(spr_superdashcloud, x, y, xscale, 1)
         }
 		else
 		{

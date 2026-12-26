@@ -18,6 +18,8 @@ with instance_place(x,y,obj_player)
 		targetRoom = other.targetRoom
 		hallway = 1
 		hallwayDirection = sign(other.image_xscale)
+		with obj_fadeout
+			type = (other.hallwayDirection == 1) + 1
 		instance_destroy(other)
 		FMODevent_oneshot("event:/Sfx/General/Level/Progression/door")
 	}

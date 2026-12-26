@@ -7,7 +7,7 @@ if escapeactiveold != global.escapeActive
 }
 var camx = (camera_get_view_x(view_camera[0])+camera_get_view_width(view_camera[0])/2)-480;
 var camy = (camera_get_view_y(view_camera[0])+camera_get_view_height(view_camera[0])/2)-270;
-for (var i = 0; i < array_length(layers); i++)
+for (var i = 0; i < layers_length; i++)
 {
 	var lay = layers[i]
     switch (layers_name[i])

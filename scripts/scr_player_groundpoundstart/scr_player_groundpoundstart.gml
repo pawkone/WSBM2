@@ -27,7 +27,7 @@ function scr_player_groundpoundstart()
 			vsp = 10
 			freefallsmash = -4;
 		}
-	    else if (character == chars.milton)
+	    else if character == chars.milton
 	    {
 	        vsp = 12;
 	        freefallsmash = 10;

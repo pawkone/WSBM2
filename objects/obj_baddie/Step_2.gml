@@ -151,8 +151,12 @@ with (obj_player)
             
             if (state == scr_player_hammerattack || sprite_index == spr_milton_dive)
             {
-                movespeed = approach(movespeed, 30, 2);
-                create_particleStatic(spr_miltonEffect, x, y, xscale, 1).image_speed = 0.5;
+                movespeed = approach(movespeed, 30, 2)
+                with create_particleStatic(spr_miltonEffect, x, y, xscale, 1)
+				{
+					pal_spr = other.spr_palette
+					pal_ind = other.palIndex
+				}
                 squashX = 3;
                 squashY = 0.5;
             }

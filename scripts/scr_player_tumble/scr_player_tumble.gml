@@ -170,7 +170,11 @@ function scr_player_tumble()
 	if (character == chars.milton && !grounded) && (place_meeting(x + xscale + hsp, y-6, obj_solid) && !place_meeting(x, y-6, obj_solid))
     {
         FMODevent_oneshot("event:/Sfx/Player/hammerbounce", x, y);
-        create_particleStatic(spr_miltonEffect, x + (5 * xscale), y, 1, -2);
+        with create_particleStatic(spr_miltonEffect, x + (5 * xscale), y, 1, -2)
+		{
+			pal_spr = other.spr_palette
+			pal_ind = other.palIndex
+		}
         xscale *= -1;
 		movespeed = min(20,max(movespeed, move != 0 ? 17 : 8))
 		hsp = xscale * movespeed
@@ -182,7 +186,11 @@ function scr_player_tumble()
 		if (character == chars.milton)
         {
             FMODevent_oneshot("event:/Sfx/Player/hammerbounce", x, y);
-            create_particleStatic(spr_miltonEffect, x + (5 * xscale), y, 1, -2);
+            with create_particleStatic(spr_miltonEffect, x + (5 * xscale), y, 1, -2)
+			{
+				pal_spr = other.spr_palette
+				pal_ind = other.palIndex
+			}
             xscale *= -1;
 			movespeed = min(20,max(movespeed+1, 8))
 			hsp = xscale * movespeed
