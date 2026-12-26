@@ -31,7 +31,11 @@
   "physicsShape":1,
   "physicsShapePoints":[],
   "physicsStartAwake":true,
-  "properties":[],
+  "properties":[
+    {"$GMObjectProperty":"v2","%Name":"debri","filters":[
+        "GMSprite",
+      ],"listItems":[],"multiselect":false,"name":"debri","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"spr_metalblock_debri","path":"sprites/spr_metalblock_debri/spr_metalblock_debri.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"spr_metalblock_debri","varType":5,},
+  ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,

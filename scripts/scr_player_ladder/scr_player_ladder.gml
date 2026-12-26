@@ -1,52 +1,37 @@
 function scr_player_ladder()
 {
-    movespeed = 0;
-    image_speed = 0.35;
-    hsp = 0;
-    
-    if (pky_up)
+	image_speed = 0.35
+    movespeed = 0
+    hsp = 0
+	var move = -pky_up + pky_down
+    if move != 0
     {
-        vsp = -6;
-        sprite_index = sprites.laddermove;
-    }
-    else if (pky_down)
-    {
-        vsp = 10;
-        sprite_index = sprites.ladderdown;
+        vsp = approach(vsp, move == 1 ? 10 : -6, move == 1 ? 1.5 : 2)
+        sprite_index = move == 1 ? sprites.ladderdown : sprites.laddermove
     }
     else
     {
-        vsp = 0;
-        sprite_index = sprites.ladder;
+        vsp = approach(vsp, 0, 3)
+        sprite_index = sprites.ladder
     }
-    
-    var q = place_meeting(x, y, obj_ladder)
-    if (q)
+    buffers.step--
+    if buffers.step <= 0 && move != 0
     {
-        var _ladderInst = instance_place(x, y, obj_ladder)
-        x = lerp(x, _ladderInst.x + (_ladderInst.sprite_width / 2), 0.25)
-		y = lerp(y, clamp(y, _ladderInst.bbox_top + (vsp < 0 ? -128 : 0), _ladderInst.bbox_bottom), 0.25)
+        buffers.step = 12
+        create_particleStatic(spr_cloudeffect, x, y + 42, 1, 1)
+    }
+    var q = instance_place(x, y, obj_ladder)
+    if q >= 0
+    {
+        x = lerp(x, q.x + (q.sprite_width / 2), 0.25)
+		y = lerp(y, clamp(y, q.bbox_top + (vsp < 0 ? -128 : 0), q.bbox_bottom), 0.25)
 	}
-    else
+    if q < 0 || (move == 1 && grounded && !place_meeting(x, y+vsp, obj_platform))
     {
-        state = scr_player_normal;
-        vsp = 0;
+        state = scr_player_normal
+        vsp = 0
+		exit
     }
-    
-    if (pky_down && grounded && !place_meeting(x, y+vsp, obj_platform))
-    {
-        state = scr_player_normal;
-        vsp = 0;
-    }
-    
-    buffers.step--;
-    
-    if (buffers.step <= 0 && (pky_up || pky_down))
-    {
-        buffers.step = 12;
-        create_particleStatic(spr_cloudeffect, x, y + 42, 1, 1);
-    }
-    
     if (jumpBuffer)
     {
         jumpBuffer = false;
@@ -57,5 +42,6 @@ function scr_player_ladder()
         vsp = -12;
         jumpstop = false;
         plrsnds_play(sfx.jump, x, y);
+		exit
     }
 }

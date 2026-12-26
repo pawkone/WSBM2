@@ -2,11 +2,12 @@ if (ds_list_find_index(global.saveroom, id) == -1)
 {
     ds_list_add(global.saveroom, id);
     
-    repeat (8)
+	var _s = sprite_get_number(spr_destroyablecrate_debri)-1
+    repeat (6)
     {
-        create_particleDebri(spr_destroyablecrate_debri, random_range(0, sprite_get_number(spr_destroyablecrate_debri)), x + 16, y + 16, 1, -1);
-        create_particleStatic(spr_cratedust, x + 16 + irandom_range(16, -16), y + 16 + irandom_range(16, -16), 1, 10);
+        create_particleDebri(spr_destroyablecrate_debri, random(_s), (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, -1);
+        create_particleStatic(spr_cratedust, (bbox_left+bbox_right)/2 + irandom_range(16, -16), (bbox_top+bbox_bottom)/2 + irandom_range(16, -16), 1, 10);
     }
     
-    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", x, y);
+    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2);
 }

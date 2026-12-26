@@ -9,10 +9,11 @@ if (ds_list_find_index(global.saveroom, id) == -1)
 			instance_destroy()
 	}
     
+	var _s = sprite_get_number(debri)-1
     repeat (8)
-        create_particleDebri(spr_metalblock_debri, random_range(0, sprite_get_number(spr_metalblock_debri)), x + 16, y + 16, 1, -1);
+        create_particleDebri(debri, random(_s), (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, -1)
     
-    FMODevent_oneshot("event:/Sfx/General/Level/metalbreak", x, y);
-    create_particleStatic(spr_bangeffect, x + 16, y + 16, 1, 1);
-    create_particleStatic(spr_genericpoofeffect, x + 16, y + 16, 1, 2);
+    FMODevent_oneshot("event:/Sfx/General/Level/metalbreak", (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2)
+    create_particleStatic(spr_bangeffect, (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, 1)
+    create_particleStatic(spr_genericpoofeffect, (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, 2)
 }

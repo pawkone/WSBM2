@@ -1,7 +1,7 @@
 if (ds_list_find_index(global.saveroom, id) == -1)
 {
     ds_list_add(global.saveroom, id);
-    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", x, y);
+    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2);
     var __val = 100;
     global.collect += __val;
     global.combo.timer += 10;
@@ -9,6 +9,6 @@ if (ds_list_find_index(global.saveroom, id) == -1)
     create_smalltext(__val);
     ds_list_add(global.saveroom, id);
     instance_destroy();
-    FMODevent_oneshot("event:/Sfx/General/Collects/collect", x, y);
-    create_particleStatic(spr_destroyabledonutDead, x + 32, y + 32, 1, depth);
+    FMODevent_oneshot("event:/Sfx/General/Collects/collect", (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2);
+    create_particleStatic(spr_destroyabledonutDead, (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, depth);
 }

@@ -1,7 +1,7 @@
 if (ds_list_find_index(global.saveroom, id) == -1)
 {
     ds_list_add(global.saveroom, id);
-    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", x, y);
+    FMODevent_oneshot("event:/Sfx/General/Level/breakblock", (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2);
     
 	with obj_tiledestroy
 	{
@@ -9,8 +9,9 @@ if (ds_list_find_index(global.saveroom, id) == -1)
 			instance_destroy()
 	}
 	
-    repeat (4)
-        create_particleDebri(spr_destroyablecrate_debri, random_range(0, sprite_get_number(spr_destroyablecrate_debri)), x + 16, y + 16, 1, -1);
+	var _s = sprite_get_number(debri)-1
+    repeat (2)
+        create_particleDebri(debri, random(_s), (bbox_left+bbox_right)/2, (bbox_top+bbox_bottom)/2, 1, -1)
 }
 
 for (var _y = 0; _y < abs(sprite_height / 32); _y++)
