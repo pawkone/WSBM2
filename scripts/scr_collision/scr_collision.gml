@@ -35,12 +35,12 @@ function scr_collision()
 		{
 			o_x = x
 			x += sign(finalHsp)
-			for (var i = 0; i < 2; i++)
+			for (var i = 0; i < 6; i++)
 			{
 				if !scr_solid(x, y - i)
 				{
 					var _q = 0
-					while scr_solid(x, y) && _q < 4
+					while scr_solid(x, y) && _q < 6
 					{
 						y--
 						_q++
@@ -49,7 +49,7 @@ function scr_collision()
 				if scr_solid(x, y + i + 1) && scr_solid(x - sign(finalHsp), y + i)
 				{
 					var _q = 0
-					while !scr_solid(x, y + 1) && _q < 4
+					while !scr_solid(x, y + 1) && _q < 6
 					{
 						y++
 						_q++
