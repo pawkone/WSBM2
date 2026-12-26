@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":0,
   "conversionMode":0,
-  "duration":6.3086395,
+  "duration":6.6960998,
   "exportDir":"",
   "name":"sfx_baconfiveouch",
   "parent":{
