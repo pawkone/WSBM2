@@ -14,7 +14,7 @@ with instance_place(x,y,obj_player)
 		scr_soundeffect(sfx_baconfiveouch)
 		with obj_screensizer
 			ouch = 1
-		shake_camera(48)
+		shake_camera(64)
 		instance_destroy(other, false)
 	}
 	else
