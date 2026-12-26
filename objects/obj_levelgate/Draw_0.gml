@@ -23,14 +23,8 @@ if (bgalpha > 0)
 draw_self();
 if place_meeting(x,y,obj_player) && scr_getera() == "TTWOB"
 {
-	var _r = rank
-	if (_r == "D") _r = 0
-	else if (_r == "C") _r = 1
-	else if (_r == "B") _r = 2
-	else if (_r == "A") _r = 3
-	else if (_r == "S") _r = 4
-	else if (_r == "P") _r = 5
-	else _r = 0
+	var _r = ["D", "C", "B", "A", "S", "P"]
+	_r = _r[clamp(rank,0,5)]
 	draw_sprite(spr_hudTTWOB_rank,_r,x,y-150)
 	draw_set_font(global.smallfont)
 	draw_set_colour(c_white)

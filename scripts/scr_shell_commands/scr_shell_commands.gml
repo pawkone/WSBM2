@@ -48,48 +48,46 @@ function sh_test_lap3(arg0)
 	room_goto(yard_11)
 }
 
-function meta_ranktest()
+function meta_rank()
 {
     return 
     {
-        description: "tests a rank of your choice",
+        description: "sets a rank of your choice (or shows current rank if not supplied)",
         arguments: ["rank"],
         suggestions: [["D", "C", "B", "A", "S", "P"]]
-    };
+    }
 }
-
-function sh_ranktest(arg0)
+function sh_rank(arg0)
 {
-    switch (arg0[1])
+	if array_length(arg0) <= 1
+	{
+		var _r = ["D", "C", "B", "A", "S", "P"]
+		return $"rank = {_r[clamp(scr_rankGetIndex(),0,5)]}"
+	}
+    switch arg0[1]
     {
-        case "D":
         default:
-            global.collect = 0;
-            break;
-        
+            global.collect = 0
+            break
         case "C":
-            global.collect = global.Crank;
-            break;
-        
+            global.collect = global.Crank
+            break
         case "B":
-            global.collect = global.Brank;
-            break;
-        
+            global.collect = global.Brank
+            break
         case "A":
-            global.collect = global.Arank;
-            break;
-        
+            global.collect = global.Arank
+            break
         case "S":
-            global.collect = global.Srank;
-            break;
-        
+            global.collect = global.Srank
+            break
         case "P":
-            global.collect = global.Srank;
+            global.collect = global.Srank
             global.escapeLap = 2
-            global.combo.dropped = false;
-            global.treasure = true;
-            global.secretCount = 3;
-            break;
+            global.combo.dropped = false
+            global.treasure = true
+            global.secretCount = 3
+            break
     }
 }
 
@@ -99,10 +97,9 @@ function meta_escape()
     {
         arguments: ["bool", "minutes", "seconds"],
         suggestions: [["true", "false"]],
-        description: "enables escape sequence"
-    };
+        description: "toggles escape sequence"
+    }
 }
-
 function sh_escape(arg0)
 {
 	arg0[1] = string_lower(arg0[1])
@@ -123,31 +120,32 @@ function sh_escape(arg0)
 		global.escapeActive = false
 }
 
-function meta_goto_room()
+function meta_room()
 {
     return 
     {
         arguments: ["room", "door"],
-        suggestions: [global.shinfo_rooms, ["A", "B", "C", "D", "E", "S"]],
-        description: "teleports player into specified room."
-    };
-}
-
-function sh_goto_room(arg0)
-{
-    with (obj_player)
-    {
-		arg0[1] = asset_get_index(arg0[1])
-		if arg0[1]
-		{
-	        targetRoom = arg0[1]
-	        door = arg0[2]
-	        hallway = false
-	        scr_fadeout()
-		}
-		else
-			return "Room doesn't exist"
+        suggestions: [global.shinfo_rooms, ["a", "b", "c", "d", "e", "f", "g", "h", "s"]],
+        description: "teleports player into specified room (or shows current room if not supplied)"
     }
+}
+function sh_room(arg0)
+{
+	if array_length(arg0) <= 1
+		return $"room = {room_get_name(room)}"
+	arg0[1] = asset_get_index(arg0[1])
+	if arg0[1] >= 0
+	{
+	    with obj_player
+	    {
+		    targetRoom = arg0[1]
+		    door = string_upper(arg0[2]) //dont make lowercase door ids, i will end you
+		    hallway = false
+		    scr_fadeout()
+	    }
+	}
+	else
+		return "Room doesn't exist"
 }
 
 function meta_instance_create()
@@ -157,12 +155,12 @@ function meta_instance_create()
         arguments: ["obj", "x", "y"],
         suggestions: [global.shinfo_objects, mouseArgumentType.worldX, mouseArgumentType.worldY],
         description: "spawns an object of your choice."
-    };
+    }
 }
-
 function sh_instance_create(arg0)
 {
-	instance_create(array_length(arg0) <= 3 ? real(arg0[2]) : mouse_x, array_length(arg0) <= 3 ? real(arg0[3]) : mouse_y, asset_get_index(arg0[1]))
+	var _i = array_length(arg0) <= 3
+	instance_create(_i ? mouse_x : real(arg0[2]), _i ? mouse_y : real(arg0[3]), asset_get_index(arg0[1]))
 }
 
 function meta_instance_destroy()
@@ -172,14 +170,11 @@ function meta_instance_destroy()
         arguments: ["obj"],
         suggestions: [global.shinfo_objects],
         description: "destroys an object of your choice."
-    };
+    }
 }
-
 function sh_instance_destroy(arg0)
 {
-    arg0[1] = asset_get_index(arg0[1])
-    if arg0[1]
-		instance_destroy(arg0[1])
+	instance_destroy(asset_get_index(arg0[1]))
 }
 
 function meta_toggle_collisions()
@@ -189,19 +184,23 @@ function meta_toggle_collisions()
         arguments: ["bool"],
         suggestions: [["true", "false"]],
         description: "toggles collisions"
-    };
+    }
 }
-
 function sh_toggle_collisions(arg0)
 {
-    if (arg0[1] == "true")
-        global.showcollisions = true;
-    else if (arg0[1] == "false")
-        global.showcollisions = false;
-    else if (!is_bool(arg0[1]))
-        global.showcollisions = !global.showcollisions;
-	with obj_shell
-		event_user(1)
+	var _o = global.showcollisions
+	arg0[1] = string_lower(arg0[1])
+	if arg0[1] == "true" || arg0[1] == "1"
+		global.showcollisions = true
+	else if arg0[1] == "false" || arg0[1] == "0"
+		global.showcollisions = false
+	else
+		global.showcollisions = !global.showcollisions
+	if _o != global.showcollisions
+	{
+		with obj_shell
+			event_user(1)
+	}
 }
 
 function meta_toggle_debug()
@@ -211,39 +210,41 @@ function meta_toggle_debug()
         arguments: ["bool"],
         suggestions: [["true", "false"]],
         description: "toggles debugging mode"
-    };
+    }
 }
-
 function sh_toggle_debug(arg0)
 {
-    if (arg0[1] == "true")
-        global.debug = true;
-    else if (arg0[1] == "false")
-        global.debug = false;
-    else if (!is_bool(arg0[1]))
-        global.debug = !global.debug;
+	arg0[1] = string_lower(arg0[1])
+	if arg0[1] == "true" || arg0[1] == "1"
+		global.debug = true
+	else if arg0[1] == "false" || arg0[1] == "0"
+		global.debug = false
+	else
+		global.debug = !global.debug
 }
-
 
 function meta_player_char()
 {
-	var _arr = []
-	for (var i = 0; i < array_length(global.PlayerCharacters); i++)
-		array_push(_arr, global.PlayerCharacters[i].ms)
+	static _arr = []
+	if array_length(_arr) < 0
+	{
+		var _l = array_length(global.PlayerCharacters)
+		for (var i = 0; i < _l; i++)
+			array_push(_arr, global.PlayerCharacters[i].ms)
+	}
     return 
     {
         arguments: ["string"],
         suggestions: [_arr],
         description: "changes your character"
-    };
+    }
 }
-
 function sh_player_char(arg0)
 {
 	with obj_player
 	{
-		var _arr = []
-		for (var i = 0; i < array_length(global.PlayerCharacters); i++)
+		var _l = array_length(global.PlayerCharacters)
+		for (var i = 0; i < _l; i++)
 		{
 			if arg0[1] == global.PlayerCharacters[i].ms || arg0[1] == i
 			{
@@ -261,9 +262,8 @@ function meta_player_pal()
         arguments: ["int"],
         suggestions: ["0"],
         description: "changes your character's palette"
-    };
+    }
 }
-
 function sh_player_pal(arg0)
 {
 	with obj_player

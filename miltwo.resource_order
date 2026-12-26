@@ -281,7 +281,6 @@
     {"name":"obj_iceslippery","order":11,"path":"objects/obj_iceslippery/obj_iceslippery.yy",},
     {"name":"obj_init","order":13,"path":"objects/obj_init/obj_init.yy",},
     {"name":"obj_key","order":2,"path":"objects/obj_key/obj_key.yy",},
-    {"name":"obj_keydoor","order":4,"path":"objects/obj_keydoor/obj_keydoor.yy",},
     {"name":"obj_ladder","order":1,"path":"objects/obj_ladder/obj_ladder.yy",},
     {"name":"obj_lap2visual","order":5,"path":"objects/obj_lap2visual/obj_lap2visual.yy",},
     {"name":"obj_levelselect","order":5,"path":"objects/obj_levelselect/obj_levelselect.yy",},

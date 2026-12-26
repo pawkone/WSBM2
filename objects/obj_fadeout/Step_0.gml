@@ -5,7 +5,7 @@ if fadein
     {
 		try
 		{
-			room_goto(targetRoom)
+			room_goto(obj_player.targetRoom)
 		}
 		catch(e)
 		{

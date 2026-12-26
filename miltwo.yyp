@@ -406,7 +406,6 @@
     {"id":{"name":"obj_iceslippery","path":"objects/obj_iceslippery/obj_iceslippery.yy",},},
     {"id":{"name":"obj_init","path":"objects/obj_init/obj_init.yy",},},
     {"id":{"name":"obj_key","path":"objects/obj_key/obj_key.yy",},},
-    {"id":{"name":"obj_keydoor","path":"objects/obj_keydoor/obj_keydoor.yy",},},
     {"id":{"name":"obj_ladder","path":"objects/obj_ladder/obj_ladder.yy",},},
     {"id":{"name":"obj_lap2visual","path":"objects/obj_lap2visual/obj_lap2visual.yy",},},
     {"id":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},},

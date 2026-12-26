@@ -26,30 +26,7 @@ if door == "A" && room == twistedbackyard_1
 uparrow = 0
 uparrowadd = 0
 
-var doorOBJ = asset_get_index($"obj_door{door}"), _hallway = -1
-if doorOBJ && instance_exists(doorOBJ)
-{
-	if hallway == 2
-	{
-		with doorOBJ
-			_hallway = instance_place(x, y, obj_hallway_vertical)
-		if _hallway
-		{
-			x = _hallway.x + savedpos * _hallway.sprite_width
-			y = doorOBJ.y + hallwayDirection * 100
-			var _xx = _hallway.x + _hallway.sprite_width / 2
-			while scr_solid(x, y) && x != _xx
-				x = approach(x, _xx, 1)
-			vsp = savedspd
-		}
-	}
-	else
-	{
-		x = doorOBJ.x + 16 + (hallway ? (192 * hallwayDirection) : 0)
-		y = doorOBJ.y - 14
-	}
-}
-else if door == "BACKTOHUB"
+if door == "BACKTOHUB"
 {
 	x = backtohubX
 	y = backtohubY
@@ -57,9 +34,36 @@ else if door == "BACKTOHUB"
     image_index = 0;
     sprite_index = sprites.walkfront;
 }
+else
+{
+	var doorOBJ = asset_get_index($"obj_door{door}")
+	if doorOBJ && instance_exists(doorOBJ)
+	{
+		if hallway == 2
+		{
+			var _hallway = -1
+			with doorOBJ
+				_hallway = instance_place(x, y, obj_hallway_vertical)
+			if _hallway
+			{
+				x = _hallway.x + savedpos * _hallway.sprite_width
+				y = doorOBJ.y + hallwayDirection * 100
+				var _xx = _hallway.x + _hallway.sprite_width / 2
+				while scr_solid(x, y) && x != _xx
+					x = approach(x, _xx, 1)
+				vsp = savedspd
+			}
+		}
+		else
+		{
+			x = doorOBJ.x + 16 + (hallway == 1 ? (96 * hallwayDirection) : 0)
+			y = doorOBJ.y - 14
+		}
+	}
+}
 if sprite_index == sprites.pizzaboxDown || sprite_index == sprites.pizzaboxUp
 	state = scr_player_normal
-else if (place_meeting(x, y, obj_door) || place_meeting(x, y, obj_exitgate) || place_meeting(x, y, obj_magicianDoor) || place_meeting(x, y, obj_levelgate) || (place_meeting(x, y, obj_keydoor) && state == scr_player_enterdoor && !instance_exists(obj_backtohub)))
+else if place_meeting(x, y, obj_door) || place_meeting(x, y, obj_exitgate) || place_meeting(x, y, obj_magicianDoor) || place_meeting(x, y, obj_levelgate)
 {
     state = scr_player_walkfront
 	visible = true

@@ -24,8 +24,6 @@ global.collect = 0
 global.combo.timer = 1000
 global.escapeActive = 0
 global.key = true
-with obj_keydoor
-	sprite_index = spr_door
 
 if global.prophuntmode.waitphase
 {
