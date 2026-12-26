@@ -9,6 +9,7 @@ with instance_place(x,y,obj_player)
 			{
 				ds_list_add(global.saveroom, other.id)
 				global.key = false
+				other.unlocked = true
 			}
 			with other
 			{
