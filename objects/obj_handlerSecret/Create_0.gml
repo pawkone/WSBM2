@@ -4,9 +4,12 @@ alarm[0] = 1
 
 for (var i = 0; i < array_length(layers); i++)
 {
-    var tileId = layer_tilemap_get_id(layers[i]);
+    var tileId = layer_tilemap_get_id(layers[i])
     if tileId >= 0
-        instance_create_depth(0,0,layer_get_depth(layers[i])-1,obj_secretShader).tile = tileId
+	{
+		if tilemap_get_tileset(tileId) == ts_secret //fix other era secrets, do twisted later
+			instance_create_depth(0,0,layer_get_depth(layers[i])-1,obj_secretShader).tile = tileId
+	}
 }
 
 thing_q = sprite_get_texture(spr_secretColors, 0)
