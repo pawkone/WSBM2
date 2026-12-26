@@ -33,9 +33,9 @@ if global.level == "dudles"
 		if room == secret_entrance
 		{
 			global.allsecrets = []
-			for (var i = 0; i < array_length(global.rooms); i++)
+			for (var i = 0; i < array_length(global.shinfo_rooms); i++)
 			{
-				if string_count("_secret", global.rooms[i])
+				if string_count("_secret", global.shinfo_rooms[i])
 					array_push(global.allsecrets, i)
 			}
 		}
