@@ -1,14 +1,14 @@
 collectables = []
-layers = layer_get_all()
 alarm[0] = 1
 
-for (var i = 0; i < array_length(layers); i++)
+var _layers = layer_get_all()
+for (var i = 0; i < array_length(_layers); i++)
 {
-    var tileId = layer_tilemap_get_id(layers[i])
+    var tileId = layer_tilemap_get_id(_layers[i])
     if tileId >= 0
 	{
 		if tilemap_get_tileset(tileId) == ts_secret //fix other era secrets, do twisted later
-			instance_create_depth(0,0,layer_get_depth(layers[i])-1,obj_secretShader).tile = tileId
+			instance_create_depth(0,0,layer_get_depth(_layers[i])-1,obj_secretShader).tile = tileId
 	}
 }
 
