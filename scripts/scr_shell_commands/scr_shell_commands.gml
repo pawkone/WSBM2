@@ -168,20 +168,15 @@ function sh_instance_create(arg0)
     arg0[1] = asset_get_index(arg0[1])
     if arg0[1]
 	{
-		for (var i = 2; i <= 3; i++)
+		if array_length(arg0) <= 3
 		{
-			if is_undefined(arg0[i])
-				arg0[i] = 0
-			else if is_string(arg0[i])
-			{
-				arg0[i] = string_digits(arg0[i])
-				if string_length(arg0[i]) > 0 
-					arg0[i] = real(arg0[i])
-				else
-					arg0[i] = 0
-			}
-			else if !is_real(arg0[i])
-				arg0[i] = 0
+			arg0[2] = mouse_x
+			arg0[3] = mouse_y
+		}
+		else
+		{
+			arg0[2] = real(arg0[2])
+			arg0[3] = real(arg0[3])
 		}
 		instance_create(arg0[2], arg0[3], arg0[1])
 	}
