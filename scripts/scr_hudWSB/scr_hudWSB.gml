@@ -199,32 +199,27 @@ function scr_hudWSB_draw()
 
 	if global.level != -4
 	{
-		draw_set_font(global.smallfont);
-		draw_set_colour(c_white);
-		draw_set_halign(fa_left);
-		var _xx = (960 - 128) + 16;
-		var _yy = 540 - 32;
-		draw_text(_xx, _yy + lerp(48, 0, _ha), timeString(global.level_timer));
+		draw_set_font(global.smallfont)
+		draw_set_colour(c_white)
+		draw_set_halign(fa_left)
+		draw_text((960 - 128) + 16, 540 - 32 + lerp(48, 0, _ha), timeString(global.level_timer))
 	}
-
-	if (!ds_list_empty(collectVis))
+	if !ds_list_empty(collectVis)
 	{
 	    for (var i = 0; i < ds_list_size(collectVis); i++)
 	    {
-	        var q = ds_list_find_value(collectVis, i);
-        
-	        with (q)
-	            draw_sprite_ext(sprite_index, 4, x, y, _ha, _ha, 0, c_white, 1);
+	        with ds_list_find_value(collectVis, i)
+	            draw_sprite_ext(sprite_index, 4, x, y, _ha, _ha, 0, c_white, 1)
 	    }
 	}
 
 	with (kettle)
 	{
 		var _offset2 = lerp(-200, 0, _ha)
-	    draw_sprite(get_baconera(spr_kettleScore, obj_player.character), 0, kx, ky - offset + _offset2);
-	    draw_set_font(global.fnt_kettle);
-	    draw_set_halign(fa_center);
-	    draw_text(kx + 16, (ky + 12) - offset + _offset2, global.collect);
+	    draw_sprite(get_baconera(spr_kettleScore, obj_player.character), 0, kx, ky - offset + _offset2)
+	    draw_set_font(global.fnt_kettle)
+	    draw_set_halign(fa_center)
+	    draw_text(kx + 16, (ky + 12) - offset + _offset2, global.collect)
 	    var rankindex = scr_rankGetIndex()
 	    if (previousRank != rankindex)
 	    {

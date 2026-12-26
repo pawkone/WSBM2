@@ -16,12 +16,12 @@ thing_q = sprite_get_texture(spr_secretColors, 0)
 thing_p = sprite_get_uvs(spr_secretColors, 0)
 thing_s = texture_get_texel_height(thing_q)
 
-patternPos = 0;
-patternAlpha = 0;
-fadein = true;
-stateTimer = 90;
-patternIndex = irandom_range(0, sprite_get_number(spr_tileDoodles));
-depth = 90;
+patternPos = 0
+patternAlpha = 0
+fadein = true
+stateTimer = 90
+patternIndex = irandom_range(0, sprite_get_number(spr_tileDoodles))
+depth = 90
 
 dudles_text = -4
 if global.level == "dudles"
@@ -50,9 +50,9 @@ if global.level == "dudles"
 				targetRoom = secret_ending
 			else
 			{
-				var _index = irandom(array_length(global.allsecrets)-1)
-				targetRoom = global.allsecrets[_index]
-				array_delete(global.allsecrets, _index, 1)
+				var i = irandom(array_length(global.allsecrets)-1)
+				targetRoom = global.allsecrets[i]
+				array_delete(global.allsecrets, i, 1)
 			}
 		}
 	}

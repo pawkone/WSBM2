@@ -78,11 +78,14 @@ function doBump(arg0, arg1 = 4)
 	return true
 }
 
-function scr_rankGetIsP(){return global.treasure && scr_rankGetIndex() >= 4 && !global.combo.dropped && global.secretCount >= 3 && global.escapeLap >= 2}
-function scr_rankGetIndex()
+function scr_rankGetIsP()
+{
+	return global.treasure && scr_rankGetIndex(true) >= 4 && !global.combo.dropped && global.secretCount >= 3 && global.escapeLap >= 2
+}
+function scr_rankGetIndex(_prankno = false)
 {
 	if global.collect >= global.Srank
-	    return scr_rankGetIsP() + 4
+	    return (_prankno ? 0 : scr_rankGetIsP()) + 4
 	else if global.collect >= global.Arank
 	    return 3
 	else if global.collect >= global.Brank
