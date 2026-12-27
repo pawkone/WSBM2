@@ -20,14 +20,21 @@ function scr_player_dropdashstart()
 		dir = move
 	
 	if place_meeting(x+sign(movespeed),y,obj_solid)
+	{
+		create_particleStatic(spr_hurteffect, x, y, 1)
+		plrsnds_play(sfx_player_br_airbump,x,y)
 		movespeed *= -1
+	}
 	
     if grounded
     {
 		xscale = dir
 		flash = true
+		create_particleStatic(spr_dashcloud1, x, y, xscale)
+		create_particleStatic(spr_landeffect, x, y, 1)
 		if pky_run
 		{
+			create_particleStatic(spr_superdashcloud, x, y, xscale)
 			movespeed = 15
 			state = scr_player_mach3
 			sprite_index = sprites.rollgetup
@@ -57,7 +64,11 @@ function scr_player_dropdashstart()
 		create_particleStatic(spr_jumpeffect, x, y, -1, xscale)
         exit
 	}
-    if pky_down2 && vsp < 10
-        vsp = 10
-    image_speed = 0.4
+    if pky_down && vsp < 16
+	{
+		if vsp < 0
+			vsp++
+        vsp += 1.5
+	}
+	image_speed = lerp(image_speed, (0.2 + max(abs(hsp), abs(vsp))/48) * ((sign(hsp) != 0) ? sign(hsp) : dir), 0.35)
 }

@@ -1,5 +1,7 @@
 audio_sound_loop_start(sfx_baconfive_scream, 0.26)
 audio_sound_loop_end(sfx_baconfive_scream, 0.28)
+audio_sound_loop_start(sfx_player_br_airspin, 1.83)
+audio_sound_loop_end(sfx_player_br_airspin, 5.14)
 
 function scr_playerSounds_data()
 {
@@ -46,6 +48,8 @@ function scr_playerSounds_data()
 			sfx.jump = sfx_player_br_jump
 			sfx.machturn = sfx_player_br_machturn
 			sfx.machend = sfx_player_br_machend
+			sfx.sjump = sfx_player_br_presuperjump
+			sfx.sjump_release = sfx_player_br_superjump
 			sfx.mach = "sfx_player_br_mach"
 			sfx.grab = "sfx_player_br_grab"
 			sfx.voice_gasp = -4

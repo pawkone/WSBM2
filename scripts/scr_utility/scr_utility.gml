@@ -2,8 +2,6 @@ exception_unhandled_handler(function(e)
 {
 	audio_stop_all()
 	try{FMODstopAll()}catch(e){}
-	audio_master_gain(0.5)
-	audio_play_sound(aud_crash1, 1, 0)
 	var _str = ""
 	if struct_exists(e, "stacktrace")
 	{
@@ -28,7 +26,6 @@ exception_unhandled_handler(function(e)
 		try {show_message($"hard crash: {_e}")}
 		catch(e) {show_message("heavy crash, unable to load info")}
 	}
-	audio_stop_all()
     return 0
 })
 

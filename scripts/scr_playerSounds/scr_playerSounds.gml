@@ -194,7 +194,8 @@ function playerSounds()
 	plrsnds_event(state == scr_player_skateboardAim, sfx.skateaim)
 	
 	// v ERAS
-	plrsnds_event((state == scr_player_twistedBuzzsaw || state == scr_player_twistedWallbounce) && character == chars.bacon_twist, "sfx_player_bt_ballspin")
+	plrsnds_event(state == scr_player_twistedBuzzsaw || state == scr_player_twistedWallbounce, sfx_player_bt_ballspin)
+	plrsnds_event(state == scr_player_dropdashstart, sfx_player_br_airspin)
 	
 	// v MILTON
 	s = 0

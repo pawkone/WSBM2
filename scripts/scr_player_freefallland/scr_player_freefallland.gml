@@ -11,11 +11,11 @@ function scr_player_freefallland()
 		{
 			var move = pky_right + pky_left
 			vsp = -15
-			//FMODevent_oneshot("event:/Sfx/Player/Bacontu/airbump", x, y)
 			jumpstop = false 
 			sprite_index = spr_player2_buzzsaw
 			image_index = 0
 			image_index = 0 
+			flash = true
 			state = scr_player_dropdashstart
 			if move != 0
 				xscale = move
