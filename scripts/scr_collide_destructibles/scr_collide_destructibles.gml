@@ -17,7 +17,10 @@ function scr_collide_destructibles()
 		|| state = scr_player_water
 		|| state = scr_player_machslide
 	)
+	{
 		scr_collide_destructibles_helper(x + xscale + hsp, y + !grounded * vsp)
+		scr_collide_destructibles_helper(x + xscale + hsp, y - 1)
+	}
 	else if (
 		sprite_index = spr_milton_longjump
 		|| sprite_index = spr_milton_longjumpend
@@ -41,7 +44,10 @@ function scr_collide_destructibles()
 		|| state == scr_player_burned
 		|| state == scr_player_crashoutbounce
 	)
+	{
 		scr_collide_destructibles_helper(x + xscale + hsp, y + vsp)
+		scr_collide_destructibles_helper(x + xscale + hsp, y - 1)
+	}
 }
 
 function scr_collide_destructibles_helper(xx,yy)

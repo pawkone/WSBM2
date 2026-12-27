@@ -10,5 +10,4 @@ else
 	fadespd += 0.05
 	image_alpha = approach(image_alpha, 0, fadespd)
 	x -= fadespd*10
-	exit
 }
