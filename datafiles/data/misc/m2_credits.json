@@ -192,6 +192,7 @@
     "LuigiSC692ndAlt",
     "volunteered artist",
 
-    "spr_preoutman_mach"
+    "spr_preoutman_grab", "spr_preoutman_crazyrun", "spr_preoutman_mach3",
+    "spr_preoutman_airgrabstart", "spr_preoutman_airgrab"
   ]
 ]

@@ -13,7 +13,7 @@ mainText = [
 	"Oldies",
 	"Lap",
 	"Custom Music",
-	"Mil-two Credits"
+	"M2 Credits"
 ]
 
 select = 0

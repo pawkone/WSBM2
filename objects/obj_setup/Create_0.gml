@@ -50,7 +50,7 @@ talkstrs = [
 if os_type == os_windows
 {
 	array_push(talkstrs, ["Alrighty, noted..! Next on the list, hmm...", 9, -4, 1])
-	array_push(talkstrs, ["Okay.. Since you're running Windows, would you like to check#if you can migrate your files from an older version of Oh Mil-two?", 6, function(){instance_create(0,0,obj_setupTransferAsk)}, 0])
+	array_push(talkstrs, ["Okay.. Since you're running Windows, would you like to check#if you can migrate your files from an older version of M2?", 6, function(){instance_create(0,0,obj_setupTransferAsk)}, 0])
 }
 array_push(talkstrs, ["Uhh, what's next...", 9, -4, 1])
 array_push(talkstrs, ["Oh.. Well there is nothing else! Welp see you later!", 8, -4, 1])

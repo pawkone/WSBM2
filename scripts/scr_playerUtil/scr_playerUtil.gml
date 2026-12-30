@@ -351,8 +351,14 @@ function playerUtil_realSpr()
 				sprReal = sprite_index
 			else
 			{
-				sprReal = round(hsp) != 0 ? (abs(hsp) > 16 ? spr_preoutman_mach : spr_preoutman_move) : spr_preoutman_idle
-				imgReal = (current_time/1000)*24
+				sprReal = round(hsp) != 0 ? (abs(hsp) > 16 ? spr_preoutman_crazyrun : spr_preoutman_move) : spr_preoutman_idle
+				
+				static frmPOM = 0 //i love static variables. mawh mwah, meow, im a kitty cat, pet me. please, im begging you /j
+				frmPOM += image_speed
+				if frmPOM > sprite_get_number(sprReal)-1
+					frmPOM = 0
+				
+				imgReal = frmPOM
 			}
 		}
 		return [sprReal, imgReal]

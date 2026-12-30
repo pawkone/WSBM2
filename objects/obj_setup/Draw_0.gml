@@ -33,7 +33,7 @@ draw_set_alpha((1-black)*2)
 draw_set_halign(0)
 draw_set_valign(0)
 draw_set_font(global.font_hudNGAB2_credits)
-draw_text(16,16,"Welcome to Oh Mil-two?")
+draw_text(16,16,"Welcome to M2")
 
 
 draw_set_font(font_dialog)
