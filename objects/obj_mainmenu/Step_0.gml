@@ -8,8 +8,6 @@ with obj_player
 }
 
 roomPaletteIndex = approach(roomPaletteIndex, selectedFile + 1, 0.1);
-if mky_taunt2
-	room_goto(rm_menu_levelSelect)
 switch (scene)
 {
     case -2:

@@ -26,11 +26,19 @@ switch (state)
         else
             xOffset = approach(xOffset, 0, 8);
         
+		if obj_handlerMusic.isSecretStart
+			secretzoom = approach(secretzoom, 2, 1/120)
+		else
+			secretzoom = 1
+		
         camera.x = camera.target.x + xOffset;
-		camera.zoom = lerp(camera.zoom, 1, 0.2)
+		camera.zoom = lerp(camera.zoom, secretzoom, 0.2)
 			
 		var _t = camera.zoom
-		_t = _t*_t
+		if _t > 1
+			_t = 2 - _t
+		else
+			_t = _t*_t
 		
         camera.y = camera.target.y - 50*_t;
 		
@@ -79,7 +87,7 @@ camera_set_view_size(view_camera[0], camera.width, camera.height)
 
 var _xc = _realX+camera.width/2, _yc = _realY+camera.height/2, _si = max(camera.width/1.23, 712)
 var _pad = [
-	obj_levelgate, obj_uncleflo, obj_floorgate, obj_dresser,
+	obj_levelgate, obj_uncleflo, obj_dresser,
 	obj_secret, obj_secretStart,
 	obj_collect, obj_bigcollect, obj_collect_escape, obj_bigcollect_escape,
 	obj_baddie

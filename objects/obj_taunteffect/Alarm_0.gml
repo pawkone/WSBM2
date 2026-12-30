@@ -1,6 +1,6 @@
 visible = true
 image_speed = 0.35;
-if (scr_getera() == "TTWOB" || (global.modded_phototaunt && obj_player.sfx.taunt == "event:/Sfx/Player/taunt")) && sprite_index == spr_taunteffect
+if (scr_getera() == "TTWOB") && sprite_index == spr_taunteffect
 {
 	photoOn = true
 	photoIndex = irandom(sprite_get_number(spr_tauntEffectBackground) - 1)

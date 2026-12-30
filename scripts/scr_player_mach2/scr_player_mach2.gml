@@ -218,7 +218,7 @@ function scr_player_mach2()
 	}
     else if (isMildred || character == chars.milton)
     {
-		if jumpBuffer > 8 && !grounded && global.modded_machdoublejump
+		if jumpBuffer > 8 && !grounded
 		{
 			jumpBuffer = false
 			image_index = 0

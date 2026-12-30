@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"1 Way Backyard (Mangrove)",
-    "path":"folders/Tilesets/Levels/1 Way Backyard (Mangrove).yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Levels/1 Way Backyard (Mangrove).yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_yardA",
     "path":"sprites/tilespr_yardA/tilespr_yardA.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",

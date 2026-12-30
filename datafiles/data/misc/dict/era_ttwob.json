@@ -1,20 +1,3 @@
 {
-	"tip_get_ttwob_secret": "[wave]You've caught {0} Doodles out of 3",
-
-	"roomname_twistedbackyard_1": "uncharted territory",
-	"roomname_twistedbackyard_2": "barnyard",
-	"roomname_twistedbackyard_3": "..and around",
-	"roomname_twistedbackyard_4": "are we there yet?",
-	"roomname_twistedbackyard_5": "you!",
-	"roomname_twistedbackyard_6": "going up!",
-	"roomname_twistedbackyard_7": "going down!",
-	"roomname_twistedbackyard_8": "i ate mine.",
-	"roomname_twistedbackyard_9": "streamnined",
-	"roomname_twistedbackyard_10": "dark over here.",
-	"roomname_twistedbackyard_11": "the place rain doesn't hit.",
-	"roomname_twistedbackyard_12": "fukked up",
-	"roomname_twistedbackyard_13": "in and somewhat out",
-	"roomname_twistedbackyard_secret1": "generic runthrough 242",
-	"roomname_twistedbackyard_secret2": "ahooh hot hot hot!",
-	"roomname_twistedbackyard_secret3": "oh no i hope i dont fall!"
+	"tip_get_ttwob_secret": "[wave]You've caught {0} Doodles out of 3"
 }

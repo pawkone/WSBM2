@@ -1,79 +1,22 @@
-exception_unhandled_handler(function(e)
-{
-	audio_stop_all()
-	try{FMODstopAll()}catch(e){}
-	var _str = ""
-	if struct_exists(e, "stacktrace")
-	{
-		if is_array(e.stacktrace)
-		{
-			for (var i = 0; i < array_length(e.stacktrace); i++)
-				_str += $"{e.stacktrace[i]}\n"
-		}
-		else
-			_str = $"{e.stacktrace}"
-	}
-	if struct_exists(e, "longMessage") && struct_exists(e, "message")
-	{
-		var _e = (GM_build_type == "run" ? "- Source ??w?? -" : $"- Build {string_delete(string(date_get_year(GM_build_date)),0,2)}w{date_get_week(GM_build_date)} -") + $"\n\n{e.message}\n\n{_str}\n{e.longMessage}"
-		show_message($"CRASH\n\n\n{_e}")
-		show_debug_message(_e)
-		if show_question($"Would you like to copy the crash information to your clipboard?")
-			clipboard_set_text(_e)
-	}
-	else
-	{
-		try {show_message($"hard crash: {_e}")}
-		catch(e) {show_message("heavy crash, unable to load info")}
-	}
-    return 0
-})
-
-gml_pragma("UnityBuild", "true")
-gml_pragma("forceinline")
-gml_release_mode(true)
-texturegroup_set_mode(true,false,spr_pixel)
-gc_target_frame_time(-100)
-ds_set_precision(0.001)
 randomize()
+
 globalvar wsbMOmInfo; wsbMOmInfo = {}
 wsbMOmInfo.opt = game_save_id + "settings.xda"
 
-wsbMOmInfo.options = [
-	"Modded;betterwaybackyard;0",
-	"Modded;spammabletaunt;0",
-	"Modded;machdoublejump;0",
-	"Modded;phototaunt;0",
-	"Modded;oldsecreteye;0",
-]
-
 xdata_open(wsbMOmInfo.opt)
-for (var i = 0; i < array_length(wsbMOmInfo.options); i++)
-{
-	wsbMOmInfo.options[i] = string_split(wsbMOmInfo.options[i],";",true)
-	wsbMOmInfo.options[i][2] = real(wsbMOmInfo.options[i][2])
-	var _e = wsbMOmInfo.options[i]
-	variable_global_set(string("{0}_{1}", string_lower(_e[0]), _e[1]), xdata_read(_e[0], _e[1], _e[2]))
-}
-
-global.username = xdata_read("Online", "Username", string("player{0}",irandom_range(1000,9999)))
-global.MasterVolume = xdata_read("General", "Master", 0.5)
+global.MasterVolume = xdata_read("General", "Master", 1)
 global.MusicVolume = xdata_read("General", "Music", 1)
-global.SfxVolume = xdata_read("General", "Sfx", 0.8)
+global.SfxVolume = xdata_read("General", "Sfx", 1)
 global.vsync = xdata_read("General", "Vsync", false)
 global.hide_hud = xdata_read("Visual", "showHud", false)
 global.unfocus_mute = xdata_read("General", "UnfocusMute", true)
 global.dirSuper = xdata_read("General", "dirSuper", true)
 global.dirGround = xdata_read("General", "dirGround", true)
-global.windowSize = xdata_read("General", "Windowsize", 1)
 global.fullscreen = xdata_read("General", "Fullscreen", 0)
 
 window_enable_borderless_fullscreen(true)
 window_set_fullscreen(global.fullscreen)
-pattern_toggle(xdata_read("General", "patterns", true))
 display_reset(0, global.vsync)
-var res = [[480, 270], [960, 540], [1024, 576], [1280, 720], [1600, 900], [1920, 1080]]
-window_set_size(res[global.windowSize][0], res[global.windowSize][1])
 window_center()
 
 xdata_close()

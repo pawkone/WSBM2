@@ -4,9 +4,7 @@ function scr_player_enterdoor()
     hsp = 0;
     vsp = 0;
 	var _door = -4
-	if place_meeting(x, y, obj_floorgate)
-		image_speed = 0.3
-    else if place_meeting(x, y, obj_door)
+    if place_meeting(x, y, obj_door)
         _door = instance_place(x, y, obj_door)
     else if place_meeting(x, y, obj_magicianDoor)
         _door = instance_place(x, y, obj_magicianDoor)

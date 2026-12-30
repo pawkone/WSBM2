@@ -1,3 +1,27 @@
+if (distance_to_object(obj_player) <= 200 && obj_player.instakill)
+{
+	if !scaryscared
+	{
+		scaryscared = true
+		screamsfx = scr_soundeffect(sfx_baconfive_scream,random_range(0.2,4),1)
+	}
+	xscaleMulti = random_range(0.5,4)
+	yscaleMulti = random_range(0.5,4)
+	if place_meeting(x,y,obj_player)
+	{
+		scr_soundeffect(sfx_baconfiveouch, random_range(0.9,1.1))
+		instance_destroy()
+	}
+	exit
+}
+else if scaryscared
+{
+	scaryscared = false
+	audio_stop_sound(screamsfx)
+	xscaleMulti = 1
+	yscaleMulti = 1
+}
+
 if (distance_to_object(obj_player) <= 200 && obj_player.super)
     state = "scared";
 

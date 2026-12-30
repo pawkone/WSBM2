@@ -12,8 +12,6 @@ with instance_place(x,y,obj_player)
 	if character == chars.baconfive
 	{
 		scr_soundeffect(sfx_baconfiveouch)
-		with obj_screensizer
-			ouch = 1
 		shake_camera(64)
 		instance_destroy(other, false)
 	}

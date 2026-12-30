@@ -40,37 +40,8 @@ if state == "files"
 }
 if state == "draw"
 {
-	var mbleft = mky_jump || mouse_check_button(mb_left)
-	var mbright = mky_slap || mouse_check_button(mb_right)
-	
-	var _offset = 132
-	
 	draw_sprite(spr_m2Menu, 10, 0, 0)
-
-	if !surface_exists(drawsurf)
-	{
-		drawsurf = surface_create(960-_offset*2,540)
-		surface_set_target(drawsurf)
-		draw_clear(#5860aa)
-		draw_sprite(spr_m2Menu,11,0,0)
-		surface_reset_target()
-	}
-	
-	surface_set_target(drawsurf)
-	if mbleft
-		draw_line_width_colour(hand_x_old-_offset+135,hand_y_old+20,hand_x-_offset+135,hand_y+20,2,#3c1e3e,#3c1e3e)
-	else if mbright
-	{
-		draw_circle_colour(hand_x_old-_offset+135,hand_y_old+20,64,#5860aa,#5860aa,false)
-		draw_circle_colour(hand_x-_offset+135,hand_y+20,64,#5860aa,#5860aa,false)
-		draw_line_width_colour(hand_x_old-_offset+135,hand_y_old+20,hand_x-_offset+135,hand_y+20,64,#5860aa,#5860aa)
-	}
-	surface_reset_target()
-	
-	draw_surface(drawsurf,_offset,0)
-	
-	draw_circle_colour(hand_x+135,hand_y+20,64,#3c1e3e,#3c1e3e,true)
-	draw_circle_colour(hand_x+135,hand_y+20,2,#3c1e3e,#3c1e3e,true)
+	draw_sprite_stretched(spr_m2Menu_yeah, 0, 480-270, 0, 540, 540)
 }
 
 hand_x_old = hand_x

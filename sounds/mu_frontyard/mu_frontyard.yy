@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":0.0,
+  "duration":136.81197,
   "exportDir":"",
   "name":"mu_frontyard",
   "parent":{

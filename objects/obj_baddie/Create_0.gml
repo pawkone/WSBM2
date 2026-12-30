@@ -1,3 +1,5 @@
+scaryscared = false
+screamsfx = -4
 depth = 3;
 image_speed = 0.35;
 scr_collision_init();

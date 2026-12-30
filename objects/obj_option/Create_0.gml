@@ -30,10 +30,7 @@ enum optionstype
 	element_button, // 14
 	element_toggle, // 15
 	element_slider, // 16
-	element_bind, // 17
-	modded,
-	modded_old,
-	modded_custom,
+	element_bind // 17
 }
 
 var addBackground = function(arg0 = [], arg1, arg2 = 0)
@@ -162,10 +159,6 @@ add_option_press(category, "option_controls", function()
 {
     goto_menu(optionstype.controls);
 }, new addPause_icon(7));
-add_option_press(category, "option_modded", function()
-{
-    goto_menu(optionstype.modded);
-}, new addPause_icon(8));
 array_push(menus, category);
 var AUDIO = create_menu(optionstype.audio, optionstype.anchor_left, 48, function()
 {
@@ -217,8 +210,6 @@ var VIDEO = create_menu(optionstype.video, optionstype.anchor_left, 48, function
 	xdata_open(wsbMOmInfo.opt);
     xdata_write("Visual", "showHud", global.hide_hud);
     xdata_write("General", "Vsync", global.vsync);
-    xdata_write("General", "Windowsize", global.windowSize);
-    xdata_write("General", "patterns", global.patterns);
 	xdata_close()
 });
 add_option_press(VIDEO, "option_back", function()
@@ -227,8 +218,6 @@ add_option_press(VIDEO, "option_back", function()
 	xdata_open(wsbMOmInfo.opt);
     xdata_write("Visual", "showHud", global.hide_hud);
     xdata_write("General", "Vsync", global.vsync);
-    xdata_write("General", "Windowsize", global.windowSize);
-    xdata_write("General", "patterns", global.patterns);
 	xdata_close()
 });
 add_option_ext(VIDEO, optionstype.element_toggle, "option_video_fullscreen", function()
@@ -238,15 +227,6 @@ add_option_ext(VIDEO, optionstype.element_toggle, "option_video_fullscreen", fun
     window_set_fullscreen(global.fullscreen)
     q.val = global.fullscreen;
 }, global.fullscreen, 1);
-add_option_ext(VIDEO, optionstype.element_toggle, "option_video_resolution", function()
-{
-    var q = menus[currentmenu].options[selected];
-    var res = [[480, 270], [960, 540], [1024, 576], [1280, 720], [1600, 900], [1920, 1080]];
-    window_set_size(res[q.val][0], res[q.val][1]);
-    window_center();
-    global.windowSize = q.val;
-    q.val = global.windowSize;
-}, global.windowSize, 5, ["480 X 270", "960 X 540", "1024 X 576", "1280 X 720", "1600 X 900", "1920 X 1080"]);
 add_option_ext(VIDEO, optionstype.element_toggle, "option_video_vsync", function()
 {
     var q = menus[currentmenu].options[selected];
@@ -254,12 +234,6 @@ add_option_ext(VIDEO, optionstype.element_toggle, "option_video_vsync", function
     display_reset(0, global.vsync);
     q.val = global.vsync;
 }, global.vsync, 1);
-add_option_ext(VIDEO, optionstype.element_toggle, "option_video_patterns", function()
-{
-    var q = menus[currentmenu].options[selected];
-    pattern_toggle(q.val);
-    q.val = global.patterns;
-}, global.patterns, 1);
 add_option_ext(VIDEO, optionstype.element_toggle, "option_video_hide_hud", function()
 {
     var q = menus[currentmenu].options[selected];
@@ -530,57 +504,7 @@ add_option_ext(DEADZONES, optionstype.element_slider, "option_controls_controlle
 }, global.gamepadDeadzones.press * 100, 100);
 
 nonmod_menu = false
-modded_save_options = function()
-{
-	xdata_open(wsbMOmInfo.opt);
-	for (var i = 0; i < array_length(wsbMOmInfo.options); i++)
-	{
-		var _e = wsbMOmInfo.options[i]
-		xdata_write(_e[0], _e[1], variable_global_get(string("{0}_{1}", string_lower(_e[0]), _e[1])))
-	}
-	xdata_close()
-}
 
-var MODDED = create_menu(optionstype.modded, optionstype.anchor_left, 48, function()
-{
-    goto_menu(optionstype.mainpage);
-    modded_save_options()
-});
-add_option_press(MODDED, "option_back", function()
-{
-    goto_menu(optionstype.mainpage);
-	modded_save_options()
-});
-add_option_press(MODDED, "option_modded_menucustom", function()
-{
-	 goto_menu(optionstype.modded_custom);
-});
-add_option_press(MODDED, "option_modded_menuoldies", function()
-{
-	 goto_menu(optionstype.modded_old);
-});
-add_option_press(MODDED, "option_modded_menuonline", function()
-{
-	instance_destroy()
-	with obj_handlerPause
-		doUnpause()
-	generalReset()
-	room_goto(rm_menu_onlineSetup)
-});
-add_option_press(MODDED, "option_modded_credits", function()
-{
-	instance_create(0,0,obj_m2Credits)
-});
-add_option_press(MODDED, "option_modded_redosetup", function()
-{
-	var _q = show_question("Are you sure, do you want to redo the setup?")
-	if _q
-	{
-		scr_setup_delete()
-		show_message("Please restart the game to redo the setup now!")
-		game_end()
-	}
-});
 array_push(menus, AUDIO);
 array_push(menus, VIDEO);
 array_push(menus, controlsMain);
@@ -589,56 +513,3 @@ array_push(menus, controlsKey);
 array_push(menus, controlsPadMain);
 array_push(menus, controlsPad);
 array_push(menus, DEADZONES);
-array_push(menus, MODDED);
-
-var MODDED_OLD = create_menu(optionstype.modded_old, optionstype.anchor_left, 48, function()
-{
-    goto_menu(optionstype.modded);
-});
-add_option_press(MODDED_OLD, "option_back", function()
-{
-    goto_menu(optionstype.modded);
-});
-add_option_ext(MODDED_OLD, optionstype.element_toggle, "option_modded_machdoublejump", function()
-{
-	var q = menus[currentmenu].options[selected];
-	global.modded_machdoublejump = q.val;
-	q.val = global.modded_machdoublejump;
-}, global.modded_machdoublejump, 1);
-add_option_ext(MODDED_OLD, optionstype.element_toggle, "option_modded_phototaunt", function()
-{
-	var q = menus[currentmenu].options[selected];
-	global.modded_phototaunt = q.val;
-	q.val = global.modded_phototaunt;
-}, global.modded_phototaunt, 1);
-add_option_ext(MODDED_OLD, optionstype.element_toggle, "option_modded_oldsecreteye", function()
-{
-	var q = menus[currentmenu].options[selected];
-	global.modded_oldsecreteye = q.val;
-	q.val = global.modded_oldsecreteye;
-}, global.modded_oldsecreteye, 1);
-
-array_push(menus, MODDED_OLD);
-
-var MODDED_CUSTOM = create_menu(optionstype.modded_custom, optionstype.anchor_left, 48, function()
-{
-    goto_menu(optionstype.modded);
-});
-add_option_press(MODDED_CUSTOM, "option_back", function()
-{
-    goto_menu(optionstype.modded);
-});
-add_option_ext(MODDED_CUSTOM, optionstype.element_toggle, "option_modded_betterwaybackyard", function()
-{
-	var q = menus[currentmenu].options[selected];
-	global.modded_betterwaybackyard = q.val;
-	q.val = global.modded_betterwaybackyard;
-}, global.modded_betterwaybackyard, 1);
-add_option_ext(MODDED_CUSTOM, optionstype.element_toggle, "option_modded_spammabletaunt", function()
-{
-	var q = menus[currentmenu].options[selected];
-	global.modded_spammabletaunt = q.val;
-	q.val = global.modded_spammabletaunt;
-}, global.modded_spammabletaunt, 1);
-array_push(menus, MODDED_CUSTOM);
-array_push(menus, MODDED_CUSTOM);

@@ -92,9 +92,7 @@ function doPause()
 	instance_deactivate_all(true);
     instance_activate_object(obj_handlerInput);
     instance_activate_object(obj_handlerAudio);
-	instance_activate_object(obj_onlineHandler);
     instance_activate_object(obj_screensizer);
-    instance_activate_object(obj_shell);
 	if pauseMusic >= 0
 	    fmod_studio_event_instance_start(pauseMusic)
 	if vinylSND >= 0

@@ -1,5 +1,4 @@
-xdata_open(global.saveFile)
-image_index = totem
-if xdata_read("General", $"Totem{totem}", false) == true
-    instance_destroy()
-xdata_close()
+instance_activate_all()
+instance_destroy()
+FMODsetPauseAll(false)
+audio_resume_all()

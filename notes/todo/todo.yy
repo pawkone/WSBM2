@@ -3,8 +3,8 @@
   "%Name":"todo",
   "name":"todo",
   "parent":{
-    "name":"miltwo",
-    "path":"miltwo.yyp",
+    "name":"fuck2",
+    "path":"fuck2.yyp",
   },
   "resourceType":"GMNotes",
   "resourceVersion":"2.0",

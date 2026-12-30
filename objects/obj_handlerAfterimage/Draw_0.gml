@@ -28,11 +28,7 @@ if !ds_list_empty(afterimages)
 	                    break;
                 
 	                case afterimagetype.mach:
-	                    var _col = merge_colour(image_blend, c_black, 0.5)
-	                    shader_set(shd_fullshade)
-	                    shader_set_uniform_f_array(other.uniformLight, [color_get_red(image_blend) / 255, color_get_green(image_blend) / 255, color_get_blue(image_blend) / 255])
-	                    shader_set_uniform_f_array(other.uniformDark, [color_get_red(_col) / 255, color_get_green(_col) / 255, color_get_blue(_col) / 255])
-	                    _shd = true
+						_blend = image_blend
 	                    break
 				
 	                case afterimagetype.selectcolor:

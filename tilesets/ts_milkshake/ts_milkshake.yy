@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"? Milkshake",
-    "path":"folders/Tilesets/Levels/? Milkshake.yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Levels/? Milkshake.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_milkshake",
     "path":"sprites/tilespr_milkshake/tilespr_milkshake.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",

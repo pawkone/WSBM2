@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":69.90222,
+  "duration":144.08589,
   "exportDir":"",
   "name":"mu_fnf_still_inst",
   "parent":{

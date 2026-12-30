@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":187.78801,
+  "duration":73.012245,
   "exportDir":"",
   "name":"mu_yard",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mu_yard.ogg",
+  "soundFile":"mu_yard.mp3",
   "volume":1.0,
 }

@@ -29,9 +29,6 @@ if !variable_instance_exists(id, "baconfivewhy")
 	eye2_y = random_range(-20, 20)
 }
 
-if irandom(10) == 10
-	instance_create_depth(x+random_range(-35,35),y+random(35),depth+1,obj_baconfiveFaceDrop)
-
 image_index2 += 1/240
 if image_index2 > 7
 	image_index2 = image_index2 mod 7
@@ -66,14 +63,6 @@ if pulsebuf < 0
 	pulsebuf = 45
 	sizetar += random_range(0.4,0.6)
 	instance_create_depth(x,y,depth+1,obj_baconfiveFacePulse)
-	repeat irandom(5) //can be zero
-	{
-		with instance_create_depth(x+random_range(-35,35),y+random_range(-35,35),depth+1,obj_baconfiveFaceDrop)
-		{
-			vsp = -random_range(2,8)
-			hspeed = choose(-1,1)*random_range(2, 7)
-		}
-	}
 }
 
 size2spd = lerp(size2spd, (image_xscale2 - image_yscale2) * 0.99, 0.3)

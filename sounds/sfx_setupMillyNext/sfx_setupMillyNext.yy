@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":0,
   "conversionMode":1,
-  "duration":1.32,
+  "duration":7.0669613,
   "exportDir":"",
   "name":"sfx_setupMillyNext",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sfx_setupMillyNext.mp3",
-  "volume":0.85,
+  "soundFile":"sfx_setupMillyNext.ogg",
+  "volume":1.0,
 }

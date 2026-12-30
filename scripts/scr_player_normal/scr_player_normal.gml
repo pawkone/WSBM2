@@ -88,61 +88,51 @@ function scr_player_normal()
     }
     else
     {
-		if global.connected && instance_exists(obj_shell) && obj_shell.isOpen
-		{
-			hsp = 0
-			movespeed = 0
-			image_speed = 0.25
-			sprite_index = sprites.chat
-		}
-		else
-		{
-	        if (sprite_index != _spridle && sprite_index != sprites.idleanim1 && sprite_index != sprites.idleanim2 && sprite_index != sprites.idleanim3 && sprite_index != sprites.idleanim4 && sprite_index != sprites.idleanim5 && sprite_index != sprites.land && sprite_index != sprites.machslideend && sprite_index != sprites.breakdance)
-	        {
-	            image_speed = movespeed / 15;
+	    if (sprite_index != _spridle && sprite_index != sprites.idleanim1 && sprite_index != sprites.idleanim2 && sprite_index != sprites.idleanim3 && sprite_index != sprites.idleanim4 && sprite_index != sprites.idleanim5 && sprite_index != sprites.land && sprite_index != sprites.machslideend && sprite_index != sprites.breakdance)
+	    {
+	        image_speed = movespeed / 15;
             
-	            if (movespeed == 0)
-	            {
-	                image_index = 0;
-	                sprite_index = _spridle;
-	                image_speed = 0.35;
-	                buffers.idle = 150;
-	            }
-	        }
-			else
-				image_speed = 0.35;
-        
-	        movespeed = approach(movespeed, 0, 0.65);
-        
-	        if (sprite_index == _spridle)
-	            buffers.idle--;
-        
-	        if (buffers.idle <= 0 && sprite_index != sprites.breakdance)
-	        {
-	            buffers.idle = 150;
-				var _ava = []
-				for (var i = 0; i < 5; i++)
-				{
-					var _sp = struct_get(sprites, $"idleanim{i}")
-					if _sp >= 0
-						array_push(_ava, _sp)
-				}
-				if array_length(_ava) > 0
-				{
-		            image_index = 0;
-		            sprite_index = _ava[irandom(array_length(_ava)-1)]
-		            image_speed = 0.35;
-		            if (irandom(100) <= 50)
-		                plrsnds_play(sfx.voice_ok,x,y);
-				}
-	        }
-        
-	        if (animation_end() && (sprite_index == sprites.land || sprite_index == sprites.machslideend || sprite_index == sprites.idleanim1 || sprite_index == sprites.idleanim2 || sprite_index == sprites.idleanim3 || sprite_index == sprites.idleanim4 || sprite_index == sprites.idleanim5))
+	        if (movespeed == 0)
 	        {
 	            image_index = 0;
 	            sprite_index = _spridle;
+	            image_speed = 0.35;
+	            buffers.idle = 150;
 	        }
-		}
+	    }
+		else
+			image_speed = 0.35;
+        
+	    movespeed = approach(movespeed, 0, 0.65);
+        
+	    if (sprite_index == _spridle)
+	        buffers.idle--;
+        
+	    if (buffers.idle <= 0 && sprite_index != sprites.breakdance)
+	    {
+	        buffers.idle = 150;
+			var _ava = []
+			for (var i = 0; i < 5; i++)
+			{
+				var _sp = struct_get(sprites, $"idleanim{i}")
+				if _sp >= 0
+					array_push(_ava, _sp)
+			}
+			if array_length(_ava) > 0
+			{
+		        image_index = 0;
+		        sprite_index = _ava[irandom(array_length(_ava)-1)]
+		        image_speed = 0.35;
+		        if (irandom(100) <= 50)
+		            plrsnds_play(sfx.voice_ok,x,y);
+			}
+	    }
+        
+	    if (animation_end() && (sprite_index == sprites.land || sprite_index == sprites.machslideend || sprite_index == sprites.idleanim1 || sprite_index == sprites.idleanim2 || sprite_index == sprites.idleanim3 || sprite_index == sprites.idleanim4 || sprite_index == sprites.idleanim5))
+	    {
+	        image_index = 0;
+	        sprite_index = _spridle;
+	    }
     }
     
     if (pky_taunt)

@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"Hub",
-    "path":"folders/Tilesets/Hub.yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Hub.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_hotel2",
     "path":"sprites/tilespr_hotel2/tilespr_hotel2.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",

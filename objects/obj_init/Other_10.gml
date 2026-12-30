@@ -54,56 +54,6 @@ for (var i = 0; i < array_length(_ex); i++)
 	global.PlayerCharacters[i].patternSpr = _sprites.player.pattern
 }
 
-// -- PROP HUNT MODE --
-global.prophuntmode =
-{
-	room: -4,
-	pickedhunter: -4,
-	ran: -4,
-	active: 0,
-	timer: 25,
-	waitphase: 1,
-	select: -1,
-	sprites: [],
-}
-global.prophuntmode.sprites = [
-	[spr_destroyablecrate, spr_destroyablecrate, -32, -18, false],
-	[spr_destroyablecrate_small, spr_destroyablecrate_small, -16, -18+32, false],
-	[spr_destroyabledonut, spr_destroyabledonut, -32, -18, false],
-	[spr_destroyabledonut_small, spr_destroyabledonut_small, -16, -18+32, false],
-	[spr_onewayman, spr_onewayman, -32, -18, false],
-	[spr_metalblock, spr_metalblock, -32, -18, false],
-	[spr_collect1, spr_collect1, -16, -18, false],
-	[spr_collect2, spr_collect2, -16, -18, false],
-	[spr_collect3, spr_collect3, -16, -18, false],
-	[spr_collect4, spr_collect4, -16, -18, false],
-	[spr_collect5, spr_collect5, -16, -18, false],
-	[spr_bigcollect1, spr_bigcollect1, 0, -18+32, false],
-	[spr_bigcollect2, spr_bigcollect2, 0, -18+32, false],
-	[spr_bigcollect3, spr_bigcollect3, 0, -18+32, false],
-	[spr_bigcollect4, spr_bigcollect4, 0, -18+32, false],
-	[spr_bigcollect5, spr_bigcollect5, 0, -18+32, false],
-	[spr_key, spr_key, 0, 0, false],
-	[spr_door, spr_door, -50, -50, false],
-	[spr_sunnyboy, spr_sunnyboy, 0, 0, true],
-	[spr_biggiebag_scared, spr_biggiebag, 0, 0, true],
-	[spr_doug_scared, spr_doug_walk, 0, 0, true],
-	[spr_cocoant_scared, spr_cocoant_walk, 0, 0, true],
-	[spr_magician_idle, spr_magician_move, 0, 0, true],
-	[spr_cabbit, spr_cabbit, -32, -18-32, false],
-	[spr_butterGround, spr_butterGround, 0, 0, true],
-	[spr_priest_idle, spr_priest_idle, 0, 0, true],
-	[spr_stickcollect_billlargestack, spr_stickcollect_billlargestack, -32, -18, false],
-]
-
-// -- RACE MODE --
-global.racemode = {
-	ran: 0,
-	room: -4,
-	active: false,
-	timer: 15,
-}
-
 // -- LEVEL SELECT --
 
 global.levels_worldNames = ["Lunch Hour", "Happy Holidays", "Ports And Stuff"]
@@ -122,19 +72,13 @@ array_push(global.levels_arr, [
 	[crashoutcity_1, "crashoutcity", "Crashout City"],
 	[dreambottom_1, "dreambottom", "Rock Bottom"],
 	[twistedbackyard_1, "twistedbackyard", "Outback Workyard"],
-	
-	[frontyard_1, "frontyard", "Frontyard"],
 ])
 
 // -- ONLINE --
-global.server = -4
-global.client = -4
-global.connected = false
 
 // -- misc --
 global.secretOriginRoom = -4
 generalReset()
-scr_setup_clean()
 
 // -- load dictionary --
 ds_map_clear(global.stringDict)
@@ -163,7 +107,6 @@ for (var i = 0; i < array_length(_files); i++)
 
 // -- create objects --
 var _e = function(_obj){if !instance_exists(_obj) instance_create(0,0,_obj)}
-_e(obj_shell)
 _e(obj_handlerAfterimage)
 _e(obj_handlerAudio)
 _e(obj_handlerCamera)

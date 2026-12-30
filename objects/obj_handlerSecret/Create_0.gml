@@ -58,7 +58,4 @@ if global.level == "dudles"
 	}
 }
 else if (room != hotel_soundtest && room != hotel_soundtestentrance)
-{
 	global.secretCount++
-	scr_transfotip(string(string_dict("tip_get_secret"), global.secretCount))
-}

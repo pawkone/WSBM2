@@ -27,28 +27,8 @@ else
 			stop_music(true, true)
 			fmod_studio_event_instance_stop(escapeInst, FMOD_STUDIO_STOP_MODE.IMMEDIATE);
 		}
-		var _arr =
-		[
-			[chars.baconfive, mu_baconfivelap3],
-		]
-		var _not = true
-		if instance_exists(obj_player)
-		{
-			for (var i = 0; i < array_length(_arr); i++)
-			{
-				if obj_player.character == _arr[i][0]
-				{
-					_not = false
-				    if global.musicAsset != _arr[i][1]
-						scr_music(_arr[i][1], false)
-				}
-			}
-		}
-		if _not
-		{
-	        if global.musicAsset != mu_defaultlap3
-				scr_music(mu_defaultlap3, true)
-		}
+	    if global.musicAsset != mu_defaultlap3
+			scr_music(mu_defaultlap3, true)
     }
 	else
 	{
@@ -56,14 +36,6 @@ else
 	    {
 			var _arr = [
 				[chars.milton, mu_miltonlap2],
-				
-				[chars.bacon_crash, mu_baconcrashlap2],
-				[chars.bacon_dream, mu_bacondreamlap2],
-				[chars.bacon_redem, mu_baconredemlap2],
-				[chars.bacon_twist, mu_bacontwistlap2],
-				
-				[chars.skatenic, mu_skateniclap2],
-				[chars.baconfive, mu_baconfivelap2],
 			]
 			var _not = true
 			if instance_exists(obj_player)
@@ -88,15 +60,7 @@ else
 		}
 		else
 		{
-			var _arr = [
-				[chars.bacon_crash, mu_baconcrashlap1],
-				[chars.bacon_dream, mu_bacondreamlap1],
-				[chars.bacon_redem, mu_baconredemlap1],
-				[chars.bacon_twist, mu_bacontwistlap1],
-				
-				[chars.skatenic, mu_skateniclap1],
-				[chars.baconfive, mu_baconfivelap1],
-			]
+			var _arr = []
 			if instance_exists(obj_player)
 			{
 				for (var i = 0; i < array_length(_arr); i++)
@@ -135,29 +99,13 @@ else
 }
 
 fmod_studio_event_instance_set_parameter_by_name(monolith, "flitzani", pillar, true)
-if isSecret != isSecretStart
-{
-    isSecret = isSecretStart
-    if isSecret
-    {
-		if audio_exists(global.music) audio_pause_sound(global.music)
-		if audio_exists(global.musicOld) audio_pause_sound(global.musicOld)
-        fmod_studio_event_instance_set_timeline_position(secretInst, (fmod_studio_event_instance_get_timeline_position(musicInst) / FMODget_eventLength(music.regular)) * FMODget_eventLength(music.secret));
-    }
-	else
-	{
-		if audio_exists(global.music) audio_resume_sound(global.music)
-		if audio_exists(global.musicOld) audio_resume_sound(global.musicOld)	
-	}
-}
 
-if global.level != "tutorial" && global.escapeActive && !isSecret
+
+if global.level != "tutorial" && global.escapeActive && !isSecretStart
 {
 	global.escapeTimer = approach(global.escapeTimer, 0, 1) //fuck you, fuck this, fuck everything
 	if global.escapeTimer <= 0 && !instance_exists(obj_hipnatuese)
 		instance_create(obj_player.x+obj_player.xscale*-100, obj_player.y, obj_hipnatuese)
 }
 
-fmod_studio_event_instance_set_paused(escapeInst, isSecret)
-if musicInst >= 0 fmod_studio_event_instance_set_paused(musicInst, isSecret || FMODevent_isplaying(escapeInst) || pauseMusic)
-if secretInst >= 0 fmod_studio_event_instance_set_paused(secretInst, !isSecret || pauseMusic)
+fmod_studio_event_instance_set_paused(escapeInst, isSecretStart)

@@ -2,7 +2,6 @@ x = 0;
 y = 0;
 depth = 15;
 
-instance_destroy(obj_onlineRace)
 
 ds_list_clear(global.saveroom);
 ds_list_clear(global.escaperoom);

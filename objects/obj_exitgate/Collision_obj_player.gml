@@ -4,12 +4,7 @@ if (other.grounded && pky_up && other.state != -4 && other.state != scr_player_e
     {
 		
 	    var _rankString = ["D","C","B","A","S","P"][scr_rankGetIndex()]
-		with obj_onlineHandler
-		{
-			lastestMessageNum = wrap(lastestMessageNum+1, 123, 233)
-			lastestMessage = string(string_dict("online_rank_" + (global.escapeLap > 0 ? "laps" : "base")), string_lower(string_dict($"level_{global.level}")), _rankString, global.escapeLap)
-		}
-		
+
 		door = "NONE"
         vsp = 0;
         state = -10;

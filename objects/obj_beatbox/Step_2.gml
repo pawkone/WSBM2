@@ -31,7 +31,7 @@ if room != hotel_soundtest
 		audio_sound_gain(mu, 0.15+clamp(1.2-(point_distance(x,y,obj_handlerCamera.camera.x,obj_handlerCamera.camera.y)/960), 0, 1), 0)
 }
 
-if ((target.object_index == obj_onlinePlayer && !target.breakdance) || (target.object_index == obj_player && target.sprite_index != target.sprites.breakdance))
+if ((target.object_index == obj_player && target.sprite_index != target.sprites.breakdance))
 {
     create_particleStatic(spr_genericpoofeffect, x, y, 1, -10)
     instance_destroy()

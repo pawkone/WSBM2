@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":4.698889,
+  "duration":3.5817235,
   "exportDir":"",
   "name":"mu_tc_yard",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mu_tc_yard.ogg",
+  "soundFile":"mu_tc_yard.wav",
   "volume":1.0,
 }

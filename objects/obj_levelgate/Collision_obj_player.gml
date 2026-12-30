@@ -40,11 +40,6 @@ with (_plr)
 	        backtohubY = y;
 	        global.level = _gate.level;
 	        global.resetRoom = _rm;
-			with obj_onlineHandler
-			{
-				lastestMessageNum = wrap(lastestMessageNum+1, 123, 233)
-				lastestMessage = string(string_dict("online_level_enter"),string_dict($"level_{global.level}"))
-			}
 	        if (global.level == "tutorial")
 				scr_fadeout()
 	        else if (!instance_exists(obj_titlecard))

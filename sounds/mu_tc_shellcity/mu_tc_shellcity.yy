@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":4.5417686,
+  "duration":3.2733786,
   "exportDir":"",
   "name":"mu_tc_shellcity",
   "parent":{

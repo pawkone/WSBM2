@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"0 Tutorial",
-    "path":"folders/Tilesets/Levels/0 Tutorial.yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Levels/0 Tutorial.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_tutorial",
     "path":"sprites/tilespr_tutorial/tilespr_tutorial.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",

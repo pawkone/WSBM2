@@ -19,7 +19,7 @@ if instance_exists(obj_option)
 activelrp = lerp(activelrp, active, 0.1)
 activelrp = approach(activelrp, active, 0.001)
 
-var _nopauseRooms = room == rm_init || room == rm_menu_onlineSetup || room == timesup_room || room == rm_menu_mainMenu || instance_exists(obj_fadeout) || instance_exists(obj_rank) || instance_exists(obj_technicalDifficulty) || instance_exists(obj_titlecard) || obj_shell.isOpen || (instance_exists(obj_dressermenu) && !obj_dressermenu.closee);
+var _nopauseRooms = room == rm_init || room == timesup_room || room == rm_menu_mainMenu || instance_exists(obj_fadeout) || instance_exists(obj_rank) || instance_exists(obj_technicalDifficulty) || instance_exists(obj_titlecard)
 
 if !active
 {

@@ -2,7 +2,7 @@ audio_stop_all()
 scr_music(-4, false)
 FMODstopAll()
 
-event = mu_baconfivelap1
+event = -4
 state = 0
 
 if is_string(event)

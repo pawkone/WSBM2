@@ -16,7 +16,6 @@ else
 var mbleft = pky_jump || mouse_check_button(mb_left)
 var mbright = !mbleft && (pky_grab || mouse_check_button(mb_right))
 
-var _tvquestionmarrrkkk = hand_x > 428 && hand_x < 724 && hand_y < 96
 var _drawingquestionmarrrkkk = hand_x > 7 && hand_x < 7+96 && hand_y < 96
 var _hover = -1
 for (var i = 0; i < array_length(items); i++)
@@ -84,15 +83,6 @@ if mbright
 	hand_x += random_range(-2,2)
 	hand_y += random_range(-2,2)
 	hand_hover = 3
-}
-else if _tvquestionmarrrkkk
-{
-	hand_hover = 4
-	if mbleft
-	{
-		fadestage = 0
-		fadestate = "tv"
-	}
 }
 else if _drawingquestionmarrrkkk
 {

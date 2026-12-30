@@ -78,7 +78,6 @@
     {"name":"inst_63B69B7","path":"rooms/hotel_2763/hotel_2763.yy",},
     {"name":"inst_12C10390","path":"rooms/hotel_2763/hotel_2763.yy",},
     {"name":"inst_5AD0570F","path":"rooms/hotel_2763/hotel_2763.yy",},
-    {"name":"inst_589C26C8","path":"rooms/hotel_2763/hotel_2763.yy",},
     {"name":"inst_5ABB0E9C","path":"rooms/hotel_2763/hotel_2763.yy",},
     {"name":"inst_6788F464","path":"rooms/hotel_2763/hotel_2763.yy",},
     {"name":"inst_66B7AF39","path":"rooms/hotel_2763/hotel_2763.yy",},
@@ -127,10 +126,6 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"level","path":"objects/obj_levelgate/obj_levelgate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"dudles\"",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"targetRoom","path":"objects/obj_levelgate/obj_levelgate.yy",},"resource":{"name":"secret_entrance","path":"rooms/secret_entrance/secret_entrance.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"secret_entrance",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":6176.0,"y":1408.0,},
-        {"$GMRInstance":"v4","%Name":"inst_589C26C8","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_589C26C8","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"previewSprite":{"name":"spr_gate_default","path":"sprites/spr_gate_default/spr_gate_default.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"level","path":"objects/obj_levelgate/obj_levelgate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"frontyard\"",},
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"targetRoom","path":"objects/obj_levelgate/obj_levelgate.yy",},"resource":{"name":"frontyard_1","path":"rooms/frontyard_1/frontyard_1.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"frontyard_1",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":6400.0,"y":1408.0,},
         {"$GMRInstance":"v4","%Name":"inst_6788F464","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6788F464","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"previewSprite":{"name":"spr_gate_default","path":"sprites/spr_gate_default/spr_gate_default.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"level","path":"objects/obj_levelgate/obj_levelgate.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"\"fnf\"",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_levelgate","path":"objects/obj_levelgate/obj_levelgate.yy",},"propertyId":{"name":"targetRoom","path":"objects/obj_levelgate/obj_levelgate.yy",},"resource":{"name":"rm_fnf","path":"rooms/rm_fnf/rm_fnf.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"rm_fnf",},
@@ -387,7 +382,7 @@
     {"$GMRBackgroundLayer":"","%Name":"Backgrounds_stillH5","animationFPS":30.0,"animationSpeedType":0,"colour":4294967295,"depth":650,"effectEnabled":true,"effectType":"_filter_hue","gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.3,"htiled":true,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Backgrounds_stillH5","properties":[
         {"name":"g_HueShift","type":0,"value":"0.4",},
         {"name":"g_HueSaturation","type":0,"value":"1.12",},
-      ],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":{"name":"bg_frontyard4","path":"sprites/bg_frontyard4/bg_frontyard4.yy",},"stretch":false,"userdefinedAnimFPS":true,"userdefinedDepth":false,"visible":true,"vspeed":0.5,"vtiled":true,"x":0,"y":0,},
+      ],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":true,"userdefinedDepth":false,"visible":true,"vspeed":0.5,"vtiled":true,"x":0,"y":0,},
   ],
   "name":"hotel_2763",
   "parent":{

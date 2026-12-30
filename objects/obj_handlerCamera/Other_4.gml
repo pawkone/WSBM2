@@ -8,7 +8,14 @@ for (var i = 0; i < layers_length; i++)
 var _rmname = room_get_name(room)
 if string_count("_secret", _rmname) > 0
 	instance_create(0,0,obj_handlerSecret)
-if global.modded_betterwaybackyard && string_starts_with(_rmname, "yard_")
-	instance_create(0,0,obj_handlerYardDrops)
 
 event_user(0)
+
+if !layer_exists("Tiles_1")
+{
+	with all
+	{
+		if object_index == obj_solid || object_index == obj_slope || object_index == obj_platform || object_index == obj_ladder
+			visible = true
+	}
+}

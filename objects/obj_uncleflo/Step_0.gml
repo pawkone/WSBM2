@@ -31,7 +31,7 @@ if distance_to_object(obj_player) < 16
 		    FMODSet3dPos(snd_voice, x, y)
 		}
 		else if audio_exists(snd_voicestr) && !(audio_exists(snd_voice) && audio_is_playing(snd_voice))
-			snd_voice = scr_soundeffect(snd_voicestr, random_range(0.95,1.05))
+			snd_voice = scr_soundeffect(snd_voicestr, random_range(0.9,1.1))
     }
 	if borderpart
 		borderY = lerp(borderY, 37-abs(sin((current_time/1000)*pi))*5, 0.15)

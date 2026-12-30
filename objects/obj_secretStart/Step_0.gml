@@ -31,8 +31,8 @@ if (cutscene == true)
 			}
 		}
         FMODevent_oneshot("event:/Sfx/General/Level/Doodles/doodleget", x, y);
-        create_particleDebri((global.modded_oldsecreteye ? spr_dudle_debri_old : spr_dudle_debri), 0, x, y, 1, -5);
-        create_particleDebri((global.modded_oldsecreteye ? spr_dudle_debri_old : spr_dudle_debri), 1, x, y, 1, -5);
+        create_particleDebri(spr_dudle_debri, 0, x, y, 1, -5);
+        create_particleDebri(spr_dudle_debri, 1, x, y, 1, -5);
         cutscene = false
 		with (obj_player)
         {

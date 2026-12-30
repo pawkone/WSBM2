@@ -52,7 +52,7 @@ function create_afterimage(_sprite, _imageindex, _x, _y, _xscale, alpha = 1)
         y: _y,
         image_xscale: _xscale,
 		image_yscale: 1,
-        image_blend: choose(12603647, 8191824),
+        image_blend: choose(c_red, c_lime),
         alarmm: [15],
         type: afterimagetype.normal,
         alpha: alpha,

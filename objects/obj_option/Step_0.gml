@@ -1,9 +1,4 @@
 changingBindLrp = lerp(changingBindLrp, changingBind, 0.15)
-if instance_exists(obj_m2Credits) || instance_exists(obj_optionModded)
-{
-	buffer = 2
-	exit
-}
 var _do = true
 var m = menus[currentmenu];
 try

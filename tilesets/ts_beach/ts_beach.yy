@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"1 Fruitcup",
-    "path":"folders/Tilesets/Levels/1 Fruitcup.yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Levels/1 Fruitcup.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_beach",
     "path":"sprites/tilespr_beach/tilespr_beach.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",

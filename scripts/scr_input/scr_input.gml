@@ -58,9 +58,6 @@ function reset_input(_create_file = true)
 
 function read_input(arg0, arg1 = false)
 {
-    if (instance_exists(obj_shell) && obj_shell.isOpen)
-        return false;
-	
     var _returnButton = false, _returnJoy = false, _axLH = -4, _axLV = -4, _axRH = -4, _axRV = -4, _pDeadzone = 0, _horizDeadzone = 0, _vertDeadzone = 0, _prejoy = false
     var keyboardKey = variable_struct_get(global.inputMap, "k-" + arg0), gamepadButton = variable_struct_get(global.inputMap, "p-" + arg0)
 	

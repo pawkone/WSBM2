@@ -13,7 +13,7 @@
   "out_tilevborder":2,
   "parent":{
     "name":"1 Shell",
-    "path":"folders/Tilesets/Levels/1 Shell.yy",
+    "path":"folders/Sprites/Gameplay/Tilesets/Levels/1 Shell.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
@@ -21,7 +21,7 @@
     "name":"tilespr_shellB",
     "path":"sprites/tilespr_shellB/tilespr_shellB.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
     "name":"texturegroup_game",
     "path":"texturegroups/texturegroup_game",
