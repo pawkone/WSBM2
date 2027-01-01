@@ -5,7 +5,7 @@ if !broke
     if y > 510
     {
         for (var i = 0; i < 8; i++)
-            array_push(particles, [spr_comboM_vaseDebri, i, x, y, random_range(0, 360), irandom_range(-12, -5), irandom_range(-8, -12)])
+            array_push(particles, [spr_comboM_vaseDebri, i, x, y, random_range(0, 360), random_range(-12, -5)*1.5, random_range(-8, -12)*1.5])
         scr_soundeffect(sfx_comboM_vaseBreak, random_range(0.95,1.05))
         broke = true
 		vspeed = 0

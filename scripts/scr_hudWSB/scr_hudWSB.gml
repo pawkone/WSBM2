@@ -344,7 +344,7 @@ function scr_hudWSB_draw()
 			static followyspd = array_create(4,0)
 			for (var i = 0; i < array_length(followy); i++)
 			{
-				followyspd[i] = lerp(followyspd[i], (y - followy[i]) * (0.8+i/16), 0.2+i/24)
+				followyspd[i] = lerp(followyspd[i], (y - followy[i]) * random_range(0.9,1.05), random_range(0.05,0.35))
 				followy[i] += followyspd[i]
 			}
 			
