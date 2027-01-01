@@ -314,8 +314,10 @@ function scr_hudWSB_draw()
 		        if global.combo.amt == 0
 		            state = -1
 		    }
-			catx = lerp(catx, x - 40 + (128 * _perc), 0.15)
+			
+			catx = lerp(catx, x - 50 + (158 * _perc), 0.1)
 			static catsquash = 0
+			
 			if state != -1
 			{
 				var _t = power(1 - _perc, 3)
@@ -337,21 +339,30 @@ function scr_hudWSB_draw()
 				catframe = approach(catframe, 5, 0.2)
 				caty = lerp(caty, y, 0.25)
 			}
-			catsquash = lerp(catsquash, catvsp/32, 0.1)
+			
 			draw_sprite(spr_comboM_table, 0, x, y + _offset2)
+			
 			pal_swap_set(pal_comboM_vase, dropped, false)
-		    draw_sprite(spr_comboM_vase, 0, (x - 100) + vaseoffset, y - 21 + _offset2)
+		    draw_sprite(spr_comboM_vase, 0, x - 100 + vaseoffset, y - 21 + _offset2)
 			shader_reset()
+			
+			static fillbar = 0
+			fillbar = lerp(fillbar, _perc*100, 1/3)
+			draw_rectangle_colour(-1+x-40,-1+y+72+_offset2,1+x+110,1+y+72+2+_offset2,0,0,0,0,false)
+			draw_healthbar(x-40,y+72+_offset2,x+110,y+72+2+_offset2,fillbar,c_black,#A0D900,#A0D900,0,true,false)
+			
 			static catframelrp = 0
 			static catanglespd = 0
 			static catangle = 0
+			catsquash = lerp(catsquash, catvsp/32, 0.1)
 			catframelrp = lerp(catframelrp, catframe, 0.3)
 			catanglespd = lerp(catanglespd, ((catvsp*-2) - catangle) * 0.9, 0.3)
 			catangle += catanglespd
 			draw_sprite_ext(spr_comboM_cat, catframelrp, catx, caty + _offset2, 1+catsquash, 1-catsquash, catangle, c_white, 1)
 		    draw_set_font(global.comboFontM)
 		    draw_set_halign(fa_right)
-		    draw_text(x - 12, y + 40 + _offset2, global.combo.amt)
+		    draw_text(x - 28, y + 40 + _offset2, global.combo.amt)
+			
 			if vaseoffset > 0
 			{
 			    vaseoffset = approach(vaseoffset, 0, 4)
@@ -519,13 +530,12 @@ function scr_hudWSB_draw()
 		        y = approach(y, putdown ? (540 + 100) : (obj_handlerMusic.drawingcaption ? (540 - 32) : (540 - 80)), putdown ? 15 : (obj_handlerMusic.drawingcaption ? 3 : 1));
 		        var _realy = lerp(540+100, y, _ha)
 				var _width = sprite_get_width(spr_timerBar_base), _height = sprite_get_height(spr_timerBar_base);
-		        var _chunkFill = 1 - (global.escapeTimer / global.escapeMaxTimer);
-		        var _fill = _width * _chunkFill;
+		        var _fill = _width * (1 - (global.escapeTimer / global.escapeMaxTimer))
 		
 		        draw_sprite_part(spr_timerBar_base, 1, 0, 0, _fill, _height, x - (_width / 2) - 42, _realy - (_height / 2));
 		        draw_sprite_part(spr_timerBar_base, 0, _fill, 0, _width, _height, ((x - (_width / 2)) + _fill) - 42, _realy - (_height / 2));
 		        draw_sprite(spr_timerMoon, current_time/(1000/60)*0.35, x + (_width / 2) + 10, _realy);
-		        draw_sprite(spr_timerBar_flame, current_time/(1000/60)*0.35, (x - (_width / 2) - 42) + (_width * _chunkFill), _realy);
+		        draw_sprite(spr_timerBar_flame, current_time/(1000/60)*0.35, (x - (_width / 2) - 42) + _fill, _realy);
 	        
 				var _s = wrap(global.escapeTimer / 60, 0, 59); var _t = _s < 10 ? "0" : ""
 				draw_text(x, _realy - 24, $"{wrap(global.escapeTimer / 3600, 0, 59)}:{_t}{_s}")
