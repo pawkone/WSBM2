@@ -139,16 +139,7 @@ if isSecret != isSecretStart
 {
     isSecret = isSecretStart
     if isSecret
-    {
-		if audio_exists(global.music) audio_pause_sound(global.music)
-		if audio_exists(global.musicOld) audio_pause_sound(global.musicOld)
-        fmod_studio_event_instance_set_timeline_position(secretInst, (fmod_studio_event_instance_get_timeline_position(musicInst) / FMODget_eventLength(music.regular)) * FMODget_eventLength(music.secret));
-    }
-	else
-	{
-		if audio_exists(global.music) audio_resume_sound(global.music)
-		if audio_exists(global.musicOld) audio_resume_sound(global.musicOld)	
-	}
+        fmod_studio_event_instance_set_timeline_position(secretInst, (fmod_studio_event_instance_get_timeline_position(musicInst) / FMODget_eventLength(music.regular)) * FMODget_eventLength(music.secret))
 }
 
 if global.level != "tutorial" && global.escapeActive && !isSecret

@@ -3,27 +3,27 @@ isSecretStart = string_count("secret", _rmn) != 0 || room == hotel_soundtest || 
 
 var _char = instance_exists(obj_player) ? obj_player.character : -4
 var _arr = [
-	[mu_hub_extra, room == hotel_extra],
-	[mu_hub_dev, room == hotel_2763],
+	[mu_hub_extra, -4, room == hotel_extra],
+	[mu_hub_dev, -4, room == hotel_2763],
 	
-	[mu_crashoutcity, room == crashoutcity_1],
-	[mu_dreambottom, room == dreambottom_1],
-	[mu_twistedbackyard, room == twistedbackyard_1],
+	[mu_crashoutcity, mu_crashoutcitySecret, string_starts_with(_rmn, "crashoutcity")],
+	[mu_dreambottom, mu_dreambottomSecret, string_starts_with(_rmn, "dreambottom")],
+	[mu_twistedbackyard, mu_twistedbackyardSecret, string_starts_with(_rmn, "twistedbackyard")],
 	
-	[mu_frontyard, room == frontyard_1],
+	[mu_frontyard, -4, string_starts_with(_rmn, "frontyard")],
 	
-	[mu_yardMilton, _char == chars.milton && room == yard_1],
-	[mu_yardSkatenic, _char == chars.skatenic && room == yard_1],
-	[mu_crashoutcity, _char == chars.bacon_crash && room == yard_1],
-	[mu_dreambottom, _char == chars.bacon_dream && room == yard_1],
-	[mu_redemyardwork, _char == chars.bacon_redem && room == yard_1],
-	[mu_twistedbackyard, _char == chars.bacon_twist && room == yard_1],
-	[mu_yardBaconFive, _char == chars.baconfive && room == yard_1],
-	[mu_yard, room == yard_1],
+	[mu_yardMilton, mu_yardMiltonSecret, _char == chars.milton && string_starts_with(_rmn, "yard")],
+	[mu_yardSkatenic, -4, _char == chars.skatenic && string_starts_with(_rmn, "yard")],
+	[mu_crashoutcity, mu_crashoutcitySecret, _char == chars.bacon_crash && string_starts_with(_rmn, "yard")],
+	[mu_dreambottom, mu_dreambottomSecret, _char == chars.bacon_dream && string_starts_with(_rmn, "yard")],
+	[mu_redemyardwork, -4, _char == chars.bacon_redem && string_starts_with(_rmn, "yard")],
+	[mu_twistedbackyard, mu_twistedbackyardSecret, _char == chars.bacon_twist && string_starts_with(_rmn, "yard")],
+	[mu_yardBaconFive, -4, _char == chars.baconfive && string_starts_with(_rmn, "yard")],
+	[mu_yard, mu_yardSecret, string_starts_with(_rmn, "yard")],
 	
-	[mu_shellcityA, room == shell_1],
+	[[mu_shellcityA, mu_shellcityB], mu_shellcitySecret, string_starts_with(_rmn, "shell")],
 	
-	[mu_bossbacon, room == boss_bacon]
+	[mu_bossbacon, -4, room == boss_bacon]
 ]
 
 var _noplay = !global.escapeActive || global.prophuntmode.active
@@ -32,12 +32,15 @@ if _noplay
 	for (var i = 0; i < array_length(_arr); i++)
 	{
 		var _q = _arr[i]
-		if _q[1]
+		if _q[2]
 		{
-			if !audio_is_playing(_q[0])
+			var _s = isSecretStart ? _q[1] : _q[0]
+			var _s2 = isSecretStart ? _q[0] : _q[1]
+			if is_array(_s) ? !array_contains(_s, global.musicAsset) : (global.musicAsset != _s)
 			{
+				var _sp = is_array(_s2) ? array_contains(_s2, global.musicAsset) : (global.musicAsset == _s2)
 				stop_music(false)
-				scr_music(_q[0], true)
+				scr_music(is_array(_s) ? _s[0] : _s, false, _sp)
 			}
 			break
 		}

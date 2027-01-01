@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":1,
   "conversionMode":1,
-  "duration":191.47597,
+  "duration":136.8,
   "exportDir":"",
   "name":"mu_redemyardwork",
   "parent":{

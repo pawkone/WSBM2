@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mu_shellcitySecret",
+  "audioGroupId":{
+    "name":"ag_music",
+    "path":"audiogroups/ag_music",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":1,
+  "conversionMode":1,
+  "duration":63.990658,
+  "exportDir":"",
+  "name":"mu_shellcitySecret",
+  "parent":{
+    "name":"Levels",
+    "path":"folders/Sounds/Music/Levels.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mu_shellcitySecret.ogg",
+  "volume":1.0,
+}
