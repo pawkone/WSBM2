@@ -22,7 +22,7 @@ if (menu == 0)
 		room_goto(rm_menu_mainMenu)
 		with instance_create(0,0,obj_option)
 		{
-			currentmenu = 11
+			currentmenu = 9
 			selected = 3
 		}
     }

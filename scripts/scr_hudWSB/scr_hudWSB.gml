@@ -29,6 +29,13 @@ function scr_hudWSB_init()
 	combometer.vsp = 0;
 	combometer.state = -1;
 	combometer.lights = [];
+	combometer.catx = (combometer.x - 116) + 199;
+	combometer.caty = combometer.y - 3;
+	combometer.catframe = 0
+	combometer.catvsp = 0;
+	combometer.vasedestroyed = false;
+	combometer.vaseoffset = 0;
+	combometer.dropped = 0
 
 	repeat (4)
 	{
@@ -239,103 +246,218 @@ function scr_hudWSB_draw()
 
 	with (combometer)
 	{
-		var _offset2 = lerp(-400, 0, _ha)
-	    var _perc = global.combo.timer / 60;
-    
-	    if (state == -1)
-	    {
-	        x = (960 - 149) + wave(-5, 5, 3, 0);
-	        y = approach(y, -128, 5);
-        
-	        if (global.combo.amt > 0)
-	        {
-	            state = 0;
-	            vsp = 15;
-	        }
-	    }
-	    else if (state == 0)
-	    {
-	        x = (960 - 149) + wave(-5, 5, 3, 0);
-	        vsp += 0.5;
-	        y += vsp;
-        
-	        if (y > 234)
-	            state = 1;
-	    }
-	    else if (state == 1)
-	    {
-	        if (_perc <= 0.5 && _perc > 0.2)
-	        {
-	            x = (960 - 149) + wave(-5, 5, 3, 0) + irandom_range(-2, 2);
-	            vsp += 0.3;
-	            y += vsp;
+		if obj_player.character == chars.milton
+		{
+			var _offset2 = lerp(-400, -16, _ha)
+		    var _perc = global.combo.timer / 60
+		    if state == -1
+		    {
+		        if global.combo.dropped && !instance_exists(obj_comboM_vaseDropped) && !vasedestroyed
+		        {
+					scr_soundeffect(sfx_comboM_catMeow, random_range(0.95,1.05))
+		            vaseoffset = 330;
+		            vasedestroyed = true;
+		            with instance_create_depth(x - 100, y - 21, other.depth - 1, obj_comboM_vaseDropped)
+						palindex = other.dropped
+				}
+		        x = 811 + wave(-5, 5, 3, 0)
+		        y = approach(y, -96, 5)
+				dropped = !global.combo.dropped
+		        if global.combo.amt > 0
+		        {
+		            state = 0
+		            vsp = 15
+		        }
+		    }
+		    if state == 0
+		    {
+				dropped = !global.combo.dropped
+		        vasedestroyed = false
+		        x = 811 + wave(-5, 5, 3, 0)
+		        vsp = max(vsp+0.66, 12)
+		        y += vsp
+		        if y >= 245
+		            state = 1
+		    }
+		    if state == 1
+		    {
+		        if (_perc <= 0.5 && _perc > 0.2)
+		        {
+		            x = 811 + wave(-5, 5, 3, 0) + irandom_range(-2, 2);
+		            vsp += 0.3;
+		            y += vsp;
             
-	            if (y > 224)
-	            {
-	                y = 224;
-	                vsp = -2;
-	            }
-	        }
-	        else if (_perc <= 0.2)
-	        {
-	            x = (960 - 149) + wave(-5, 5, 3, 0) + irandom_range(-5, 5);
-	            vsp += 0.3;
-	            y += vsp;
+		            if (y > 237)
+		            {
+		                y = 237;
+		                vsp = -2;
+		            }
+		        }
+		        else if (_perc <= 0.2)
+		        {
+		            x = 811 + wave(-5, 5, 3, 0) + irandom_range(-5, 5);
+		            vsp += 0.3;
+		            y += vsp;
             
-	            if (y > 224)
-	            {
-	                y = 224;
-	                vsp = -4;
-	            }
-	        }
-	        else
-	        {
-	            x = (960 - 149) + wave(-5, 5, 3, 0);
-	            y = lerp(y, 224, 0.1);
-	        }
+		            if (y > 237)
+		            {
+		                y = 237;
+		                vsp = -4;
+		            }
+		        }
+		        else
+		        {
+		            x = 811 + wave(-5, 5, 3, 0);
+		            y = lerp(y, 237, 0.1);
+		        }
         
-	        if (global.combo.amt == 0)
-	            state = -1;
-	    }
+		        if global.combo.amt == 0
+		            state = -1
+		    }
+			catx = lerp(catx, x - 40 + (128 * _perc), 0.15)
+			static catsquash = 0
+			if state != -1
+			{
+				var _t = power(1 - _perc, 3)
+			    catvsp += lerp(0.2, 1, _t)
+			    caty += catvsp
+				catframe = approach(catframe, 5, lerp(0.04, 0.1, _t) + max(catvsp,0)/16)
+			    if caty > y + 8
+			    {
+					catsquash = 0.2
+					catframe = 0
+			        catvsp = lerp(-4, -8, _t) * random_range(0.9,1.1)
+					caty = y + 8 + catvsp
+			        y -= catvsp*1.5
+					scr_soundeffect(sfx_comboM_catBump, 0.2 + _t*0.2 + random_range(0.95,1.05))
+			    }
+			}
+			else
+			{
+				catframe = approach(catframe, 5, 0.2)
+				caty = lerp(caty, y, 0.25)
+			}
+			catsquash = lerp(catsquash, catvsp/32, 0.1)
+			draw_sprite(spr_comboM_table, 0, x, y + _offset2)
+			pal_swap_set(pal_comboM_vase, dropped, false)
+		    draw_sprite(spr_comboM_vase, 0, (x - 100) + vaseoffset, y - 21 + _offset2)
+			shader_reset()
+			static catframelrp = 0
+			static catanglespd = 0
+			static catangle = 0
+			catframelrp = lerp(catframelrp, catframe, 0.3)
+			catanglespd = lerp(catanglespd, ((catvsp*-2) - catangle) * 0.9, 0.3)
+			catangle += catanglespd
+			draw_sprite_ext(spr_comboM_cat, catframelrp, catx, caty + _offset2, 1+catsquash, 1-catsquash, catangle, c_white, 1)
+		    draw_set_font(global.comboFontM)
+		    draw_set_halign(fa_right)
+		    draw_text(x - 12, y + 40 + _offset2, global.combo.amt)
+			if vaseoffset > 0
+			{
+			    vaseoffset = approach(vaseoffset, 0, 4)
+				vaseoffset = lerp(vaseoffset, 0, 0.02)
+			}
+		}
+		else
+		{
+			var _offset2 = lerp(-400, 0, _ha)
+		    var _perc = global.combo.timer / 60;
     
-	    draw_sprite(spr_combo_meter, 1, x, y + _offset2 - other.tv.offset);
-    
-	    for (var i = 0; i < array_length(lights); i++)
-	    {
-	        var q = lights[i];
-	        if (arrowx < q.x && q.sprite == spr_comboLights)
-	        {
-	            q.sprite = spr_comboLightsOff;
+		    if (state == -1)
+		    {
+		        x = (960 - 149) + wave(-5, 5, 3, 0);
+		        y = approach(y, -128, 5);
+        
+		        if (global.combo.amt > 0)
+		        {
+		            state = 0;
+		            vsp = 15;
+		        }
+		    }
+		    else if (state == 0)
+		    {
+		        x = (960 - 149) + wave(-5, 5, 3, 0);
+		        vsp += 0.5;
+		        y += vsp;
+        
+		        if (y > 234)
+		            state = 1;
+		    }
+		    else if (state == 1)
+		    {
+		        if (_perc <= 0.5 && _perc > 0.2)
+		        {
+		            x = (960 - 149) + wave(-5, 5, 3, 0) + irandom_range(-2, 2);
+		            vsp += 0.3;
+		            y += vsp;
             
-	            if (state != -1)
-	                FMODevent_oneshot("event:/Sfx/UI/Combo/flick", x, y);
-	        }
-	        else if (arrowx >= q.x && q.sprite == spr_comboLightsOff)
-	            q.sprite = spr_comboLights;
-	        if (q.sprite == spr_comboLights)
-	        {
-	            q.x = (x - 72) + (45 * i);
-	            q.y = (y - 5) + sin((current_time / 215) - (i * 60.5));
-	        }
-			else if (q.sprite == spr_comboLightsOff)
-	        {
-	            q.x = (x - 72) + (45 * i) + irandom_range(-1, 1);
-	            q.y = (y - 5) + irandom_range(-1, 1);
-	        }
+		            if (y > 224)
+		            {
+		                y = 224;
+		                vsp = -2;
+		            }
+		        }
+		        else if (_perc <= 0.2)
+		        {
+		            x = (960 - 149) + wave(-5, 5, 3, 0) + irandom_range(-5, 5);
+		            vsp += 0.3;
+		            y += vsp;
+            
+		            if (y > 224)
+		            {
+		                y = 224;
+		                vsp = -4;
+		            }
+		        }
+		        else
+		        {
+		            x = (960 - 149) + wave(-5, 5, 3, 0);
+		            y = lerp(y, 224, 0.1);
+		        }
         
-	        q.index += 0.1;
-	        pal_swap_set(spr_comboPalette, global.combo.dropped, false);
-	        draw_sprite(q.sprite, q.index, q.x, q.y + _offset2 - other.tv.offset);
-	        shader_reset();
-	    }
+		        if (global.combo.amt == 0)
+		            state = -1;
+		    }
+    
+		    draw_sprite(spr_combo_meter, 1, x, y + _offset2 - other.tv.offset);
+    
+		    for (var i = 0; i < array_length(lights); i++)
+		    {
+		        var q = lights[i];
+		        if (arrowx < q.x && q.sprite == spr_comboLights)
+		        {
+		            q.sprite = spr_comboLightsOff;
+            
+		            if (state != -1)
+		                FMODevent_oneshot("event:/Sfx/UI/Combo/flick", x, y);
+		        }
+		        else if (arrowx >= q.x && q.sprite == spr_comboLightsOff)
+		            q.sprite = spr_comboLights;
+		        if (q.sprite == spr_comboLights)
+		        {
+		            q.x = (x - 72) + (45 * i);
+		            q.y = (y - 5) + sin((current_time / 215) - (i * 60.5));
+		        }
+				else if (q.sprite == spr_comboLightsOff)
+		        {
+		            q.x = (x - 72) + (45 * i) + irandom_range(-1, 1);
+		            q.y = (y - 5) + irandom_range(-1, 1);
+		        }
+        
+		        q.index += 0.1;
+		        pal_swap_set(spr_comboPalette, global.combo.dropped, false);
+		        draw_sprite(q.sprite, q.index, q.x, q.y + _offset2 - other.tv.offset);
+		        shader_reset();
+		    }
 		
-	    var _endPos = lights[0].x - 5;
-	    arrowx = lerp(arrowx, _endPos + ((lights[3].x + 15 - _endPos) * ((array_length(lights) * _perc) / array_length(lights))), 0.1);
-	    draw_sprite(spr_combo_arrow, 0, arrowx, y + _offset2 - 34 - other.tv.offset);
-	    draw_sprite(spr_combo_meter, 0, x, y + _offset2 - other.tv.offset);
-	    draw_set_font(global.comboFont);
-	    draw_set_halign(fa_right);
-	    draw_text(x - 4, (y + _offset2 + 32) - other.tv.offset, global.combo.amt);
+		    var _endPos = lights[0].x - 5;
+		    arrowx = lerp(arrowx, _endPos + ((lights[3].x + 15 - _endPos) * ((array_length(lights) * _perc) / array_length(lights))), 0.1);
+		    draw_sprite(spr_combo_arrow, 0, arrowx, y + _offset2 - 34 - other.tv.offset);
+		    draw_sprite(spr_combo_meter, 0, x, y + _offset2 - other.tv.offset);
+		    draw_set_font(global.comboFont);
+		    draw_set_halign(fa_right);
+		    draw_text(x - 4, (y + _offset2 + 32) - other.tv.offset, global.combo.amt);
+		}
 	}
 
 	var _sprites = sprites, backindex = tvbg_backindex

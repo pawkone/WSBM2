@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_comboM_vaseBreak",
+  "audioGroupId":{
+    "name":"ag_sound",
+    "path":"audiogroups/ag_sound",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":1,
+  "compressionQuality":0,
+  "conversionMode":1,
+  "duration":3.745533,
+  "exportDir":"",
+  "name":"sfx_comboM_vaseBreak",
+  "parent":{
+    "name":"milton",
+    "path":"folders/Sounds/SFX/Charactes/milton.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_comboM_vaseBreak.wav",
+  "volume":1.0,
+}

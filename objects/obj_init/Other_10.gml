@@ -1,6 +1,7 @@
 // -- FONTS (W/ MISC) --
 global.fnt_kettle = font_add_sprite_ext(font_kettle, "0123456789", 1, 0)
 global.comboFont = font_add_sprite_ext(font_combo, "1234567890", 1, 0);
+global.comboFontM = font_add_sprite_ext(font_comboM, "1234567890", 1, 0);
 global.creditsfont = font_add_sprite_ext(spr_creditsfont, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:;!?%()1234567890/", 1, 2);
 global.bigfont = font_add_sprite_ext(spr_bigfont, "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ!¡¿?.1234567890:ÁÄÃÀÂÉÈÊËÍÌÎÏÓÖÕÔÒÚÙÛÜÇ+", true, 0);
 global.smallfont = font_add_sprite_ext(spr_smallfont, "abcdefghijklmnopqrstuvwxyz1234567890.:!?_()", 1, 0);
