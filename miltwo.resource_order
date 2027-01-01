@@ -265,7 +265,6 @@
     {"name":"obj_fnf_setup","order":8,"path":"objects/obj_fnf_setup/obj_fnf_setup.yy",},
     {"name":"obj_followplayer","order":2,"path":"objects/obj_followplayer/obj_followplayer.yy",},
     {"name":"obj_forkbox","order":2,"path":"objects/obj_forkbox/obj_forkbox.yy",},
-    {"name":"obj_goodmode","order":12,"path":"objects/obj_goodmode/obj_goodmode.yy",},
     {"name":"obj_goodmourning","order":9,"path":"objects/obj_goodmourning/obj_goodmourning.yy",},
     {"name":"obj_hallway_vertical","order":1,"path":"objects/obj_hallway_vertical/obj_hallway_vertical.yy",},
     {"name":"obj_handlerAudio","order":1,"path":"objects/obj_handlerAudio/obj_handlerAudio.yy",},

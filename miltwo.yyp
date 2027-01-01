@@ -387,7 +387,6 @@
     {"id":{"name":"obj_followplayer","path":"objects/obj_followplayer/obj_followplayer.yy",},},
     {"id":{"name":"obj_forkbox","path":"objects/obj_forkbox/obj_forkbox.yy",},},
     {"id":{"name":"obj_generaldestroyable","path":"objects/obj_generaldestroyable/obj_generaldestroyable.yy",},},
-    {"id":{"name":"obj_goodmode","path":"objects/obj_goodmode/obj_goodmode.yy",},},
     {"id":{"name":"obj_goodmourning","path":"objects/obj_goodmourning/obj_goodmourning.yy",},},
     {"id":{"name":"obj_hallway_vertical","path":"objects/obj_hallway_vertical/obj_hallway_vertical.yy",},},
     {"id":{"name":"obj_hallway","path":"objects/obj_hallway/obj_hallway.yy",},},

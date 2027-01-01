@@ -16,10 +16,7 @@
     "name":"Hub",
     "path":"folders/Objects/Gameplay Elemnts/Hub.yy",
   },
-  "parentObjectId":{
-    "name":"obj_door",
-    "path":"objects/obj_door/obj_door.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -36,6 +33,7 @@
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"palette","filters":[],"listItems":[],"multiselect":false,"name":"palette","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":0,},
     {"$GMObjectProperty":"v2","%Name":"label","filters":[],"listItems":[],"multiselect":false,"name":"label","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"targetRoom","filters":[],"listItems":[],"multiselect":false,"name":"targetRoom","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"-4","varType":4,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
