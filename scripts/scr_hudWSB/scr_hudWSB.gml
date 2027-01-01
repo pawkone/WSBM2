@@ -340,16 +340,25 @@ function scr_hudWSB_draw()
 				caty = lerp(caty, y, 0.25)
 			}
 			
-			draw_sprite(spr_comboM_table, 0, x, y + _offset2)
+			static followy = array_create(4,0)
+			static followyspd = array_create(4,0)
+			for (var i = 0; i < array_length(followy); i++)
+			{
+				followyspd[i] = lerp(followyspd[i], (y - followy[i]) * (0.8+i/16), 0.2+i/24)
+				followy[i] += followyspd[i]
+			}
 			
 			pal_swap_set(pal_comboM_vase, dropped, false)
-		    draw_sprite(spr_comboM_vase, 0, x - 100 + vaseoffset, y - 21 + _offset2)
+		    draw_sprite(spr_comboM_vase, 0, x - 100 + vaseoffset, followy[1] - 21 + _offset2)
 			shader_reset()
+			
+			draw_sprite(spr_comboM_table, 0, x, y + _offset2)
+			draw_sprite(spr_comboM_table, 1, x, followy[0] + _offset2)
 			
 			static fillbar = 0
 			fillbar = lerp(fillbar, _perc*100, 1/3)
-			draw_rectangle_colour(-1+x-40,-1+y+72+_offset2,1+x+110,1+y+72+2+_offset2,0,0,0,0,false)
-			draw_healthbar(x-40,y+72+_offset2,x+110,y+72+2+_offset2,fillbar,c_black,#A0D900,#A0D900,0,true,false)
+			draw_rectangle_colour(-1+x-40,-1+followy[2]+72+_offset2,1+x+110,1+followy[2]+72+2+_offset2,0,0,0,0,false)
+			draw_healthbar(x-40,followy[2]+72+_offset2,x+110,followy[2]+72+2+_offset2,fillbar,#3C919F,#A0D900,#A0D900,0,true,false)
 			
 			static catframelrp = 0
 			static catanglespd = 0
@@ -361,7 +370,7 @@ function scr_hudWSB_draw()
 			draw_sprite_ext(spr_comboM_cat, catframelrp, catx, caty + _offset2, 1+catsquash, 1-catsquash, catangle, c_white, 1)
 		    draw_set_font(global.comboFontM)
 		    draw_set_halign(fa_right)
-		    draw_text(x - 28, y + 40 + _offset2, global.combo.amt)
+		    draw_text(x - 28, followy[3] + 40 + _offset2, global.combo.amt)
 			
 			if vaseoffset > 0
 			{
