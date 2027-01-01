@@ -1,4 +1,5 @@
 var touchie = place_meeting(x,y,obj_dresser) ||
+place_meeting(x, y, obj_floorgate) || 
 place_meeting(x,y,obj_door) ||
 place_meeting(x,y,obj_levelgate) ||
 (instance_place(x,y,obj_exitgate) > 0 && instance_place(x,y,obj_exitgate).openn)

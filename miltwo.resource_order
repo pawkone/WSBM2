@@ -296,7 +296,6 @@
     {"name":"obj_monolith_clutter","order":3,"path":"objects/obj_monolith_clutter/obj_monolith_clutter.yy",},
     {"name":"obj_monolithblock_sleep","order":1,"path":"objects/obj_monolithblock_sleep/obj_monolithblock_sleep.yy",},
     {"name":"obj_monolithblock_wake","order":2,"path":"objects/obj_monolithblock_wake/obj_monolithblock_wake.yy",},
-    {"name":"obj_notepad","order":24,"path":"objects/obj_notepad/obj_notepad.yy",},
     {"name":"obj_notes","order":3,"path":"objects/obj_notes/obj_notes.yy",},
     {"name":"obj_oneway","order":4,"path":"objects/obj_oneway/obj_oneway.yy",},
     {"name":"obj_onlineLevelSelect","order":5,"path":"objects/obj_onlineLevelSelect/obj_onlineLevelSelect.yy",},

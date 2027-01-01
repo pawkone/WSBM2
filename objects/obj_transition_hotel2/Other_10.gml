@@ -50,6 +50,7 @@ with instance_create(4832,928,obj_platform)
 	image_xscale = 7
 with instance_create(4896,928,obj_ladder)
 	image_yscale = 8
+/*
 with instance_create(5105,672,obj_floorgate)
 {
 	slow = true
@@ -78,6 +79,7 @@ with instance_create(5105,672,obj_floorgate)
 	event_perform(ev_other, ev_room_start)
 	exiting = false
 }
+*/
 instance_create(3424,1536,obj_destroyable_secret1)
 instance_create(3424,1536,obj_destroyable_secret1)
 instance_create(3648,1568,obj_destroyable_secret2)

@@ -425,7 +425,6 @@
     {"id":{"name":"obj_monolithblock_sleep","path":"objects/obj_monolithblock_sleep/obj_monolithblock_sleep.yy",},},
     {"id":{"name":"obj_monolithblock_wake","path":"objects/obj_monolithblock_wake/obj_monolithblock_wake.yy",},},
     {"id":{"name":"obj_monolithpillar","path":"objects/obj_monolithpillar/obj_monolithpillar.yy",},},
-    {"id":{"name":"obj_notepad","path":"objects/obj_notepad/obj_notepad.yy",},},
     {"id":{"name":"obj_notes","path":"objects/obj_notes/obj_notes.yy",},},
     {"id":{"name":"obj_oneway","path":"objects/obj_oneway/obj_oneway.yy",},},
     {"id":{"name":"obj_onlineHandler","path":"objects/obj_onlineHandler/obj_onlineHandler.yy",},},

@@ -63,7 +63,7 @@ else
 }
 if sprite_index == sprites.pizzaboxDown || sprite_index == sprites.pizzaboxUp
 	state = scr_player_normal
-else if place_meeting(x, y, obj_door) || place_meeting(x, y, obj_exitgate) || place_meeting(x, y, obj_magicianDoor) || place_meeting(x, y, obj_levelgate)
+else if place_meeting(x, y, obj_floorgate) || place_meeting(x, y, obj_door) || place_meeting(x, y, obj_exitgate) || place_meeting(x, y, obj_magicianDoor) || place_meeting(x, y, obj_levelgate)
 {
     state = scr_player_walkfront
 	visible = true
